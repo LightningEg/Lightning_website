@@ -159,23 +159,23 @@
 .d-rings{position:absolute;top:70px;left:0;right:0;height:620px;overflow:hidden;pointer-events:none;z-index:-1;
   -webkit-mask-image:linear-gradient(90deg,#000 calc(50% - 720px),transparent calc(50% - 480px),transparent calc(50% + 480px),#000 calc(50% + 720px)),linear-gradient(#000 50%,transparent 95%);-webkit-mask-composite:source-in;
   mask-image:linear-gradient(90deg,#000 calc(50% - 720px),transparent calc(50% - 480px),transparent calc(50% + 480px),#000 calc(50% + 720px)),linear-gradient(#000 50%,transparent 95%);mask-composite:intersect}
-.d-rings i{position:absolute;width:880px;aspect-ratio:1;background:linear-gradient(135deg,var(--green),var(--azure));opacity:.16;
+.d-rings i{position:absolute;width:880px;aspect-ratio:1;background:linear-gradient(135deg,var(--green),var(--azure));opacity:.34;
   -webkit-mask:url(../assets/brand/guilloche.svg) center/contain no-repeat;mask:url(../assets/brand/guilloche.svg) center/contain no-repeat;animation:d-rings-turn 300s linear infinite}
 .d-rings i:first-child{top:-300px;right:-420px}
 .d-rings i:last-child{top:120px;left:-460px;animation-direction:reverse;animation-duration:360s}
-:root[data-theme="dark"] .d-rings i{opacity:.22}
+:root[data-theme="dark"] .d-rings i{opacity:.42}
 :root[data-skin] .d-rings{display:none}
 @keyframes d-rings-turn{to{transform:rotate(360deg)}}
 @media (prefers-contrast:more),(forced-colors:active),print{.d-rings{display:none}}
-/* Phones and narrow windows (2026-11-29): the text runs edge to edge, so the rings sit behind it as a still watermark,
-   like the security print under a banknote's text. Light mode draws them white, which only lightens the ground and so
-   only raises contrast; dark mode draws them at 5% white, and with the grain's brightest speck (8%) muted text still
-   reads at 4.7:1 or more. No motion behind text. */
+/* Phones and narrow windows (2026-11-29): the text runs edge to edge, so the rings sit behind the headline, the line
+   under it and the buttons, like the security print under a banknote's text, and stand still. The mask keeps them off
+   the small muted text: they fade in below the label and are gone before the version line. Headline and body text keep
+   6:1 or more over a line. */
 @media (max-width:900px){
-  .d-rings{top:60px;height:640px;-webkit-mask-image:linear-gradient(#000 60%,transparent 98%);mask-image:linear-gradient(#000 60%,transparent 98%)}
-  .d-rings i{width:560px;background:#fff;opacity:.85;animation:none}
+  .d-rings{top:60px;height:440px;-webkit-mask-image:linear-gradient(transparent 50px,#000 95px,#000 340px,transparent 410px);mask-image:linear-gradient(transparent 50px,#000 95px,#000 340px,transparent 410px)}
+  .d-rings i{width:560px;opacity:.2;animation:none}
   .d-rings i:first-child{top:-250px;right:-300px}
-  .d-rings i:last-child{top:230px;left:-330px}
-  :root[data-theme="dark"] .d-rings i{opacity:.05}
+  .d-rings i:last-child{top:110px;left:-330px}
+  :root[data-theme="dark"] .d-rings i{opacity:.24}
 }
 @media (prefers-reduced-motion:reduce){.d-rings i{animation:none}}
