@@ -152,30 +152,23 @@
 /* Start: the three steps, then the page's closing action a clear step below the cards */
 #start .d-answer{margin-top:28px}
 
-/* Banknote linework (README › Ground and texture), Home's hero only (index.html, ar/index.html). Two rings at the
-   screen's edges, faded to nothing 480px either side of the centre (the version line under the buttons runs about 910px wide), so no letter, button or tab ever sits on a line;
-   below 900px they become a still watermark (below). Each turns once in five to six minutes (transform only);
-   reduced motion holds them still. A worn theme, more contrast, forced colours and print drop them. */
-.d-rings{position:absolute;top:70px;left:0;right:0;height:620px;overflow:hidden;pointer-events:none;z-index:-1;
-  -webkit-mask-image:linear-gradient(90deg,#000 calc(50% - 720px),transparent calc(50% - 480px),transparent calc(50% + 480px),#000 calc(50% + 720px)),linear-gradient(#000 50%,transparent 95%);-webkit-mask-composite:source-in;
-  mask-image:linear-gradient(90deg,#000 calc(50% - 720px),transparent calc(50% - 480px),transparent calc(50% + 480px),#000 calc(50% + 720px)),linear-gradient(#000 50%,transparent 95%);mask-composite:intersect}
-.d-rings i{position:absolute;width:880px;aspect-ratio:1;background:linear-gradient(135deg,var(--green),var(--azure));opacity:.34;
-  -webkit-mask:url(../assets/brand/guilloche.svg) center/contain no-repeat;mask:url(../assets/brand/guilloche.svg) center/contain no-repeat;animation:d-rings-turn 300s linear infinite}
-.d-rings i:first-child{top:-300px;right:-420px}
-.d-rings i:last-child{top:120px;left:-460px;animation-direction:reverse;animation-duration:360s}
-:root[data-theme="dark"] .d-rings i{opacity:.42}
+/* Banknote linework (README › Ground and texture), Home's hero only (index.html, ar/index.html): the owner's preview at
+   full strength (2026-11-29). Two rosettes, azure top right and green bottom left, half off the screen, turning in
+   opposite directions every four to five minutes (transform only). Reduced motion holds them still; a worn theme,
+   more contrast, forced colours and print drop them. */
+.d-rings{position:absolute;top:70px;left:0;right:0;height:620px;overflow:hidden;pointer-events:none;z-index:-1;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+.d-rings i{position:absolute;width:clamp(380px,58vw,880px);aspect-ratio:1;opacity:.16;
+  -webkit-mask:url(../assets/brand/guilloche.svg) center/contain no-repeat;mask:url(../assets/brand/guilloche.svg) center/contain no-repeat;animation:d-rings-turn 260s linear infinite}
+.d-rings i:first-child{top:-18%;right:calc(clamp(380px,58vw,880px) * -.42);background:linear-gradient(135deg,var(--azure),var(--green))}
+.d-rings i:last-child{bottom:-30%;left:calc(clamp(380px,58vw,880px) * -.46);background:linear-gradient(135deg,var(--green),var(--azure));animation-direction:reverse;animation-duration:320s}
+:root[data-theme="dark"] .d-rings i{opacity:.2}
 :root[data-skin] .d-rings{display:none}
 @keyframes d-rings-turn{to{transform:rotate(360deg)}}
-@media (prefers-contrast:more),(forced-colors:active),print{.d-rings{display:none}}
-/* Phones and narrow windows (2026-11-29): the text runs edge to edge, so the rings sit behind the headline, the line
-   under it and the buttons, like the security print under a banknote's text, and stand still. The mask keeps them off
-   the small muted text: they fade in below the label and are gone before the version line. Headline and body text keep
-   6:1 or more over a line. */
-@media (max-width:900px){
-  .d-rings{top:60px;height:440px;-webkit-mask-image:linear-gradient(transparent 50px,#000 95px,#000 340px,transparent 410px);mask-image:linear-gradient(transparent 50px,#000 95px,#000 340px,transparent 410px)}
-  .d-rings i{width:560px;opacity:.2;animation:none}
-  .d-rings i:first-child{top:-250px;right:-300px}
-  .d-rings i:last-child{top:110px;left:-330px}
-  :root[data-theme="dark"] .d-rings i{opacity:.24}
+@media (max-width:760px){
+  .d-rings{top:60px;height:560px}
+  .d-rings i{width:420px}
+  .d-rings i:first-child{top:-120px;right:-260px}
+  .d-rings i:last-child{bottom:-200px;left:-280px}
 }
+@media (prefers-contrast:more),(forced-colors:active),print{.d-rings{display:none}}
 @media (prefers-reduced-motion:reduce){.d-rings i{animation:none}}
