@@ -154,7 +154,7 @@
 
 /* Banknote linework (README › Ground and texture), Home's hero only (index.html, ar/index.html). Two rings at the
    screen's edges, faded to nothing 480px either side of the centre (the version line under the buttons runs about 910px wide), so no letter, button or tab ever sits on a line;
-   hidden below 900px, where the text runs edge to edge. Each turns once in five to six minutes (transform only);
+   below 900px they become a still watermark (below). Each turns once in five to six minutes (transform only);
    reduced motion holds them still. A worn theme, more contrast, forced colours and print drop them. */
 .d-rings{position:absolute;top:70px;left:0;right:0;height:620px;overflow:hidden;pointer-events:none;z-index:-1;
   -webkit-mask-image:linear-gradient(90deg,#000 calc(50% - 720px),transparent calc(50% - 480px),transparent calc(50% + 480px),#000 calc(50% + 720px)),linear-gradient(#000 50%,transparent 95%);-webkit-mask-composite:source-in;
@@ -166,5 +166,16 @@
 :root[data-theme="dark"] .d-rings i{opacity:.22}
 :root[data-skin] .d-rings{display:none}
 @keyframes d-rings-turn{to{transform:rotate(360deg)}}
-@media (max-width:900px),(prefers-contrast:more),(forced-colors:active),print{.d-rings{display:none}}
+@media (prefers-contrast:more),(forced-colors:active),print{.d-rings{display:none}}
+/* Phones and narrow windows (2026-11-29): the text runs edge to edge, so the rings sit behind it as a still watermark,
+   like the security print under a banknote's text. Light mode draws them white, which only lightens the ground and so
+   only raises contrast; dark mode draws them at 5% white, and with the grain's brightest speck (8%) muted text still
+   reads at 4.7:1 or more. No motion behind text. */
+@media (max-width:900px){
+  .d-rings{top:60px;height:640px;-webkit-mask-image:linear-gradient(#000 60%,transparent 98%);mask-image:linear-gradient(#000 60%,transparent 98%)}
+  .d-rings i{width:560px;background:#fff;opacity:.85;animation:none}
+  .d-rings i:first-child{top:-250px;right:-300px}
+  .d-rings i:last-child{top:230px;left:-330px}
+  :root[data-theme="dark"] .d-rings i{opacity:.05}
+}
 @media (prefers-reduced-motion:reduce){.d-rings i{animation:none}}

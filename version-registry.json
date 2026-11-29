@@ -4080,12 +4080,26 @@
       "id": "UX-2026.11.29.01",
       "name": "Home · Quiet texture",
       "page": "index.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.11.29.01.html"
     },
     {
       "id": "UX-2026.11.29.02",
       "name": "Version Archive · Quiet texture",
+      "page": "versions.html",
+      "status": "archived",
+      "archive_url": "archive/UX-2026.11.29.02.html"
+    },
+    {
+      "id": "UX-2026.11.29.03",
+      "name": "Home · Linework on phones",
+      "page": "index.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.11.29.04",
+      "name": "Version Archive · Linework on phones",
       "page": "versions.html",
       "status": "current",
       "archive_url": null
