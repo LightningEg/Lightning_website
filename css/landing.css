@@ -19,6 +19,9 @@
   --bar-bg:rgba(232,247,241,.9);
   --shadow:0 14px 34px -24px rgba(10,36,66,.42);
   --shadow-screen:0 30px 60px -34px rgba(10,36,66,.5);
+  /* README › Ground and texture: the lit top edge of cards, and the paper grain (light mode only lightens the ground) */
+  --edge:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(10,36,66,.05);
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 1 0 0 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='0 0 .1 .3 .6'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23g%29'/%3E%3C/svg%3E");
   --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
   --body:Manrope,"Segoe UI",system-ui,sans-serif;
   --r-card:22px;--r-tile:10px;--angle:26deg;
@@ -38,6 +41,8 @@
   --bar-bg:rgba(8,25,42,.88);
   --shadow:0 14px 34px -24px rgba(0,0,0,.7);
   --shadow-screen:0 30px 60px -34px rgba(0,0,0,.85);
+  --edge:inset 0 1px 0 rgba(255,255,255,.1),inset 0 -1px 0 rgba(0,0,0,.25);
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 1 0 0 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='0 0 0 .05 .12'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23g%29'/%3E%3C/svg%3E");
   --mint-soft:rgba(63,203,147,.12);--azure-d:#8CC4FF;
   --punch:linear-gradient(90deg,#3FE0A3 0%,#5AA9FF 100%);
 }
@@ -46,6 +51,12 @@
 html{scroll-behavior:smooth;scroll-padding-top:86px}
 body{margin:0;background:var(--canvas) fixed;background-color:#E3F6EC;color:var(--ink);font:500 18px/1.6 var(--body);-webkit-font-smoothing:antialiased}
 :root[data-theme="dark"] body{background-color:#08192A}
+/* Ground texture (README › Ground and texture): fine paper grain behind everything, never over a letter or a screen.
+   Muted text on the light canvas is already at 4.5:1, so in light mode the grain only lightens the ground; in dark
+   mode its brightest speck is 12% white, which keeps muted text above 4.8:1. A worn theme brings its own ground
+   (css/textures.css); more contrast, forced colours and print get the plain canvas. */
+:root:not([data-skin]) body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:var(--grain) 0 0/180px 180px}
+@media (prefers-contrast:more),(forced-colors:active),print{body::after{display:none}}
 a{color:inherit}
 img{display:block;max-width:100%;height:auto}
 h1,h2,h3,p,figure,blockquote,ol,ul,dl,dd{margin:0}
@@ -65,11 +76,11 @@ button,input{font:inherit}
 
 /* ---------- buttons (A10.1): 44 on the page, 36 in a card. Sentence case, no arrows ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 22px;border:1px solid transparent;border-radius:999px;font:700 15px/1 var(--body);text-decoration:none;white-space:nowrap;cursor:pointer;transition:background-color .2s,border-color .2s,filter .2s}
-.btn-vivid{background:var(--vivid);color:#fff}
+.btn-vivid{background:var(--vivid);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
 .btn-vivid:hover{filter:brightness(1.06)}
 .btn-primary{background:var(--nile);color:var(--on-nile)}
 .btn-primary:hover{background:var(--nile-2)}
-.btn-secondary{background:var(--white);color:var(--ink);border-color:var(--line-ctl)}
+.btn-secondary{background:var(--white);color:var(--ink);border-color:var(--line-ctl);box-shadow:var(--edge)}
 .btn-secondary:hover{border-color:var(--green)}
 .btn-sm{height:36px;padding:0 16px;font-size:14px}
 .btn:disabled{opacity:.65;cursor:wait}
@@ -121,8 +132,8 @@ button,input{font:inherit}
 
 /* ---------- cards (A07 via B06): 22px corners on the site, 16px gaps ---------- */
 .card{position:relative;min-width:0;border-radius:var(--r-card);padding:24px}
-.card-lead{background:var(--lead);box-shadow:var(--shadow)}
-.card-support{background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow)}
+.card-lead{background:var(--lead);box-shadow:var(--edge),var(--shadow)}
+.card-support{background:var(--paper);border:1px solid var(--line);box-shadow:var(--edge),var(--shadow)}
 .card-entry{background:var(--white);border:1px solid var(--line)}
 :root[data-theme="dark"] .card-entry{background:var(--paper)}
 .chead{padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid var(--line)}
@@ -150,7 +161,7 @@ button,input{font:inherit}
 .d-money{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px;align-items:stretch}
 .d-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .kpi{--tone:var(--azure);--tint:var(--t-azure);position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;gap:10px;min-height:150px;padding:18px;border-radius:var(--r-card);
-  background:linear-gradient(165deg,var(--white) 0%,var(--white) 38%,var(--tint) 100%);border:1px solid color-mix(in srgb,var(--tone) 26%,var(--line));box-shadow:var(--shadow)}
+  background:linear-gradient(165deg,var(--white) 0%,var(--white) 38%,var(--tint) 100%);border:1px solid color-mix(in srgb,var(--tone) 26%,var(--line));box-shadow:var(--edge),var(--shadow)}
 .kpi::before,.kpi::after{content:"";position:absolute;z-index:-1;width:46px;border-radius:23px;background:linear-gradient(180deg,var(--tone),transparent 85%);transform:rotate(var(--angle))}
 .kpi::before{top:-56px;inset-inline-end:20px;height:190px;opacity:.18}
 .kpi::after{top:-30px;inset-inline-end:-18px;height:150px;opacity:.1}
@@ -288,7 +299,7 @@ button,input{font:inherit}
 .l-corner{padding:14px 16px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
 .l-corner b{display:block;color:var(--ink);font:800 16px/1.25 var(--display)}
 .l-corner span{display:block;margin-top:3px;color:var(--muted);font-size:14px;font-weight:600}
-.l-corner.all{grid-column:1/-1;background:var(--lead);border-color:transparent;box-shadow:var(--shadow)}
+.l-corner.all{grid-column:1/-1;background:var(--lead);border-color:transparent;box-shadow:var(--edge),var(--shadow)}
 .l-corner.all b{font-size:20px}
 .l-corner.all span{color:var(--ink2)}
 
