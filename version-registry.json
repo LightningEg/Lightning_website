@@ -4094,12 +4094,26 @@
       "id": "UX-2026.11.29.03",
       "name": "Home · Full-strength texture",
       "page": "index.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.11.29.03.html"
     },
     {
       "id": "UX-2026.11.29.04",
       "name": "Version Archive · Full-strength texture",
+      "page": "versions.html",
+      "status": "archived",
+      "archive_url": "archive/UX-2026.11.29.04.html"
+    },
+    {
+      "id": "UX-2026.11.29.05",
+      "name": "Home · Moving linework, no grain",
+      "page": "index.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.11.29.06",
+      "name": "Version Archive · Moving linework, no grain",
       "page": "versions.html",
       "status": "current",
       "archive_url": null

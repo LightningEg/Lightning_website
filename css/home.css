@@ -153,15 +153,15 @@
 #start .d-answer{margin-top:28px}
 
 /* Banknote linework (README › Ground and texture), Home's hero only (index.html, ar/index.html): the owner's preview at
-   full strength (2026-11-29). Two rosettes, azure top right and green bottom left, half off the screen, turning in
-   opposite directions every four to five minutes (transform only). Reduced motion holds them still; a worn theme,
+   full strength (2026-11-29), the page's one moving background. Two rosettes, azure top right and green bottom left,
+   half off the screen, turning in opposite directions every 90 and 120 seconds (transform only). Reduced motion holds them still; a worn theme,
    more contrast, forced colours and print drop them. */
 .d-rings{position:absolute;top:70px;left:0;right:0;height:620px;overflow:hidden;pointer-events:none;z-index:-1;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
-.d-rings i{position:absolute;width:clamp(380px,58vw,880px);aspect-ratio:1;opacity:.16;
-  -webkit-mask:url(../assets/brand/guilloche.svg) center/contain no-repeat;mask:url(../assets/brand/guilloche.svg) center/contain no-repeat;animation:d-rings-turn 260s linear infinite}
+.d-rings i{position:absolute;width:clamp(380px,58vw,880px);aspect-ratio:1;opacity:.24;
+  -webkit-mask:url(../assets/brand/guilloche.svg) center/contain no-repeat;mask:url(../assets/brand/guilloche.svg) center/contain no-repeat;animation:d-rings-turn 90s linear infinite}
 .d-rings i:first-child{top:-18%;right:calc(clamp(380px,58vw,880px) * -.42);background:linear-gradient(135deg,var(--azure),var(--green))}
-.d-rings i:last-child{bottom:-30%;left:calc(clamp(380px,58vw,880px) * -.46);background:linear-gradient(135deg,var(--green),var(--azure));animation-direction:reverse;animation-duration:320s}
-:root[data-theme="dark"] .d-rings i{opacity:.2}
+.d-rings i:last-child{bottom:-30%;left:calc(clamp(380px,58vw,880px) * -.46);background:linear-gradient(135deg,var(--green),var(--azure));animation-direction:reverse;animation-duration:120s}
+:root[data-theme="dark"] .d-rings i{opacity:.3}
 :root[data-skin] .d-rings{display:none}
 @keyframes d-rings-turn{to{transform:rotate(360deg)}}
 @media (max-width:760px){
