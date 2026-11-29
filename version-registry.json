@@ -4108,12 +4108,26 @@
       "id": "UX-2026.11.29.05",
       "name": "Home · Moving linework, no grain",
       "page": "index.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.11.29.05.html"
     },
     {
       "id": "UX-2026.11.29.06",
       "name": "Version Archive · Moving linework, no grain",
+      "page": "versions.html",
+      "status": "archived",
+      "archive_url": "archive/UX-2026.11.29.06.html"
+    },
+    {
+      "id": "UX-2026.11.29.07",
+      "name": "Home · AI assistant rated strong",
+      "page": "index.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.11.29.08",
+      "name": "Version Archive · AI assistant rated strong",
       "page": "versions.html",
       "status": "current",
       "archive_url": null
