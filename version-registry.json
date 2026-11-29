@@ -4059,8 +4059,8 @@
       "id": "UX-2026.11.21.01",
       "name": "Home · Cleaner question explorer",
       "page": "index.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.11.21.01.html"
     },
     {
       "id": "UX-2026.11.21.02",
@@ -4072,6 +4072,20 @@
     {
       "id": "UX-2026.11.21.03",
       "name": "Version Archive · Cleaner explorer",
+      "page": "versions.html",
+      "status": "archived",
+      "archive_url": "archive/UX-2026.11.21.03.html"
+    },
+    {
+      "id": "UX-2026.11.29.01",
+      "name": "Home · Quiet texture",
+      "page": "index.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.11.29.02",
+      "name": "Version Archive · Quiet texture",
       "page": "versions.html",
       "status": "current",
       "archive_url": null
