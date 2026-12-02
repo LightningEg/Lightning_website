@@ -4136,12 +4136,26 @@
       "id": "UX-2026.12.02.01",
       "name": "Lightning · Banknote halo",
       "page": "index.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.02.01.html"
     },
     {
       "id": "UX-2026.12.02.02",
       "name": "Version Archive · Banknote halo",
+      "page": "versions.html",
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.02.02.html"
+    },
+    {
+      "id": "UX-2026.12.02.03",
+      "name": "Lightning · Round halo and accents",
+      "page": "index.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.02.04",
+      "name": "Version Archive · Round halo and accents",
       "page": "versions.html",
       "status": "current",
       "archive_url": null
