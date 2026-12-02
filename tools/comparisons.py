@@ -19,7 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "comparisons.json"
 SITE = "https://lightningeg.com/"
-CSS = '<link rel="stylesheet" href="{up}css/compare.css?v=20261115-1">'
+CSS = '<link rel="stylesheet" href="{up}css/compare.css?v=20261202-1">'
 RATE = {"Low": 1, "Medium": 2, "High": 3}
 AR_RATE = {"Low": "منخفض", "Medium": "متوسط", "High": "عالي"}
 HOME = {"en": ROOT / "index.html", "ar": ROOT / "ar" / "index.html"}
