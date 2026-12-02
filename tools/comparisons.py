@@ -4,7 +4,8 @@
     python tools/comparisons.py build      # write the table into index.html and ar/index.html, then the llms.txt line
 
 comparisons.json holds the scorecard: eight qualities, a Low, Medium or High for Lightning and for each kind of tool, one line of
-evidence for each, and the source of that evidence. The table names a kind of tool, never a product. Read the file's `rule` first.
+evidence for each, and the source of that evidence. A quality may carry `en_label` and `ar_label` (Price: Free, Subscription...)
+to show its own words in the badge; the rating still sets the badge's colour. The table names a kind of tool, never a product. Read the file's `rule` first.
 The four lightning-vs-*.html pages (and ar/) were folded into this table (owner, 2026-11-13); they stay as redirects to #compare.
 """
 from __future__ import annotations
@@ -27,14 +28,14 @@ SECTION = re.compile(r'(<section class="d-section" id="compare">).*?(</section>)
 COPY = {
     "en": {
         "label": "Compare", "h": "How Does It Compare?",
-        "p": "Rated Low, Medium or High.",
+        "p": "Rated Low, Medium or High, with the price in plain words.",
         "th": "What matters", "who": "Lightning", "best": "Pick it when",
         "src": "Ratings are our honest view as of {date}, checked against the sources named in the comparison file. Tell us if one is wrong.",
         "mine": "Lightning is the pick when you want a free app you own, with no account, your money kept on your own devices, and Egyptian banks, gold, loans and dollars in one traceable net worth you do not have to build yourself. Quick one-tap logging and bank feeds are where others lead today.",
     },
     "ar": {
         "label": "قارن", "h": "بيقارن بإيه؟",
-        "p": "بدرجات منخفض ومتوسط وعالي.",
+        "p": "بدرجات منخفض ومتوسط وعالي، والسعر بالكلام.",
         "th": "الحاجة المهمة", "who": "لايتنينج", "best": "اختاره لو",
         "src": "الدرجات دي رأينا الصريح لحد {date}، ومراجعة على المصادر المكتوبة في ملف المقارنة. قولنا لو درجة غلط.",
         "mine": "لايتنينج هو الاختيار لو عايز تطبيق ببلاش ملكك، من غير حساب، وفلوسك تفضل على أجهزتك، ومعاها البنوك المصرية والدهب والقروض والدولار في صافي ثروة واحد تقدر تتتبعه ومن غير ما تبنيه بنفسك. التسجيل السريع بلمسة والربط البنكي لسه غيرنا بيسبق فيهم.",
@@ -50,10 +51,9 @@ def esc(t: str) -> str:
     return html.escape(t, quote=True)
 
 
-def rate_html(r: str, lang: str) -> str:
-    on = RATE[r]
-    word = r if lang == "en" else AR_RATE[r]
-    return f'<span class="cmp-rate" data-rating="{r}">{word}</span>'
+def rate_html(r: str, lang: str, label: str | None = None) -> str:
+    word = label or (r if lang == "en" else AR_RATE[r])
+    return f'<span class="cmp-rate" data-rating="{r}">{esc(word)}</span>'
 
 
 def section_html(d: dict, lang: str) -> str:
@@ -66,7 +66,7 @@ def section_html(d: dict, lang: str) -> str:
         for k in ["lightning", *cols]:
             who = t["who"] if k == "lightning" else d["comparators"][k][lang]
             cls = ' class="cmp-us"' if k == "lightning" else ""
-            cells += f'<td{cls} data-who="{esc(who)}" data-col="{k}">{rate_html(q["ratings"][k], lang)}</td>'
+            cells += f'<td{cls} data-who="{esc(who)}" data-col="{k}">{rate_html(q["ratings"][k], lang, q.get(lang + "_label", {}).get(k))}</td>'
         rows += f'<tr data-quality="{q["id"]}"><th scope="row">{esc(q[lang])}</th>{cells}</tr>'
     table = (f'<div class="card card-support cmp-table-wrap"><table class="cmp-table cmp-all"><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>')
     return (f'<section class="d-section" id="compare">\n    <div class="d-head"><p class="label">{t["label"]}</p><h2>{t["h"]}</h2><p>{esc(t["p"])}</p></div>\n'
@@ -112,6 +112,8 @@ def check() -> list[str]:
             out.append(f"comparisons.json: {q['id']} cites no evidence source")
         if set(q["ratings"]) != {"lightning", *d["comparators"]} or set(q["en_note"]) != set(q["ratings"]) or set(q["ar_note"]) != set(q["ratings"]):
             out.append(f"comparisons.json: {q['id']} lacks a rating or a line of evidence for one column, in English or Arabic")
+        if ("en_label" in q or "ar_label" in q) and not (set(q.get("en_label", {})) == set(q.get("ar_label", {})) == set(q["ratings"])):
+            out.append(f"comparisons.json: {q['id']} shows its own words in place of ratings, so it needs them for every column in English and Arabic")
     banned = re.compile(r"\b(YNAB|Mint|Say|Qershnat|Masarifi|Monefy|Money Manager|Wallet|Copilot|Actual Budget|Excel|Google Sheets)\b")
     for lang, path in HOME.items():
         rel = path.relative_to(ROOT)
