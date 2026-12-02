@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "date": "2026-11-01",
-  "status": "signed off by the owner on 2026-11-11 (plan item 8AA); the AI assistant column is plan item 8AB, re-rated by the owner on 2026-11-29: mostly High, because the one thing it cannot give is ownership",
+  "date": "2026-12-02",
+  "status": "signed off by the owner on 2026-11-11 (plan item 8AA); the AI assistant column is plan item 8AB, re-rated by the owner on 2026-11-29: mostly High, because the one thing it cannot give is ownership; reviewed by the owner on 2026-12-02: low cost and ownership added, the spreadsheet High for wealth depth and Egypt fit",
   "rule": "Every rating cites one source in `evidence_source`: a row or section of the app repository's ai/COMPETITION.md, a step of tests/test_mohab_year.py, or a named test. Kinds of tool only, never a named product. A rating moves only with its evidence.",
   "scale": [
     "Low",
@@ -39,6 +39,60 @@
     }
   },
   "qualities": [
+    {
+      "id": "own",
+      "en": "Yours to own: no account, works offline",
+      "ar": "ملكك: من غير حساب وبيشتغل من غير نت",
+      "ratings": {
+        "lightning": "High",
+        "spreadsheet": "High",
+        "tracker": "Medium",
+        "cloud": "Low",
+        "ai": "Low"
+      },
+      "en_note": {
+        "lightning": "No account and no server: the app and your encrypted profile live on your devices and keep working offline.",
+        "spreadsheet": "A file you keep and can open in many programs, online or off.",
+        "tracker": "On your phone, but many need an account, and some lock your history behind a sign-in or a fee.",
+        "cloud": "Rented: stop paying or lose the login, and your history goes with it.",
+        "ai": "Lives on the company's servers behind your account; there is no ledger of yours to keep."
+      },
+      "ar_note": {
+        "lightning": "من غير حساب ولا سيرفر: التطبيق وملفك المتشفّر على أجهزتك، وبيفضلوا شغالين من غير نت.",
+        "spreadsheet": "ملف بتحتفظ بيه وتفتحه في برامج كتير، بنت أو من غير.",
+        "tracker": "على موبايلك، بس كتير منها محتاج حساب، وبعضها بيقفل تاريخك ورا تسجيل دخول أو فلوس.",
+        "cloud": "إيجار: لو بطّلت تدفع أو ضاع الدخول، تاريخك بيروح معاه.",
+        "ai": "على سيرفرات الشركة ورا حسابك؛ مفيش دفتر ملكك تحتفظ بيه."
+      },
+      "evidence_source": "privacy.html (no account, data only on your devices); README › Licence; added at the owner's review, 2026-12-02"
+    },
+    {
+      "id": "price",
+      "en": "Low cost",
+      "ar": "تكلفة قليلة",
+      "ratings": {
+        "lightning": "High",
+        "spreadsheet": "High",
+        "tracker": "Medium",
+        "cloud": "Low",
+        "ai": "Medium"
+      },
+      "en_note": {
+        "lightning": "Free today: no subscription and no ads.",
+        "spreadsheet": "Free in most spreadsheet programs; some come with an office software licence.",
+        "tracker": "Often free with ads, or a small fee to remove them or unlock more.",
+        "cloud": "A monthly or yearly subscription, for as long as you use it.",
+        "ai": "A free tier with limits; heavier use means a monthly subscription."
+      },
+      "ar_note": {
+        "lightning": "ببلاش النهارده: من غير اشتراك ولا إعلانات.",
+        "spreadsheet": "ببلاش في أغلب برامج الجداول؛ وبعضها بييجي مع رخصة برامج مكتبية.",
+        "tracker": "غالباً ببلاش بإعلانات، أو بمبلغ صغير تشيلها بيه أو تفتح مميزات أكتر.",
+        "cloud": "اشتراك شهري أو سنوي، طول ما انت بتستخدمه.",
+        "ai": "باقة مجانية بحدود؛ ولو استخدمت أكتر يبقى اشتراك شهري."
+      },
+      "evidence_source": "privacy.html (no ads); current-status.html (free download); each kind's `en_what` line in this file; added at the owner's review, 2026-12-02"
+    },
     {
       "id": "log",
       "en": "Quick to log a spend",
@@ -99,26 +153,26 @@
       "ar": "عمق الثروة: استثمارات وذهب وقروض ودولار",
       "ratings": {
         "lightning": "High",
-        "spreadsheet": "Medium",
+        "spreadsheet": "High",
         "tracker": "Low",
         "cloud": "Low",
         "ai": "High"
       },
       "en_note": {
         "lightning": "Holdings and returns, physical gold, certificates, loans, money held for others and foreign cash with FX gains in one net worth.",
-        "spreadsheet": "Anything, if you build and maintain every formula.",
+        "spreadsheet": "Anything you own, in as much detail as you like, as long as you keep every formula up.",
         "tracker": "Spending and a few debts; rarely what you own.",
         "cloud": "Accounts and spending; investments are basic or missing.",
         "ai": "It reasons well about any holding, gold, loan or dollar balance you describe, and works out what it means. It does not keep them for you."
       },
       "ar_note": {
         "lightning": "استثمارات وعوائدها، وذهب فعلي، وشهادات، وقروض، وفلوس محوّشها لغيرك، وكاش بالعملة الأجنبية مع أرباح الفروق، في صافي ثروة واحد.",
-        "spreadsheet": "أي حاجة، لو بنيت كل معادلة وصنتها.",
+        "spreadsheet": "أي حاجة بتملكها، بالتفصيل اللي تحبه، طول ما انت صاين كل معادلة.",
         "tracker": "المصاريف وكام دين؛ نادراً اللي بتملكه.",
         "cloud": "حسابات ومصاريف؛ الاستثمارات أساسية أو مش موجودة.",
         "ai": "بيحلل كويس أي حيازة أو دهب أو قرض أو رصيد دولار تحكيله عنه، ويطلّع معناه. بس مابيحتفظش بيهم ليك."
       },
-      "evidence_source": "ai/COMPETITION.md › Where Lightning wins and loses (Wins); tests/test_mohab_year.py (net worth step); ai/COMPETITION.md › AI assistants (2026-11-11); the AI assistant column re-rated by the owner, 2026-11-29"
+      "evidence_source": "ai/COMPETITION.md › Where Lightning wins and loses (Wins); tests/test_mohab_year.py (net worth step); ai/COMPETITION.md › AI assistants (2026-11-11); the AI assistant column re-rated by the owner, 2026-11-29; the spreadsheet re-rated High by the owner, 2026-12-02"
     },
     {
       "id": "egypt",
@@ -126,26 +180,26 @@
       "ar": "مناسب لمصر وللعربي",
       "ratings": {
         "lightning": "High",
-        "spreadsheet": "Medium",
+        "spreadsheet": "High",
         "tracker": "Medium",
         "cloud": "Low",
         "ai": "High"
       },
       "en_note": {
         "lightning": "Arabic with right-to-left, EGP first, Egyptian banks, certificates, gold and gam’eya.",
-        "spreadsheet": "Arabic works; everything Egyptian is yours to set up.",
+        "spreadsheet": "Arabic, EGP, gold by the gram, a gam’eya: you set it up exactly the way your money works.",
         "tracker": "Local ones know SMS and wallets; few go further.",
         "cloud": "Built for other countries; Egyptian banks and money are rarely supported.",
         "ai": "Speaks Egyptian Arabic well and knows how Egyptian money works, banks, gold and dollars included. Check any price it quotes."
       },
       "ar_note": {
         "lightning": "عربي من اليمين للشمال، والجنيه الأول، وبنوك مصرية وشهادات وذهب وجمعية.",
-        "spreadsheet": "العربي شغال؛ وكل حاجة مصرية عليك تظبطها.",
+        "spreadsheet": "عربي وجنيه ودهب بالجرام وجمعية: بتظبطه بالظبط زي ما فلوسك ماشية.",
         "tracker": "المحلي منها بيعرف الرسايل والمحافظ؛ قليل بيروح أبعد.",
         "cloud": "متعمل لبلاد تانية؛ البنوك والفلوس المصرية نادراً مدعومة.",
         "ai": "بيتكلم مصري كويس وفاهم الفلوس في مصر، البنوك والدهب والدولار. بس راجع أي سعر بيقوله."
       },
-      "evidence_source": "ai/COMPETITION.md › The compass 3; The field in one table; ai/COMPETITION.md › AI assistants (2026-11-11); the AI assistant column re-rated by the owner, 2026-11-29"
+      "evidence_source": "ai/COMPETITION.md › The compass 3; The field in one table; ai/COMPETITION.md › AI assistants (2026-11-11); the AI assistant column re-rated by the owner, 2026-11-29; the spreadsheet re-rated High by the owner, 2026-12-02"
     },
     {
       "id": "trace",
@@ -204,8 +258,8 @@
   ],
   "choose": {
     "spreadsheet": {
-      "en": "Choose a spreadsheet if you enjoy building your own system, your money fits in a few columns, or you need a layout nothing else offers.",
-      "ar": "اختار جدول البيانات لو بتحب تبني نظامك بنفسك، أو فلوسك بتتحط في كام عمود، أو محتاج شكل مفيش غيره بيقدمه."
+      "en": "Choose a spreadsheet if you enjoy building and maintaining your own system, or you need a layout nothing else offers.",
+      "ar": "اختار جدول البيانات لو بتحب تبني نظامك بنفسك وتصونه، أو محتاج شكل مفيش غيره بيقدمه."
     },
     "tracker": {
       "en": "Choose a traditional tracker if the only thing you want is the quickest way to log spending on your phone today.",
