@@ -4122,12 +4122,26 @@
       "id": "UX-2026.11.29.07",
       "name": "Home · AI assistant rated strong",
       "page": "index.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.11.29.07.html"
     },
     {
       "id": "UX-2026.11.29.08",
       "name": "Version Archive · AI assistant rated strong",
+      "page": "versions.html",
+      "status": "archived",
+      "archive_url": "archive/UX-2026.11.29.08.html"
+    },
+    {
+      "id": "UX-2026.12.02.01",
+      "name": "Lightning · Banknote halo",
+      "page": "index.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.02.02",
+      "name": "Version Archive · Banknote halo",
       "page": "versions.html",
       "status": "current",
       "archive_url": null

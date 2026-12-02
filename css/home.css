@@ -152,23 +152,29 @@
 /* Start: the three steps, then the page's closing action a clear step below the cards */
 #start .d-answer{margin-top:28px}
 
-/* Banknote linework (README › Ground and texture), Home's hero only (index.html, ar/index.html): the owner's preview at
-   full strength (2026-11-29), the page's one moving background. Two rosettes, azure top right and green bottom left,
-   half off the screen, turning in opposite directions every 90 and 120 seconds (transform only). Reduced motion holds them still; a worn theme,
-   more contrast, forced colours and print drop them. */
-.d-rings{position:absolute;top:70px;left:0;right:0;height:620px;overflow:hidden;pointer-events:none;z-index:-1;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
-.d-rings i{position:absolute;width:clamp(380px,58vw,880px);aspect-ratio:1;opacity:.24;
-  -webkit-mask:url(../assets/brand/guilloche.svg) center/contain no-repeat;mask:url(../assets/brand/guilloche.svg) center/contain no-repeat;animation:d-rings-turn 90s linear infinite}
-.d-rings i:first-child{top:-18%;right:calc(clamp(380px,58vw,880px) * -.42);background:linear-gradient(135deg,var(--azure),var(--green))}
-.d-rings i:last-child{bottom:-30%;left:calc(clamp(380px,58vw,880px) * -.46);background:linear-gradient(135deg,var(--green),var(--azure));animation-direction:reverse;animation-duration:120s}
+/* Banknote linework (README › Ground and texture), Home's hero only (index.html, ar/index.html): the halo (owner's pick
+   from the background options, 2026-12-02). One rosette, wider than the hero, centred behind it and turning once in
+   140 seconds (transform only). A mask on the still container cuts an ellipse out of its middle, so the linework rings
+   the words and never runs behind them, and a second mask fades it out before the next section. On a PC the ring's
+   sides frame the hero; on a phone, where the words fill the width, its arcs show above the label and round the
+   buttons. Reduced motion holds it still; a worn theme, more contrast, forced colours and print drop it. */
+.d-rings{--halo:1240px;--clear:63%;--full:76%;--fade:88%;--rx:760px;--ry:330px;--cy:285px;
+  position:absolute;top:70px;left:0;right:0;height:600px;overflow:hidden;pointer-events:none;z-index:-1;
+  -webkit-mask-image:radial-gradient(var(--rx) var(--ry) at 50% var(--cy),transparent var(--clear),#000 var(--full),#000 var(--fade),transparent 100%),linear-gradient(#000 78%,transparent);
+  -webkit-mask-composite:source-in;
+  mask-image:radial-gradient(var(--rx) var(--ry) at 50% var(--cy),transparent var(--clear),#000 var(--full),#000 var(--fade),transparent 100%),linear-gradient(#000 78%,transparent);
+  mask-composite:intersect}
+.d-rings i{position:absolute;top:calc(var(--cy) - var(--halo) / 2);left:50%;width:var(--halo);margin-left:calc(var(--halo) / -2);aspect-ratio:1;opacity:.24;
+  background:conic-gradient(from 200deg,var(--green),var(--azure),var(--green));
+  -webkit-mask:url(../assets/brand/guilloche.svg) center/contain no-repeat;mask:url(../assets/brand/guilloche.svg) center/contain no-repeat;animation:d-rings-turn 140s linear infinite}
+.d-rings i + i{display:none}
 :root[data-theme="dark"] .d-rings i{opacity:.3}
 :root[data-skin] .d-rings{display:none}
 @keyframes d-rings-turn{to{transform:rotate(360deg)}}
 @media (max-width:760px){
-  .d-rings{top:60px;height:560px}
-  .d-rings i{width:420px}
-  .d-rings i:first-child{top:-120px;right:-260px}
-  .d-rings i:last-child{bottom:-200px;left:-280px}
+  .d-rings{--halo:720px;--clear:50%;--full:62%;--fade:80%;--rx:360px;--ry:300px;--cy:190px;top:60px;height:520px}
+  .d-rings i{opacity:.2}
+  :root[data-theme="dark"] .d-rings i{opacity:.24}
 }
 @media (prefers-contrast:more),(forced-colors:active),print{.d-rings{display:none}}
 @media (prefers-reduced-motion:reduce){.d-rings i{animation:none}}
