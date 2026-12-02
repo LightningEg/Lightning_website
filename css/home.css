@@ -175,11 +175,13 @@
   :root[data-theme="dark"] .d-rings i + i{opacity:.26}
 }
 /* Banknote underprint (README › Ground and texture): very fine wavy lines across the whole page, like the faint print
-   under a banknote's design, in the page's own ink at 5% (7% dark). Fixed to the screen, so it never repaints on scroll;
-   cards and screens stay solid on top of it. A worn theme, more contrast, forced colours and print drop it. */
-:root:not([data-skin]):not([data-texture]) body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:var(--ink);opacity:.05;
+   under a banknote's design. The lines are always further from the text colour than the paper is (paler than the paper
+   in light, deeper in dark), so wherever one passes under a word the contrast goes up, never down. Fixed to the screen,
+   so it never repaints on scroll; cards and screens stay solid on top. A worn theme, more contrast, forced colours and
+   print drop it. */
+:root:not([data-skin]):not([data-texture]) body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:#fff;opacity:.6;
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='12'%3E%3Cpath d='M0 3Q20 0 40 3T80 3T120 3T160 3M0 9Q20 12 40 9T80 9T120 9T160 9' fill='none' stroke='%23000' stroke-width='.7'/%3E%3Cpath d='M0 6Q20 3.6 40 6T80 6T120 6T160 6' fill='none' stroke='%23000' stroke-width='.45'/%3E%3C/svg%3E") 0 0/160px 12px repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='12'%3E%3Cpath d='M0 3Q20 0 40 3T80 3T120 3T160 3M0 9Q20 12 40 9T80 9T120 9T160 9' fill='none' stroke='%23000' stroke-width='.7'/%3E%3Cpath d='M0 6Q20 3.6 40 6T80 6T120 6T160 6' fill='none' stroke='%23000' stroke-width='.45'/%3E%3C/svg%3E") 0 0/160px 12px repeat}
-:root[data-theme="dark"]:not([data-skin]):not([data-texture]) body::before{opacity:.06}
+:root[data-theme="dark"]:not([data-skin]):not([data-texture]) body::before{background:#000;opacity:.4}
 @media (prefers-contrast:more),(forced-colors:active),print{body::before{display:none}}
 /* Accents (README › Ground and texture): after the hero, smaller rosettes peek in from the page's edges beside the
    section headings, left and right in turn, so the ground keeps some life all the way down. Half of each ring is off the
