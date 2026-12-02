@@ -4164,12 +4164,26 @@
       "id": "UX-2026.12.02.05",
       "name": "Lightning · Side halo and fairer comparison",
       "page": "index.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.02.05.html"
     },
     {
       "id": "UX-2026.12.02.06",
       "name": "Version Archive · Side halo and fairer comparison",
+      "page": "versions.html",
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.02.06.html"
+    },
+    {
+      "id": "UX-2026.12.02.07",
+      "name": "Lightning · Price in the comparison",
+      "page": "index.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.02.08",
+      "name": "Version Archive · Price in the comparison",
       "page": "versions.html",
       "status": "current",
       "archive_url": null

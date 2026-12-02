@@ -68,8 +68,8 @@
     },
     {
       "id": "price",
-      "en": "Low cost",
-      "ar": "تكلفة قليلة",
+      "en": "Price",
+      "ar": "السعر",
       "ratings": {
         "lightning": "High",
         "spreadsheet": "High",
@@ -91,7 +91,21 @@
         "cloud": "اشتراك شهري أو سنوي، طول ما انت بتستخدمه.",
         "ai": "باقة مجانية بحدود؛ ولو استخدمت أكتر يبقى اشتراك شهري."
       },
-      "evidence_source": "privacy.html (no ads); current-status.html (free download); each kind's `en_what` line in this file; added at the owner's review, 2026-12-02"
+      "evidence_source": "privacy.html (no ads); current-status.html (free download); each kind's `en_what` line in this file; added at the owner's review, 2026-12-02; shown as prices, not ratings, at the owner's word, 2026-12-02",
+      "en_label": {
+        "lightning": "Free",
+        "spreadsheet": "Free or a licence",
+        "tracker": "Ads or a small fee",
+        "cloud": "Subscription",
+        "ai": "Free tier or monthly"
+      },
+      "ar_label": {
+        "lightning": "ببلاش",
+        "spreadsheet": "ببلاش أو برخصة",
+        "tracker": "إعلانات أو مبلغ صغير",
+        "cloud": "اشتراك",
+        "ai": "مجاني محدود أو شهري"
+      }
     },
     {
       "id": "log",
