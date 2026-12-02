@@ -179,7 +179,7 @@
    cards and screens stay solid on top of it. A worn theme, more contrast, forced colours and print drop it. */
 :root:not([data-skin]):not([data-texture]) body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:var(--ink);opacity:.05;
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='12'%3E%3Cpath d='M0 3Q20 0 40 3T80 3T120 3T160 3M0 9Q20 12 40 9T80 9T120 9T160 9' fill='none' stroke='%23000' stroke-width='.7'/%3E%3Cpath d='M0 6Q20 3.6 40 6T80 6T120 6T160 6' fill='none' stroke='%23000' stroke-width='.45'/%3E%3C/svg%3E") 0 0/160px 12px repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='12'%3E%3Cpath d='M0 3Q20 0 40 3T80 3T120 3T160 3M0 9Q20 12 40 9T80 9T120 9T160 9' fill='none' stroke='%23000' stroke-width='.7'/%3E%3Cpath d='M0 6Q20 3.6 40 6T80 6T120 6T160 6' fill='none' stroke='%23000' stroke-width='.45'/%3E%3C/svg%3E") 0 0/160px 12px repeat}
-:root[data-theme="dark"]:not([data-skin]):not([data-texture]) body::before{opacity:.07}
+:root[data-theme="dark"]:not([data-skin]):not([data-texture]) body::before{opacity:.06}
 @media (prefers-contrast:more),(forced-colors:active),print{body::before{display:none}}
 /* Accents (README › Ground and texture): after the hero, smaller rosettes peek in from the page's edges beside the
    section headings, left and right in turn, so the ground keeps some life all the way down. Half of each ring is off the
@@ -202,5 +202,26 @@ html,body{overflow-x:clip}
 }
 @media (prefers-contrast:more),(forced-colors:active),print{:is(#own,#ahead,#egypt,#answer,#compare,#faq)::before{display:none}}
 @media (prefers-reduced-motion:reduce){:is(#own,#ahead,#egypt,#answer,#compare,#faq)::before{animation:none}}
+/* Banknote details (README › Ground and texture): three small touches that make Home feel engraved rather than flat,
+   each decoration only, hidden from screen readers, never behind a sentence anyone needs to read.
+   1. Microtext: the hero closes on a line of tiny repeated words in the brand gradient, like the security line printed
+      on a banknote, fading out at both ends. */
+.d-hero::after{content:"ALL YOUR MONEY · ONE CLEAR PICTURE · NEVER ON A SERVER · ALL YOUR MONEY · ONE CLEAR PICTURE · NEVER ON A SERVER · ALL YOUR MONEY · ONE CLEAR PICTURE · NEVER ON A SERVER · ALL YOUR MONEY · ONE CLEAR PICTURE · NEVER ON A SERVER · ALL YOUR MONEY · ONE CLEAR PICTURE · NEVER ON A SERVER · ALL YOUR MONEY · ONE CLEAR PICTURE · NEVER ON A SERVER · ";content:"ALL YOUR MONEY · ONE CLEAR PICTURE · NEVER ON A SERVER · ALL YOUR MONEY · ONE CLEAR PICTURE · NEVER ON A SERVER · ALL YOUR MONEY · ONE CLEAR PICTURE · NEVER ON A SERVER · ALL YOUR MONEY · ONE CLEAR PICTURE · NEVER ON A SERVER · ALL YOUR MONEY · ONE CLEAR PICTURE · NEVER ON A SERVER · ALL YOUR MONEY · ONE CLEAR PICTURE · NEVER ON A SERVER · " / "";display:block;max-width:min(760px,100%);margin:44px auto 0;overflow:hidden;white-space:nowrap;
+  font:800 10px/1.6 var(--body);letter-spacing:.32em;text-indent:.32em;background:var(--punch);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.75;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
+html[dir=rtl] .d-hero::after{content:"فلوسك كلها · في صورة واحدة · ومش على أي سيرفر · فلوسك كلها · في صورة واحدة · ومش على أي سيرفر · فلوسك كلها · في صورة واحدة · ومش على أي سيرفر · فلوسك كلها · في صورة واحدة · ومش على أي سيرفر · فلوسك كلها · في صورة واحدة · ومش على أي سيرفر · فلوسك كلها · في صورة واحدة · ومش على أي سيرفر · ";content:"فلوسك كلها · في صورة واحدة · ومش على أي سيرفر · فلوسك كلها · في صورة واحدة · ومش على أي سيرفر · فلوسك كلها · في صورة واحدة · ومش على أي سيرفر · فلوسك كلها · في صورة واحدة · ومش على أي سيرفر · فلوسك كلها · في صورة واحدة · ومش على أي سيرفر · فلوسك كلها · في صورة واحدة · ومش على أي سيرفر · " / "";letter-spacing:0;text-indent:0;font-size:11px}
+/* 2. Stage light: a soft green and azure light behind the PC and phone screens, as if they stood on a lit desk. */
+#explore .fx-stage{position:relative}
+#explore .fx-stage::before{content:"";position:absolute;z-index:-1;inset:-60px -14% -70px;pointer-events:none;
+  background:radial-gradient(50% 60% at 30% 52%,color-mix(in srgb,var(--green) 34%,transparent),transparent 70%),radial-gradient(34% 56% at 80% 50%,color-mix(in srgb,var(--azure) 32%,transparent),transparent 70%)}
+/* 3. Emblem: the Lightning mark above the page's one brand statement, engraved in fine hairlines the way a banknote
+      prints its portrait. It stands above the label, never behind a word. */
+#answer .d-head::before{content:"";display:block;width:56px;aspect-ratio:208/288;margin:0 auto 20px;pointer-events:none;
+  background:linear-gradient(160deg,var(--green),var(--azure));
+  -webkit-mask:url(../assets/brand/lightning-mark.svg) center/contain no-repeat,repeating-linear-gradient(#000 0 1.2px,transparent 1.2px 3px);-webkit-mask-composite:source-in;
+  mask:url(../assets/brand/lightning-mark.svg) center/contain no-repeat,repeating-linear-gradient(#000 0 1.2px,transparent 1.2px 3px);mask-composite:intersect}
+:root[data-skin] .d-hero::after,:root[data-skin] #explore .fx-stage::before{display:none}
+@media (prefers-contrast:more),(forced-colors:active),print{.d-hero::after,#explore .fx-stage::before,#answer .d-head::before{display:none}}
+@media (max-width:760px){.d-hero::after{margin-top:32px;font-size:9px}html[dir=rtl] .d-hero::after{font-size:10px}}
 @media (prefers-contrast:more),(forced-colors:active),print{.d-rings{display:none}}
 @media (prefers-reduced-motion:reduce){.d-rings i{animation:none}}
