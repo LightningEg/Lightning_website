@@ -164,11 +164,11 @@
   -webkit-mask-composite:source-in;
   mask-image:radial-gradient(var(--rx) var(--ry) at 50% var(--cy),transparent var(--clear),#000 var(--full),#000 var(--fade),transparent 100%),linear-gradient(#000 78%,transparent);
   mask-composite:intersect}
-.d-rings i{position:absolute;top:calc(var(--cy) - var(--halo) / 2);left:50%;width:var(--halo);margin-left:calc(var(--halo) / -2);aspect-ratio:1;opacity:.24;
+.d-rings i{position:absolute;top:calc(var(--cy) - var(--halo) / 2);left:50%;width:var(--halo);margin-left:calc(var(--halo) / -2);aspect-ratio:1;opacity:.3;
   background:conic-gradient(from 200deg,var(--green),var(--azure),var(--green));
   -webkit-mask:url(../assets/brand/guilloche.svg) center/contain no-repeat;mask:url(../assets/brand/guilloche.svg) center/contain no-repeat;animation:d-rings-turn 140s linear infinite}
 .d-rings i + i{display:none}
-:root[data-theme="dark"] .d-rings i{opacity:.3}
+:root[data-theme="dark"] .d-rings i{opacity:.36}
 :root[data-skin] .d-rings{display:none}
 @keyframes d-rings-turn{to{transform:rotate(360deg)}}
 @media (max-width:760px){
