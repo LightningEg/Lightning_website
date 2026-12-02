@@ -34,8 +34,8 @@
       "slug": "lightning-vs-ai-assistant",
       "en": "An AI assistant",
       "ar": "مساعد ذكاء اصطناعي",
-      "en_what": "A chat assistant you ask about your money in plain words, usually on a free tier or a monthly subscription, with what you type sent to the company's servers.",
-      "ar_what": "مساعد بتكلمه في الشات وتسأله عن فلوسك بكلام عادي، غالباً بباقة مجانية أو اشتراك شهري، وكل اللي بتكتبه بيروح لسيرفرات الشركة."
+      "en_what": "A chat assistant you ask about your money in plain words, on a monthly subscription, with what you type sent to the company's servers.",
+      "ar_what": "مساعد بتكلمه في الشات وتسأله عن فلوسك بكلام عادي، باشتراك شهري، وكل اللي بتكتبه بيروح لسيرفرات الشركة."
     }
   },
   "qualities": [
@@ -75,36 +75,36 @@
         "spreadsheet": "High",
         "tracker": "Medium",
         "cloud": "Low",
-        "ai": "Medium"
+        "ai": "Low"
       },
       "en_note": {
         "lightning": "Free today: no subscription and no ads.",
-        "spreadsheet": "Free in most spreadsheet programs; some come with an office software licence.",
+        "spreadsheet": "Free: a free spreadsheet program does the job.",
         "tracker": "Often free with ads, or a small fee to remove them or unlock more.",
         "cloud": "A monthly or yearly subscription, for as long as you use it.",
-        "ai": "A free tier with limits; heavier use means a monthly subscription."
+        "ai": "A monthly subscription: the free tiers are too limited to run your money on."
       },
       "ar_note": {
         "lightning": "ببلاش النهارده: من غير اشتراك ولا إعلانات.",
-        "spreadsheet": "ببلاش في أغلب برامج الجداول؛ وبعضها بييجي مع رخصة برامج مكتبية.",
+        "spreadsheet": "ببلاش: أي برنامج جداول مجاني بيكفي.",
         "tracker": "غالباً ببلاش بإعلانات، أو بمبلغ صغير تشيلها بيه أو تفتح مميزات أكتر.",
         "cloud": "اشتراك شهري أو سنوي، طول ما انت بتستخدمه.",
-        "ai": "باقة مجانية بحدود؛ ولو استخدمت أكتر يبقى اشتراك شهري."
+        "ai": "اشتراك شهري: الباقات المجانية محدودة قوي ومتنفعش تمشّي عليها فلوسك."
       },
-      "evidence_source": "privacy.html (no ads); current-status.html (free download); each kind's `en_what` line in this file; added at the owner's review, 2026-12-02; shown as prices, not ratings, at the owner's word, 2026-12-02",
+      "evidence_source": "privacy.html (no ads); current-status.html (free download); each kind's `en_what` line in this file; added at the owner's review, 2026-12-02; shown as prices, not ratings, at the owner's word, 2026-12-02; the spreadsheet set to Free and the AI assistant to Subscription by the owner, 2026-12-02",
       "en_label": {
         "lightning": "Free",
-        "spreadsheet": "Free or a licence",
+        "spreadsheet": "Free",
         "tracker": "Ads or a small fee",
         "cloud": "Subscription",
-        "ai": "Free tier or monthly"
+        "ai": "Subscription"
       },
       "ar_label": {
         "lightning": "ببلاش",
-        "spreadsheet": "ببلاش أو برخصة",
+        "spreadsheet": "ببلاش",
         "tracker": "إعلانات أو مبلغ صغير",
         "cloud": "اشتراك",
-        "ai": "مجاني محدود أو شهري"
+        "ai": "اشتراك"
       }
     },
     {
