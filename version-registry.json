@@ -4150,12 +4150,26 @@
       "id": "UX-2026.12.02.03",
       "name": "Lightning · Round halo and accents",
       "page": "index.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.02.03.html"
     },
     {
       "id": "UX-2026.12.02.04",
       "name": "Version Archive · Round halo and accents",
+      "page": "versions.html",
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.02.04.html"
+    },
+    {
+      "id": "UX-2026.12.02.05",
+      "name": "Lightning · Side halo and fairer comparison",
+      "page": "index.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.02.06",
+      "name": "Version Archive · Side halo and fairer comparison",
       "page": "versions.html",
       "status": "current",
       "archive_url": null

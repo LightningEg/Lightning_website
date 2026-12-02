@@ -3,7 +3,7 @@
     python tools/comparisons.py            # check: both home pages' tables equal comparisons.json, retired pages redirect, sitemap and llms.txt agree
     python tools/comparisons.py build      # write the table into index.html and ar/index.html, then the llms.txt line
 
-comparisons.json holds the scorecard: six qualities, a Low, Medium or High for Lightning and for each kind of tool, one line of
+comparisons.json holds the scorecard: eight qualities, a Low, Medium or High for Lightning and for each kind of tool, one line of
 evidence for each, and the source of that evidence. The table names a kind of tool, never a product. Read the file's `rule` first.
 The four lightning-vs-*.html pages (and ar/) were folded into this table (owner, 2026-11-13); they stay as redirects to #compare.
 """
@@ -30,14 +30,14 @@ COPY = {
         "p": "Rated Low, Medium or High.",
         "th": "What matters", "who": "Lightning", "best": "Pick it when",
         "src": "Ratings are our honest view as of {date}, checked against the sources named in the comparison file. Tell us if one is wrong.",
-        "mine": "Lightning is the pick when you want your money kept on your own devices, with Egyptian banks, gold, loans and dollars in one traceable net worth. Quick one-tap logging and bank feeds are where others lead today.",
+        "mine": "Lightning is the pick when you want a free app you own, with no account, your money kept on your own devices, and Egyptian banks, gold, loans and dollars in one traceable net worth you do not have to build yourself. Quick one-tap logging and bank feeds are where others lead today.",
     },
     "ar": {
         "label": "قارن", "h": "بيقارن بإيه؟",
         "p": "بدرجات منخفض ومتوسط وعالي.",
         "th": "الحاجة المهمة", "who": "لايتنينج", "best": "اختاره لو",
         "src": "الدرجات دي رأينا الصريح لحد {date}، ومراجعة على المصادر المكتوبة في ملف المقارنة. قولنا لو درجة غلط.",
-        "mine": "لايتنينج هو الاختيار لو عايز فلوسك تفضل على أجهزتك، ومعاها البنوك المصرية والدهب والقروض والدولار في صافي ثروة واحد تقدر تتتبعه. التسجيل السريع بلمسة والربط البنكي لسه غيرنا بيسبق فيهم.",
+        "mine": "لايتنينج هو الاختيار لو عايز تطبيق ببلاش ملكك، من غير حساب، وفلوسك تفضل على أجهزتك، ومعاها البنوك المصرية والدهب والقروض والدولار في صافي ثروة واحد تقدر تتتبعه ومن غير ما تبنيه بنفسك. التسجيل السريع بلمسة والربط البنكي لسه غيرنا بيسبق فيهم.",
     },
 }
 

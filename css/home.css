@@ -152,27 +152,25 @@
 /* Start: the three steps, then the page's closing action a clear step below the cards */
 #start .d-answer{margin-top:28px}
 
-/* Banknote linework (README › Ground and texture), Home's hero only (index.html, ar/index.html): the halo. One round
-   rosette centred on the headline, sized so the rosette's own open middle holds the words: no mask cuts or stretches
-   it, so it stays a true circle with nothing drawn behind the text. It runs on under the see-through top bar and fades
-   out before the next section, turning once in 140 seconds (transform only). Reduced motion holds it still; a worn
-   theme, more contrast, forced colours and print drop it. */
-.d-rings{--halo:clamp(1440px,100vw,1600px);--cy:315px;position:absolute;top:0;left:0;right:0;height:640px;overflow:hidden;pointer-events:none;z-index:-1;
+/* Banknote linework (README › Ground and texture), Home's hero only (index.html, ar/index.html): one round rosette at
+   the hero's right side, its centre on the page edge so half of it shows, beside the words rather than around them
+   (owner, 2026-12-02: smaller and on the side). Green to azure, turning once in 140 seconds (transform only), fading out
+   before the next section. Reduced motion holds it still; a worn theme, more contrast, forced colours and print drop it. */
+.d-rings{--halo:clamp(560px,44vw,760px);--cy:300px;position:absolute;top:0;left:0;right:0;height:640px;overflow:hidden;pointer-events:none;z-index:-1;
   -webkit-mask-image:linear-gradient(#000 64%,transparent 90%);mask-image:linear-gradient(#000 64%,transparent 90%)}
-.d-rings i{position:absolute;top:calc(var(--cy) - var(--halo) / 2);left:50%;width:var(--halo);margin-left:calc(var(--halo) / -2);aspect-ratio:1;opacity:.2;
+.d-rings i{position:absolute;top:calc(var(--cy) - var(--halo) / 2);right:calc(var(--halo) / -2);width:var(--halo);aspect-ratio:1;opacity:.28;
   background:conic-gradient(from 200deg,var(--green),var(--azure),var(--green));
   -webkit-mask:url(../assets/brand/guilloche.svg) center/contain no-repeat;mask:url(../assets/brand/guilloche.svg) center/contain no-repeat;animation:d-rings-turn 140s linear infinite}
 .d-rings i + i{display:none}
-:root[data-theme="dark"] .d-rings i{opacity:.26}
+:root[data-theme="dark"] .d-rings i{opacity:.34}
 :root[data-skin] .d-rings{display:none}
 @keyframes d-rings-turn{to{transform:rotate(360deg)}}
-/* On a phone the words fill the width, so any ring big enough to hold them in its open middle falls off the screen.
-   The halo gives way there to one small rosette peeking in at the top right corner, beside the label. */
+/* On a phone the words fill the width, so the rosette shrinks to a small one peeking in at the top right corner,
+   beside the label. */
 @media (max-width:760px){
   .d-rings{height:240px;-webkit-mask-image:none;mask-image:none}
-  .d-rings i{display:none}
-  .d-rings i + i{display:block;top:-20px;left:auto;right:-110px;width:220px;margin:0;opacity:.26;animation-direction:reverse}
-  :root[data-theme="dark"] .d-rings i + i{opacity:.26}
+  .d-rings i{top:-20px;right:-120px;width:240px;opacity:.32;animation-direction:reverse}
+  :root[data-theme="dark"] .d-rings i{opacity:.36}
 }
 /* Banknote underprint (README › Ground and texture): very fine wavy lines across the whole page, like the faint print
    under a banknote's design. The lines are always further from the text colour than the paper is (paler than the paper
@@ -188,23 +186,23 @@
    screen, so on a PC it sits in the empty margin; on a phone only a sliver shows. Same rules as the halo. */
 html,body{overflow-x:clip}
 :is(#own,#ahead,#egypt,#answer,#compare,#faq){position:relative}
-:is(#own,#ahead,#egypt,#answer,#compare,#faq)::before{content:"";position:absolute;z-index:-1;top:var(--acc-top,8px);width:var(--acc,320px);aspect-ratio:1;opacity:.18;pointer-events:none;
+:is(#own,#ahead,#egypt,#answer,#compare,#faq)::before{content:"";position:absolute;z-index:-1;top:var(--acc-top,8px);width:var(--acc,340px);aspect-ratio:1;opacity:.34;pointer-events:none;
   background:linear-gradient(135deg,var(--azure),var(--green));
   -webkit-mask:url(../assets/brand/guilloche.svg) center/contain no-repeat;mask:url(../assets/brand/guilloche.svg) center/contain no-repeat;animation:d-rings-turn 180s linear infinite}
-:is(#own,#egypt,#compare)::before{right:calc(50% + 50vw - var(--acc,320px) / 2);background:linear-gradient(135deg,var(--green),var(--azure));animation-direction:reverse}
-:is(#ahead,#answer,#faq)::before{left:calc(50% + 50vw - var(--acc,320px) / 2)}
+:is(#own,#egypt,#compare)::before{right:calc(50% + 50vw - var(--acc,340px) / 2);background:linear-gradient(135deg,var(--green),var(--azure));animation-direction:reverse}
+:is(#ahead,#answer,#faq)::before{left:calc(50% + 50vw - var(--acc,340px) / 2)}
 #ahead,#compare{--acc:400px;--acc-top:-40px}
 #answer{--acc:260px;--acc-top:40px}
-:root[data-theme="dark"] :is(#own,#ahead,#egypt,#answer,#compare,#faq)::before{opacity:.22}
+:root[data-theme="dark"] :is(#own,#ahead,#egypt,#answer,#compare,#faq)::before{opacity:.4}
 :root[data-skin] :is(#own,#ahead,#egypt,#answer,#compare,#faq)::before{display:none}
 @media (max-width:760px){
-  :is(#own,#ahead,#egypt,#answer,#compare,#faq)::before{--acc:220px;opacity:.14;top:-30px}
-  :is(#own,#egypt,#compare)::before{right:calc(50% + 50vw - 50px)}
-  :is(#ahead,#answer,#faq)::before{left:calc(50% + 50vw - 50px)}
+  :is(#own,#ahead,#egypt,#answer,#compare,#faq)::before{--acc:220px;opacity:.28;top:-30px}
+  :is(#own,#egypt,#compare)::before{right:calc(50% + 50vw - 70px)}
+  :is(#ahead,#answer,#faq)::before{left:calc(50% + 50vw - 70px)}
 }
 @media (prefers-contrast:more),(forced-colors:active),print{:is(#own,#ahead,#egypt,#answer,#compare,#faq)::before{display:none}}
 @media (prefers-reduced-motion:reduce){:is(#own,#ahead,#egypt,#answer,#compare,#faq)::before{animation:none}}
-/* Banknote details (README › Ground and texture): three small touches that make Home feel engraved rather than flat,
+/* Banknote details (README › Ground and texture): two small touches that make Home feel engraved rather than flat,
    each decoration only, hidden from screen readers, never behind a sentence anyone needs to read.
    1. Microtext: the hero closes on a line of tiny repeated words in the brand gradient, like the security line printed
       on a banknote, fading out at both ends. */
@@ -212,18 +210,14 @@ html,body{overflow-x:clip}
   font:800 10px/1.6 var(--body);letter-spacing:.32em;text-indent:.32em;background:var(--punch);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.75;
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
 html[dir=rtl] .d-hero::after{content:"فلوسك كلها · في صورة واحدة · ومش على أي سيرفر · فلوسك كلها · في صورة واحدة · ومش على أي سيرفر · فلوسك كلها · في صورة واحدة · ومش على أي سيرفر · فلوسك كلها · في صورة واحدة · ومش على أي سيرفر · فلوسك كلها · في صورة واحدة · ومش على أي سيرفر · فلوسك كلها · في صورة واحدة · ومش على أي سيرفر · ";content:"فلوسك كلها · في صورة واحدة · ومش على أي سيرفر · فلوسك كلها · في صورة واحدة · ومش على أي سيرفر · فلوسك كلها · في صورة واحدة · ومش على أي سيرفر · فلوسك كلها · في صورة واحدة · ومش على أي سيرفر · فلوسك كلها · في صورة واحدة · ومش على أي سيرفر · فلوسك كلها · في صورة واحدة · ومش على أي سيرفر · " / "";letter-spacing:0;text-indent:0;font-size:11px}
-/* 2. Stage light: a soft green and azure light behind the PC and phone screens, as if they stood on a lit desk. */
-#explore .fx-stage{position:relative}
-#explore .fx-stage::before{content:"";position:absolute;z-index:-1;inset:-60px -14% -70px;pointer-events:none;
-  background:radial-gradient(50% 60% at 30% 52%,color-mix(in srgb,var(--green) 34%,transparent),transparent 70%),radial-gradient(34% 56% at 80% 50%,color-mix(in srgb,var(--azure) 32%,transparent),transparent 70%)}
-/* 3. Emblem: the Lightning mark above the page's one brand statement, engraved in fine hairlines the way a banknote
+/* 2. Emblem: the Lightning mark above the page's one brand statement, engraved in fine hairlines the way a banknote
       prints its portrait. It stands above the label, never behind a word. */
 #answer .d-head::before{content:"";display:block;width:56px;aspect-ratio:208/288;margin:0 auto 20px;pointer-events:none;
   background:linear-gradient(160deg,var(--green),var(--azure));
   -webkit-mask:url(../assets/brand/lightning-mark.svg) center/contain no-repeat,repeating-linear-gradient(#000 0 1.2px,transparent 1.2px 3px);-webkit-mask-composite:source-in;
   mask:url(../assets/brand/lightning-mark.svg) center/contain no-repeat,repeating-linear-gradient(#000 0 1.2px,transparent 1.2px 3px);mask-composite:intersect}
-:root[data-skin] .d-hero::after,:root[data-skin] #explore .fx-stage::before{display:none}
-@media (prefers-contrast:more),(forced-colors:active),print{.d-hero::after,#explore .fx-stage::before,#answer .d-head::before{display:none}}
+:root[data-skin] .d-hero::after{display:none}
+@media (prefers-contrast:more),(forced-colors:active),print{.d-hero::after,#answer .d-head::before{display:none}}
 @media (max-width:760px){.d-hero::after{margin-top:32px;font-size:9px}html[dir=rtl] .d-hero::after{font-size:10px}}
 @media (prefers-contrast:more),(forced-colors:active),print{.d-rings{display:none}}
 @media (prefers-reduced-motion:reduce){.d-rings i{animation:none}}
