@@ -4178,12 +4178,26 @@
       "id": "UX-2026.12.02.07",
       "name": "Lightning · Price in the comparison",
       "page": "index.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.02.07.html"
     },
     {
       "id": "UX-2026.12.02.08",
       "name": "Version Archive · Price in the comparison",
+      "page": "versions.html",
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.02.08.html"
+    },
+    {
+      "id": "UX-2026.12.02.09",
+      "name": "Lightning · Readable comparison in dark mode",
+      "page": "index.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.02.10",
+      "name": "Version Archive · Readable comparison in dark mode",
       "page": "versions.html",
       "status": "current",
       "archive_url": null
