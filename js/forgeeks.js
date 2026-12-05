@@ -179,7 +179,7 @@
   addEventListener('scroll',onScroll,{passive:true});onScroll();
   if(rail&&'IntersectionObserver' in window){
     var secObs=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;railLinks.forEach(function(a){var on=a.getAttribute('href')==='#'+e.target.id;a.classList.toggle('on',on);if(on)centre(a)})})},{rootMargin:'-45% 0px -50% 0px'});
-    /* under 1300px the rail is a strip under the top bar: scroll it sideways so the current section shows */
+    /* under 1500px the rail is a strip under the top bar: scroll it sideways so the current section shows */
     var centre=function(a){if(rail.scrollWidth<=rail.clientWidth)return;var x=a.offsetLeft-(rail.clientWidth-a.offsetWidth)/2;rail.scrollTo({left:Math.max(0,x),behavior:reduce?'auto':'smooth'})};
     $$('section.s,#closing,#top').forEach(function(s){secObs.observe(s)});
   }
