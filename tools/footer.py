@@ -19,7 +19,6 @@ EMAIL_GENERAL = "hello@lightningeg.com"
 EMAIL_FEEDBACK = "feedback@lightningeg.com"
 REDDIT = "https://www.reddit.com/r/LightningEg/"
 DISCORD = "https://discord.gg/fukkUs263W"
-WHATSAPP = "https://chat.whatsapp.com/DNIR1vwjegeFU9dCIOp4ET"  # owner, 2026-10-15
 
 # Lucide icons (A15): drawn at 22px with a 1.75 stroke by css/footer.css
 ICONS = {
@@ -37,7 +36,7 @@ WORDS = {
             ("mail", "General questions", f"mailto:{EMAIL_GENERAL}", EMAIL_GENERAL, False),
             ("feedback", "Feedback on the app", f"mailto:{EMAIL_FEEDBACK}", EMAIL_FEEDBACK, False),
             ("community", "Community", REDDIT, "r/LightningEg on Reddit", True),
-            ("chat", "Chat with other users", [(WHATSAPP, "WhatsApp"), (DISCORD, "Discord")], None, True),
+            ("chat", "Chat with other users", [(DISCORD, "Discord")], None, True),
         ],
         "about": "Made in Egypt.",
         "explore": "Explore",
@@ -53,7 +52,7 @@ WORDS = {
             ("mail", "أسئلة عامة", f"mailto:{EMAIL_GENERAL}", EMAIL_GENERAL, False),
             ("feedback", "رأيك في التطبيق", f"mailto:{EMAIL_FEEDBACK}", EMAIL_FEEDBACK, False),
             ("community", "المجتمع", REDDIT, "r/LightningEg على Reddit", True),
-            ("chat", "دردشة مع المستخدمين التانيين", [(WHATSAPP, "واتساب"), (DISCORD, "Discord")], None, True),
+            ("chat", "دردشة مع المستخدمين التانيين", [(DISCORD, "Discord")], None, True),
         ],
         "about": "اتعمل في مصر.",
         "explore": "استكشف",

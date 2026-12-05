@@ -214,7 +214,7 @@
     var th = trying && trying.kind === 'theme' ? trying : null, eq = equippedOf('theme');
     var line = doc.querySelector('.mkt-look-line');
     line.textContent = th ? 'Trying ' + th.name + ' for this visit.' : ms && ms.signedIn
-      ? 'Theme: ' + (eq ? eq.name : 'Mono') + '. Shown on your profile, the leaderboard and your stories.'
+      ? 'Theme: ' + (eq ? eq.name : 'Original') + '. Shown on your profile, the leaderboard and your stories.'
       : 'Sign in to keep a look. Try anything first; nothing is saved.';
     var wear = doc.querySelector('.mkt-wear');
     if (wear) {
@@ -795,6 +795,12 @@
         var it = state.items.filter(function (x) { return x.id === li.getAttribute('data-item'); })[0];
         if (it && tierOf(it) !== 'palette') tex.appendChild(li);
       });
+      // the season's theme (Christmas, while it is on sale) leads the row
+      var seasonal = Array.prototype.filter.call(tex.querySelectorAll('.mkt-cell'), function (li) {
+        var it = state.items.filter(function (x) { return x.id === li.getAttribute('data-item'); })[0];
+        return it && it.available_until;
+      });
+      seasonal.reverse().forEach(function (li) { tex.insertBefore(li, tex.firstChild); });
       drawTiers(state);
       if (apps.length) drawFeatured();
       loadExtras(state);
