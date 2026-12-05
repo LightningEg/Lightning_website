@@ -22,12 +22,18 @@
 .themes-demo .th-frame.is-on{opacity:1;visibility:visible;transition:opacity .7s ease}
 .themes-demo .th-frame:focus-visible{outline:3px solid var(--green);outline-offset:-3px}
 .themes-demo .th-frame img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top left}
+/* the phone beside the PC screen: same theme, same moment; it turns with the picker (js toggles .is-on on every [data-th-frame]) */
+.themes-demo .th-pair{display:flex;align-items:flex-end;gap:clamp(10px,2.4vw,26px)}
+.themes-demo .th-pair>.d-frame{flex:1 1 0;min-width:0}
+.themes-demo .th-phones{display:grid;flex:0 0 clamp(88px,21%,210px)}
+.themes-demo .th-phone{grid-area:1/1;display:block;width:100%;height:auto;aspect-ratio:720/1520;object-fit:cover;object-position:top;border:1px solid var(--th-glow);border-radius:clamp(14px,2.6vw,26px);box-shadow:0 0 0 1px var(--th-glow),0 0 34px -8px var(--th-glow),var(--shadow-screen);opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s .7s}
+.themes-demo .th-phone.is-on{opacity:1;visibility:visible;transition:opacity .7s ease}
 :root[data-theme="dark"] .themes-demo .th-tab{background:var(--panel)}
 :root[data-theme="dark"] .themes-demo .th-tab[aria-selected="true"]{background:#E3F6EC;border-color:#E3F6EC;color:#0A2442}
 .themes-demo .th-cap{max-width:42em;margin-inline:auto}
 @media (prefers-reduced-motion:reduce){
   .themes-demo .th-thread::after{animation:none;width:100%;opacity:.5}
-  .themes-demo .th-frame,.themes-demo .th-frame.is-on{transition:none}
+  .themes-demo .th-frame,.themes-demo .th-frame.is-on,.themes-demo .th-phone,.themes-demo .th-phone.is-on{transition:none}
 }
 @media (max-width:640px){
   .themes-demo .th-tabs{gap:6px;margin-bottom:14px}
