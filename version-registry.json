@@ -4304,8 +4304,8 @@
       "id": "UX-2026.12.05.17",
       "name": "Index · The app is published",
       "page": "index.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.05.17.html"
     },
     {
       "id": "UX-2026.12.05.18",
@@ -4401,6 +4401,20 @@
     {
       "id": "UX-2026.12.05.31",
       "name": "Version Archive · The app is published",
+      "page": "versions.html",
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.05.31.html"
+    },
+    {
+      "id": "UX-2026.12.05.32",
+      "name": "Lightning · Counted as one, as a tally",
+      "page": "index.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.05.33",
+      "name": "Version Archive · Counted as one, as a tally",
       "page": "versions.html",
       "status": "current",
       "archive_url": null

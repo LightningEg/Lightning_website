@@ -80,8 +80,8 @@ reports/            dated audits with evidence; reports/README.md is the catalog
 css/theme.css       light/dark switch
 css/motion.css      small motion on the home page, Features, How It Works, Downloads and the guides (see Motion below)
 js/motion.js        count-up figures, the rolling calculator answer, lists arriving item by item and scroll reveal
-css/wow.css, js/wow.js the wow moment on the home page and test.html (see Motion below)
-js/vendor/          GSAP 3.15 and ScrollTrigger, hosted here; js/wow.js fetches them after the page loads
+css/wow.css, js/wow.js the wow moment on the home page: a one-time tally (see Motion below)
+js/vendor/          GSAP 3.15 and ScrollTrigger, kept for the archived Home snapshots before UX-2026.12.05.32; no live page loads them
 css/dev-dock.css    testing panel (page version + UX test)
 js/dev-dock.js      builds the testing panel on every version
 js/theme.js         picks and remembers the theme
@@ -321,7 +321,7 @@ The home page, Features, How It Works, Downloads, Guides and every guide load `c
 - Without the script, every figure shows as written.
 - Every count ends on the page's own text, so a figure always matches its screen (B07).
 - To add it to another page, link both files after the page's own CSS; page fades need both pages to load `css/motion.css`.
-- **The wow moment** (`css/wow.css`, `js/wow.js`): in section 1 the money tiles (since 2026-10-29: three places and one Six more places tile, which together add to the nine-places figure) pour into one sticky *In Your Accounts* figure as you scroll, which adds them up to the first line of the breakdown. Each tile takes 420px of scroll, tiles side by side go 160px apart, and the figure trails the scroll by about a second, so the eye can follow. Before the first tile moves the figure shows a dash, not 0 EGP (2026-10-29). GSAP + ScrollTrigger (about 46 KB compressed, `js/vendor/`) are fetched only after the page has loaded. `<body data-wow-always>` plays it even with *reduce motion* on: the home page has it (owner's choice, 2026-10-06), and so does `test.html` (`noindex`, not in the sitemap or any menu).
+- **The wow moment** (`css/wow.css`, `js/wow.js`; a tally since `UX-2026.12.05.32`): in section 1, when the money tiles (three places and one Six more places tile, which together add to the nine-places figure) come into view, each tile in turn lifts and lights up where it stands, about 0.4 s apart, while the *In Nine Places* figure above counts up by its amount and the line names it ("+157,582 · CIB Payroll"); it ends on the page's own total and "Counted as one", in about 2 seconds, once. It runs by time, not scroll: nothing sticks and nothing leaves, so the tiles stay readable afterwards. No library (about 2 KB). `<body data-wow-always>` plays it even with *reduce motion* on (small motion; owner's choice, 2026-10-06). It replaced the GSAP scroll fly-in (2026-10-06 to 2026-12-05), whose tiles crossed the heading, slid under a sticky card and left an empty gap (owner, 2026-12-05).
 
 - **Own versus hold** (`css/own-hold.css`, `js/own-hold.js`; Home and the Arabic Home, section 2, since 2026-11-01): an illustration (B07, guideline 3.37), not Mohab: one 100,000 EGP balance splits in three steps, 10,000 someone else's (neutral), 25,000 still owed (soft rose), and the figure rolls down to 65,000 yours (azure). Plays about 2.6 s when the card is in view, resets once the scene leaves the screen, ends on the page's own text; a scene on screen at load is never armed. Small motion, so it plays with reduce motion on.
 - **The banknote halo** on Home's hero turns once in 140 seconds, the band's halo once in four and a half minutes, behind content; it is big motion, so reduced motion holds it still (README › Ground and texture).
