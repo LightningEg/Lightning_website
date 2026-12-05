@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('lightning-geeks-theme');if(/^(mono|paper|meadow|nile|ocean|tokyo|dracula|rose|synthwave|phosphor|amber|solarized|moss|garnet|frost|papyrus|cotton|dendera|christmas)$/.test(t))document.documentElement.dataset.theme=t;}catch(_){}</script>
-  <link rel="stylesheet" href="css/forgeeks.css?v=20261205-geeks-christmas-1">
+  <link rel="stylesheet" href="css/forgeeks.css?v=20261205-geeks-original-1">
   <link rel="stylesheet" href="css/forgeeks-moments.css?v=20261122-moments-1">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://lightningeg.com/forgeeks.html#page", "url": "https://lightningeg.com/forgeeks.html", "name": "Help build a local-first finance app in Python · Lightning", "description": "Lightning is a local-first money app for Egypt in Python, FastAPI and SQLite, with its code on GitHub. Pick a good first issue and send your first pull request.", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "@id": "https://lightningeg.com/#website", "url": "https://lightningeg.com/", "name": "Lightning"}, "breadcrumb": {"@id": "https://lightningeg.com/forgeeks.html#crumbs"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Lightning", "item": "https://lightningeg.com/"}, {"@type": "ListItem", "position": 2, "name": "For Geeks", "item": "https://lightningeg.com/forgeeks.html"}], "@id": "https://lightningeg.com/forgeeks.html#crumbs"}, {"@type": "SoftwareSourceCode", "@id": "https://lightningeg.com/forgeeks.html#code", "name": "Lightning", "description": "Lightning is a free, local-first money app for salaried people in Egypt. The code is public, so every claim here comes with the file or command that proves it. Pick one small task and build it with us, in your browser.", "codeRepository": "https://github.com/LightningEg/Lightning", "programmingLanguage": ["Python", "JavaScript"], "runtimePlatform": "Python 3.11+", "license": "https://github.com/LightningEg/Lightning/blob/main/LICENSE", "author": {"@id": "https://lightningeg.com/#organization"}, "targetProduct": {"@id": "https://lightningeg.com/#app"}}]}</script>
 </head>
@@ -236,14 +236,14 @@
         </div>
         <div class="reveal">
           <div class="stats">
-            <div class="stat"><b data-count="78558">78,558</b><span>lines of Python</span></div>
-            <div class="stat"><b data-count="3069">3,069</b><span>test functions</span></div>
-            <div class="stat"><b data-count="389">389</b><span>test files</span></div>
-            <div class="stat"><b data-count="76">76</b><span>append-only migrations</span></div>
+            <div class="stat"><b data-count="94123">94,123</b><span>lines of Python</span></div>
+            <div class="stat"><b data-count="3981">3,981</b><span>test functions</span></div>
+            <div class="stat"><b data-count="518">518</b><span>test files</span></div>
+            <div class="stat"><b data-count="97">97</b><span>append-only migrations</span></div>
             <div class="stat"><b data-count="7">7</b><span>import contracts, all kept</span></div>
             <div class="stat"><b>0</b><span>frontend build steps</span></div>
           </div>
-          <p class="stats-note">// counted 2026-11-09 on main. Clone it and run the same commands: if a number is wrong, that's an issue we want.</p>
+          <p class="stats-note">// counted 2026-12-05 on main. Clone it and run the same commands: if a number is wrong, that's an issue we want.</p>
         </div>
       </div>
     </div>
@@ -362,7 +362,6 @@ amount_e6 = <span class="s2">450_000_000</span>   <span class="c"># 450 EGP</spa
       <div><h4>Community</h4><ul>
         <li><a href="community.html" target="_blank" rel="noopener">Builders and leaderboard</a></li>
         <li><a href="https://discord.gg/fukkUs263W" target="_blank" rel="noopener">Discord</a></li>
-        <li><a href="https://chat.whatsapp.com/DNIR1vwjegeFU9dCIOp4ET" target="_blank" rel="noopener">WhatsApp</a></li>
         <li><a href="https://www.reddit.com/r/LightningEg/" target="_blank" rel="noopener">r/LightningEg</a></li>
         <li><a href="mailto:geeks@lightningeg.com">geeks@lightningeg.com</a></li>
         <li><a href="index.html" target="_blank" rel="noopener">Lightning, the app</a></li>
@@ -374,10 +373,10 @@ amount_e6 = <span class="s2">450_000_000</span>   <span class="c"># 450 EGP</spa
 
 <div class="toast" id="toast" role="status"></div>
 
-<script src="js/forgeeks.js?v=20261205-geeks-christmas-1"></script>
+<script src="js/forgeeks.js?v=20261205-geeks-original-1"></script>
 <script src="js/vendor/supabase-2.118.0.js"></script>
-<script src="js/forgeeks-config.js?v=20261205-geeks-christmas-1"></script>
-<script src="js/forgeeks-auth.js?v=20261205-geeks-christmas-1"></script>
+<script src="js/forgeeks-config.js?v=20261205-geeks-original-1"></script>
+<script src="js/forgeeks-auth.js?v=20261205-geeks-original-1"></script>
 <script>
 (function(){
   'use strict';
@@ -417,9 +416,9 @@ amount_e6 = <span class="s2">450_000_000</span>   <span class="c"># 450 EGP</spa
   function prompt(cmd){return '<span class="p">❯</span> '+esc(cmd)}
   var SCRIPT=[
     {c:'git clone https://github.com/LightningEg/Lightning.git && cd Lightning',o:['<span class="d">Cloning into \'Lightning\'... done.</span>']},
-    {c:"find lightning -name '*.py' | xargs cat | wc -l",o:['78558']},
-    {c:'grep -rhE "^\\s*(async )?def test_" tests | wc -l',o:['3069']},
-    {c:'ls lightning/database/migrations | wc -l',o:['76']},
+    {c:"find lightning -name '*.py' | xargs cat | wc -l",o:['94123']},
+    {c:'grep -rhE "^\\s*(async )?def test_" tests | wc -l',o:['3981']},
+    {c:'ls lightning/database/migrations | wc -l',o:['97']},
     {c:'cat .notes',o:['<span class="d">found something strange. type</span> <span class="ok">gattaca</span> <span class="d">for more.</span>']},
     {c:'lint-imports',o:['<span class="d">Layers: each layer may only import the layers below it</span> <span class="ok">KEPT</span>','<span class="d">… 6 more contracts</span> <span class="ok">KEPT</span>','','Contracts: <span class="ok">7 kept</span>, 0 broken.']},
     {c:'python -m lightning --demo',o:['<span class="d">The sample year, rebuilt on every start</span>','serving on <span class="a2">http://127.0.0.1:8766</span>']}
@@ -434,7 +433,7 @@ amount_e6 = <span class="s2">450_000_000</span>   <span class="c"># 450 EGP</spa
     contribute:function(){return ['<span class="ok">1 pick it</span>    comment /take on a good first issue: a bot assigns it to you   <a class="a2" href="https://github.com/LightningEg/Lightning/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22+no%3Aassignee" target="_blank" rel="noopener">open tasks</a>','<span class="ok">2 change it</span>  edit in a Codespace, an editor in your browser; commit, sync   <a class="a2" href="https://codespaces.new/LightningEg/Lightning?quickstart=1" target="_blank" rel="noopener">open one</a>','<span class="ok">3 send it</span>    open a pull request with Closes #123','<span class="d">checks run, we review, and the issue closes itself.</span> <a class="a2" href="forgeeks-guide.html">every click →</a>']},
     clone:function(){copy('git clone https://github.com/LightningEg/Lightning.git');return ['<span class="d">copied:</span> git clone https://github.com/LightningEg/Lightning.git']},
     license:function(){return ['PolyForm Noncommercial 1.0.0. Source-available, not OSI open source.','<span class="d">read, run and change it for non-commercial use. you keep the copyright in what you send; the owner may relicense it as part of Lightning, commercially too.</span>']},
-    contact:function(){return ['code, architecture, security: <span class="a2">geeks@lightningeg.com</span>','everything else:             <span class="a2">hello@lightningeg.com</span>','chat:     <a class="a2" href="https://discord.gg/fukkUs263W" target="_blank" rel="noopener">discord</a> · <a class="a2" href="https://chat.whatsapp.com/DNIR1vwjegeFU9dCIOp4ET" target="_blank" rel="noopener">whatsapp</a>','reddit:   <a class="a2" href="https://www.reddit.com/r/LightningEg/" target="_blank" rel="noopener">r/LightningEg</a>']},
+    contact:function(){return ['code, architecture, security: <span class="a2">geeks@lightningeg.com</span>','everything else:             <span class="a2">hello@lightningeg.com</span>','chat:     <a class="a2" href="https://discord.gg/fukkUs263W" target="_blank" rel="noopener">discord</a>','reddit:   <a class="a2" href="https://www.reddit.com/r/LightningEg/" target="_blank" rel="noopener">r/LightningEg</a>']},
     whoami:function(){return ['geek. welcome.']},
     secret:function(){return ['<span class="d">close. the word is in the replay above.</span>']},
     gattaca:function(){return ['<span class="d">actually, the main reason we opened the code?</span>','it\'s not fun building alone :)','<span class="d">— the founder. type</span> <span class="ok">contribute</span> <span class="d">to help.</span>']},

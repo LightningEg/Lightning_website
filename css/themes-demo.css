@@ -33,3 +33,5 @@
   .themes-demo .th-tabs{gap:6px;margin-bottom:14px}
   .themes-demo .th-tab{padding:0 14px;font-size:14px}
 }
+.themes-demo .th-stage[data-th-on="christmas"]{--th-thread:#0a2442;--th-glow:rgba(10,36,66,.18)}
+.themes-demo .th-stage[data-th-on="christmas-night"]{--th-thread:#e9c46a;--th-glow:rgba(233,196,106,.24)}

@@ -1,8 +1,8 @@
 {
  "about": "Which folder under assets/app/ holds each screen the live pages show. Edit here, then: python tools/shots.py apply. See tools/shots.py.",
  "folders": {
-  "en": "mohab-year-2026-11-20",
-  "ar": "ar-2026-11-20"
+  "en": "mohab-year-2026-12-05",
+  "ar": "ar-2026-12-05"
  },
  "shots": {
   "sync-pc": {
@@ -10,20 +10,32 @@
    "ar": "ar-2026-10-21"
   },
   "dendera-spending": {
-   "en": "themes-2026-11-20",
-   "ar": "themes-2026-11-20"
+   "en": "themes-2026-12-05",
+   "ar": "themes-2026-12-05"
   },
   "dendera-night-budget": {
-   "en": "themes-2026-11-20",
-   "ar": "themes-2026-11-20"
+   "en": "themes-2026-12-05",
+   "ar": "themes-2026-12-05"
   },
   "papyrus-overview": {
-   "en": "themes-2026-11-20",
-   "ar": "themes-2026-11-20"
+   "en": "themes-2026-12-05",
+   "ar": "themes-2026-12-05"
   },
   "sync-phone": {
    "en": "mohab-year-2026-11-14",
    "ar": "ar-2026-11-14"
+  },
+  "phone-import": {
+   "en": "mohab-year-2026-11-20",
+   "ar": "ar-2026-11-20"
+  },
+  "christmas-overview": {
+   "en": "themes-2026-12-05",
+   "ar": "themes-2026-12-05"
+  },
+  "christmas-night-overview": {
+   "en": "themes-2026-12-05",
+   "ar": "themes-2026-12-05"
   }
  },
  "pages": {}
