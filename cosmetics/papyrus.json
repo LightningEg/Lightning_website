@@ -26,7 +26,8 @@
       "transfer": "#B7C0D8",
       "warning": "#F2C86B",
       "focus": "#F0CB74",
-      "hero": "#FFF2CF"
+      "hero": "#FFF2CF",
+      "ornament": "#FFF2CF"
     },
     "brand": {
       "logoVariant": "on-dark"
@@ -36,7 +37,7 @@
       "textureStrength": "subtle",
       "artwork": "guilloche-rosette",
       "vignette": "soft",
-      "ambient": "none",
+      "ambient": "glow-drift",
       "equip": "unveil"
     },
     "header": {
@@ -55,17 +56,17 @@
       "surface": "raised",
       "edge": "accent",
       "finish": "lacquer",
-      "grain": "fibre",
+      "grain": "none",
       "edgeStyle": "foil",
       "depth": "high",
       "artwork": "lotus-line",
-      "sheen": "edge-glint"
+      "sheen": "none"
     },
     "cards": {
       "surface": "surface",
       "border": "border",
       "finish": "satin",
-      "grain": "film",
+      "grain": "none",
       "edgeLight": "soft",
       "depth": "mid",
       "hover": "light"
@@ -107,7 +108,7 @@
       "surface": "raised",
       "backdrop": "background",
       "finish": "lacquer",
-      "grain": "film",
+      "grain": "none",
       "depth": "high",
       "shade": "blur",
       "enter": "rise"

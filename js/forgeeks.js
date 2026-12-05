@@ -46,7 +46,8 @@
     /* textured tier (guideline/themes.md section 7): a palette plus a woven texture behind the page, 600 Cotton */
     {id:'papyrus',name:'Papyrus',note:'Nile night and gold over papyrus fibres, with a travelling gold thread',c:['#070b16','#e9edf7','#b7c0d8','#e6b450'],tex:'papyrus',paid:true,price:1000},
     {id:'cotton',name:'Cotton',note:'warm paper light over a cotton weave',c:['#f4f1ea','#161616','#45413a','#a8401c'],light:true,tex:'cotton',paid:true,price:600},
-    {id:'dendera',name:'Dendera',note:'temple pigments on aged papyrus: lapis, gold, turquoise and red ochre, with a slow pigment thread',c:['#f1e6cc','#1e1a14','#54483a','#1f3f8c'],light:true,tex:'dendera',paid:true,price:1000}
+    {id:'dendera',name:'Dendera',note:'temple pigments on aged papyrus: lapis, gold, turquoise and red ochre, with a slow pigment thread',c:['#f1e6cc','#1e1a14','#54483a','#1f3f8c'],light:true,tex:'dendera',paid:true,price:1000},
+    {id:'christmas',name:'Christmas',note:'pine night and candlelight gold, a red bow and a garland, for the season',c:['#0b2219','#fff8f0','#c3ccc6','#e9c46a'],paid:true,price:1000}
   ];
   var btn=$('#theme-btn'),tm=$('#themes'),grid=$('#theme-list'),nameEl=$('#theme-name'),meta=doc.querySelector('meta[name="theme-color"]');
   var saved=root.dataset.theme||'mono',cursor=0,listeners=[],lastFocus=null;

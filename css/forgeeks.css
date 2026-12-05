@@ -21,6 +21,8 @@
 /* textured tier: Papyrus wears Nile's tokens, Cotton wears Paper's; the texture itself is css/textures.css */
 :root[data-theme="papyrus"]{--bg:#070b16;--panel:#0c1222;--well:#090e1b;--ink:#e9edf7;--dim:#b7c0d8;--faint:#28324d;--line:rgba(230,180,80,.15);--line-strong:rgba(230,180,80,.36);--accent:#e6b450;--accent2:#4fb3c9;--btn:#e6b450;--btn-ink:#120d02;--particle:214,224,245;--glow:230,180,80}
 :root[data-theme="dendera"]{color-scheme:only light;--bg:#f1e6cc;--panel:#faf3e2;--well:#ecdfc3;--ink:#1e1a14;--dim:#54483a;--faint:#cdbd97;--line:rgba(30,26,20,.13);--line-strong:rgba(30,26,20,.32);--accent:#1f3f8c;--accent2:#0f6e6a;--btn:#1f3f8c;--btn-ink:#fffbf1;--particle:30,26,20;--glow:31,63,140}
+/* Christmas (Google Play product christmas): pine night and candlelight gold; on the sites a palette, the garland and bow are the app's */
+:root[data-theme="christmas"]{--bg:#0b2219;--panel:#102c22;--well:#0e261d;--ink:#fff8f0;--dim:#c3ccc6;--faint:#2c5243;--line:rgba(255,248,240,.11);--line-strong:rgba(255,248,240,.26);--accent:#e9c46a;--accent2:#dde1e6;--btn:#e9c46a;--btn-ink:#0b2219;--particle:255,248,240;--glow:233,196,106}
 :root[data-theme="cotton"]{color-scheme:only light;--bg:#f4f1ea;--panel:#fbf9f4;--well:#ece8de;--ink:#161616;--dim:#45413a;--faint:#cbc5b8;--line:rgba(22,22,22,.13);--line-strong:rgba(22,22,22,.32);--accent:#a8401c;--accent2:#2f6f62;--btn:#161616;--btn-ink:#f4f1ea;--particle:30,28,24;--glow:168,64,28}
 
 *,*::before,*::after{box-sizing:border-box}

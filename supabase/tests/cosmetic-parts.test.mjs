@@ -23,9 +23,11 @@ for(const id of themes){
 for(const id of ['nile','cotton','papyrus','dendera']){const m=read(id);assert.equal(m.status,'paid');assert.equal(m.version,1);}
 // Dendera's night is the same purchase as Dendera: the app wears it with Dendera's licence (its item)
 {const n=read('dendera-night');assert.equal(n.item,'dendera');assert.equal(n.status,'paid');assert.equal(n.version,read('dendera').version);}
+// Christmas's id is its Google Play product id, christmas (owner, 2026-12-05); its night rides on the same licence
+{const d=read('christmas'),n=read('christmas-night');assert.equal(d.status,'paid');assert.equal(d.version,1);assert.equal(n.item,'christmas');assert.equal(n.version,d.version);}
 assert.equal(read('royal-obsidian-gold').status,'test-preview');
 // one continuous motion at most
-{const m=read('papyrus');assert.equal(m.parts.hero.sheen,'edge-glint');const two=structuredClone(m);two.parts.header.thread='security-thread';assert.throws(()=>requireComplete(two,contract),/One continuous motion/);}
+{const m=read('papyrus');assert.equal(m.parts.ground.ambient,'glow-drift');const two=structuredClone(m);two.parts.header.thread='security-thread';assert.throws(()=>requireComplete(two,contract),/One continuous motion/);}
 // the default is the complete fallback; a broken theme rolls back whole
 {const baseline=read('lightning-default'),t=read('nile');t.parts={palette:{accent:'#3FD0E0'}};const r=resolve(t,baseline,contract);assert.equal(r.fallback,false);assert.equal(r.parts.palette.surface,baseline.parts.palette.surface);
  t.parts.layout={width:'900px'};assert.deepEqual(resolve(t,baseline,contract),{parts:baseline.parts,fallback:true});}
