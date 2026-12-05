@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <script>try{var t=localStorage.getItem('lightning-geeks-theme');if(/^(mono|paper|meadow|nile|ocean|tokyo|dracula|rose|synthwave|phosphor|amber|solarized|moss|garnet|frost|papyrus|cotton|dendera|christmas)$/.test(t))document.documentElement.dataset.theme=t;}catch(_){}</script>
-  <link rel="stylesheet" href="css/forgeeks.css?v=20261205-geeks-christmas-1">
+  <link rel="stylesheet" href="css/forgeeks.css?v=20261205-geeks-original-1">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://lightningeg.com/forgeeks-roadmap.html#page", "url": "https://lightningeg.com/forgeeks-roadmap.html", "name": "Lightning roadmap: the core, Google Play, App Store", "description": "The Lightning roadmap: finish the core and open it to contributors, then Google Play, then the App Store. What is done, what we are on, what comes next.", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "@id": "https://lightningeg.com/#website", "url": "https://lightningeg.com/", "name": "Lightning"}, "breadcrumb": {"@id": "https://lightningeg.com/forgeeks-roadmap.html#crumbs"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Lightning", "item": "https://lightningeg.com/"}, {"@type": "ListItem", "position": 2, "name": "For Geeks", "item": "https://lightningeg.com/forgeeks.html"}, {"@type": "ListItem", "position": 3, "name": "Roadmap", "item": "https://lightningeg.com/forgeeks-roadmap.html"}], "@id": "https://lightningeg.com/forgeeks-roadmap.html#crumbs"}]}</script>
 </head>
 <body class="no-js">
@@ -89,7 +89,7 @@
       </div>
       <nav class="track" aria-label="Milestones">
         <a href="#core"><b>M1 · ongoing</b><span>Finish the core, open the workflow</span><small>backend, features, contributors</small></a>
-        <a class="now" href="#play"><b>M2 · now</b><span>Publish on Google Play</span><small>closed test now, public 1 December</small></a>
+        <a class="now" href="#play"><b>M2 · live</b><span>Publish on Google Play</span><small>live on Google Play</small></a>
         <a href="#ios"><b>M3 · later</b><span>Publish on the App Store</span><small>iOS, TestFlight, release</small></a>
       </nav>
     </div>
@@ -110,7 +110,7 @@
         <div class="lane reveal">
           <h3>1a · backend and features<span>the app works, end to end</span></h3>
           <ul class="items">
-          <li class="is-done"><span class="st done">[done]</span><p><b>The core, public since v1.5.0, now v2.3.2</b>Ledger, budget, reports, investments, certificates and gold, cash planning, bank CSV import, Arabic. One ledger, every figure traceable. Windows ZIP and Android APK are on the Downloads page.</p></li>
+          <li class="is-done"><span class="st done">[done]</span><p><b>The core, public since v1.5.0, now v2.4.0</b>Ledger, budget, reports, investments, certificates and gold, cash planning, bank CSV import, Arabic. One ledger, every figure traceable. Windows ZIP and Android APK are on the Downloads page.</p></li>
           <li data-stack="python web" class="is-done"><span class="st done">[done]</span><p><b>Themes and a store</b>Paid app themes, unlocked once per profile with a code; the store, rewards and leaderboard run on the site. They never change a number.<span class="meta"><span class="code">plan 10C</span> <a class="accent" href="https://github.com/LightningEg/Lightning/blob/main/issues/10-looks-and-store/NF-10C-theme-materials-acceptance.md" rel="noopener" target="_blank">read the plan ↗</a></span></p></li>
           <li class="is-done"><span class="st done">[done]</span><p><b>Phone and PC, paired</b>Encrypted profiles on both, paired directly with no cloud. Bank SMS for CIB and NBE, review-only.</p></li>
           <li data-stack="python"><span class="st now">[now]</span><p><b>Edit anywhere, one home confirms</b>Edit on the phone or the PC; the home device confirms each change. Pairing already finds nearby devices and checks a six-digit number.<span class="meta"><span class="code">plan 4A, 4B</span> <a class="accent" href="https://github.com/LightningEg/Lightning/blob/main/issues/4-edit-journal-and-devices/NF-4A-edit-journal.md" rel="noopener" target="_blank">read the plan ↗</a></span></p></li>
@@ -144,10 +144,10 @@
   <section class="s" id="play" aria-labelledby="t-play">
     <div class="wrap">
       <div class="s-head reveal">
-        <div class="s-num"><b>M2</b> / now</div>
+        <div class="s-num"><b>M2</b> / live</div>
         <div>
           <h2 id="t-play">Publish on <span class="hi">Google Play.</span></h2>
-          <p class="s-sub">The store build is finished and Lightning is in a closed test on Google Play. The public release is planned for 1 December, after the test and Play's review. The answers we give Google, each from the code that proves it, are in <a class="accent" href="https://github.com/LightningEg/Lightning/blob/main/docs/google-play.md" rel="noopener" target="_blank">docs/google-play.md ↗</a></p>
+          <p class="s-sub">The store build is finished, the closed test is behind us and Lightning is live on Google Play. The answers we give Google, each from the code that proves it, are in <a class="accent" href="https://github.com/LightningEg/Lightning/blob/main/docs/google-play.md" rel="noopener" target="_blank">docs/google-play.md ↗</a></p>
           <div class="ms-meter"><i style="--p:0.750"></i><span>6 of 8 done · 1 in progress</span></div>
         </div>
       </div>
@@ -160,8 +160,8 @@
           <li data-stack="android python" class="is-done"><span class="st done">[done]</span><p><b>Themes through Google Play Billing</b>The Play build sells themes with Play and shows no other way to pay. One purchase unlocks up to five profiles of the same Google account, and can reach the website account too.</p></li>
           <li data-stack="android" class="is-done"><span class="st done">[done]</span><p><b>Data safety, told plainly</b>The privacy notice covers the app; the Data safety form, the content rating and the reviewers' route through the sample year all say the same thing.</p></li>
           <li data-stack="android" class="is-done"><span class="st done">[done]</span><p><b>A store listing in two languages</b>English and Egyptian Arabic, with eight phone slides made from the sample year.</p></li>
-          <li data-stack="android"><span class="st now">[now]</span><p><b>A closed test</b>Testers on Play's closed track for 14 days, as Google asks of a new app. Want in? <a class="accent" href="current-status.html#android">Become a tester</a> from Downloads.</p></li>
-          <li data-stack="android"><span class="st next">[next]</span><p><b>Public release, planned for 1 December</b>Theme prices set in the Console, Play's review, then Lightning is on Google Play and updates arrive like any other app's.</p></li>
+          <li data-stack="android" class="is-done"><span class="st done">[done]</span><p><b>A closed test</b>Testers ran the build on Play's closed track for 14 days, as Google asks of a new app.</p></li>
+          <li data-stack="android"><span class="st done">[done]</span><p><b>Public release</b>Theme prices are set in the Console and Lightning is on Google Play and updates arrive like any other app's.</p></li>
           </ul>
         </div>
     </div>
@@ -234,7 +234,6 @@
       <div><h4>Community</h4><ul>
         <li><a href="community.html" target="_blank" rel="noopener">Builders and leaderboard</a></li>
         <li><a href="https://discord.gg/fukkUs263W" target="_blank" rel="noopener">Discord</a></li>
-        <li><a href="https://chat.whatsapp.com/DNIR1vwjegeFU9dCIOp4ET" target="_blank" rel="noopener">WhatsApp</a></li>
         <li><a href="https://www.reddit.com/r/LightningEg/" target="_blank" rel="noopener">r/LightningEg</a></li>
         <li><a href="mailto:geeks@lightningeg.com">geeks@lightningeg.com</a></li>
         <li><a href="index.html" target="_blank" rel="noopener">Lightning, the app</a></li>
@@ -247,9 +246,9 @@
 <div class="toast" id="toast" role="status"></div>
 
 <script src="js/forgeeks-roadmap.js?v=20261029-filter-1" defer></script>
-<script src="js/forgeeks.js?v=20261205-geeks-christmas-1"></script>
+<script src="js/forgeeks.js?v=20261205-geeks-original-1"></script>
 <script src="js/vendor/supabase-2.118.0.js"></script>
-<script src="js/forgeeks-config.js?v=20261205-geeks-christmas-1"></script>
-<script src="js/forgeeks-auth.js?v=20261205-geeks-christmas-1"></script>
+<script src="js/forgeeks-config.js?v=20261205-geeks-original-1"></script>
+<script src="js/forgeeks-auth.js?v=20261205-geeks-original-1"></script>
 </body>
 </html>

@@ -92,6 +92,12 @@ await test('seed: Mono alone is free, default and active', async () => {
   assert.ok(r.every(x => x.price === 0 && x.active));
 });
 
+await test('seed: the free default is shown as Original (the id stays mono, Meadow stays a paid palette)', async () => {
+  const r = (await q(`select id, name, price from public.catalog_items where id in ('mono', 'meadow') order by id`)).rows;
+  assert.deepEqual(r.map(x => [x.id, x.name]), [['meadow', 'Meadow'], ['mono', 'Original']]);
+  assert.ok(r.find(x => x.id === 'meadow').price > 0, 'Meadow is paid');
+});
+
 await test('seed: the theme list in js/forgeeks.js matches the catalog (ids, paid flag, price)', async () => {
   const js = readFileSync(new URL('../../js/forgeeks.js', import.meta.url), 'utf8');
   const entries = [...js.matchAll(/\{id:'([a-z0-9-]+)',name:'[^']*',note:'(?:[^'\\]|\\.)*',c:\[[^\]]*\](?:,light:true)?(?:,tex:'[a-z]+')?(?:,paid:true,price:(\d+))?(?:,archived:true)?\}/g)]

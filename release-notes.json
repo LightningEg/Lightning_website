@@ -1,30 +1,42 @@
 {
-  "version": "2.3.2",
-  "source": "The release notes of the app repository (RELEASES.md), shortened to what a person would notice. English is the source; the Arabic beside it is written in Egyptian Arabic.",
-  "items": [
-    {
-      "en_title": "A New Phone, With a Plan Tab.",
-      "en": "Every phone screen has a new card design, and a Plan tab shows what is due before payday: your bills, loans and what you set aside.",
-      "ar_title": "تليفون بشكل جديد وتبويب الخطة.",
-      "ar": "كل شاشة في التليفون بتصميم كروت جديد، وتبويب الخطة بيوريك المطلوب قبل يوم القبض: فواتيرك وقروضك واللي حاططه على جنب."
-    },
-    {
-      "en_title": "A Big Purchase Won’t Skew Your Budget.",
-      "en": "Leave one purchase, with its refunds, out of budget averages. Budget also shows next month as it will start, before the month begins.",
-      "ar_title": "مشتريات كبيرة مش هتبوّظ ميزانيتك.",
-      "ar": "استبعد مشتريات واحدة، مع مرتجعاتها، من متوسطات الميزانية. والميزانية كمان بتوريك الشهر الجاي زي ما هيبدأ، قبل ما الشهر يبدأ."
-    },
-    {
-      "en_title": "A More Honest Safe to Spend.",
-      "en": "Refilling the emergency fund by what the plan asks no longer lowers it, a side income before your salary adds to it, and you can count a fund you can sell in days as free cash.",
-      "ar_title": "المتاح للصرف أدق.",
-      "ar": "تعبئة صندوق الطوارئ بالمبلغ اللي الخطة طلبته مبقتش بتقلله، ودخل جانبي قبل المرتب بيزوّده، وتقدر تحسب صندوق تبيعه في كام يوم ضمن الكاش الحر."
-    },
-    {
-      "en_title": "Targets by Risk Level.",
-      "en": "Set your target mix as low, medium and high risk, and move any holding to the level you want. A money market fund can count toward your low-risk share.",
-      "ar_title": "أهدافك حسب مستوى المخاطرة.",
-      "ar": "حدد توزيعك المستهدف: مخاطرة قليلة ومتوسطة وعالية، وانقل أي أصل للمستوى اللي عايزه. صندوق سوق النقد ممكن يتحسب ضمن نصيبك قليل المخاطرة."
-    }
-  ]
+ "version": "2.4.0",
+ "source": "The release notes of the app repository (RELEASES.md), shortened to what a person would notice. English is the source; the Arabic beside it is written in Egyptian Arabic.",
+ "items": [
+  {
+   "en_title": "A Christmas Theme.",
+   "en": "A Christmas theme with a twinkling garland, a red bow and snow at night, sold on Google Play and on the website while the season lasts.",
+   "ar_title": "ثيم الكريسماس.",
+   "ar": "ثيم كريسماس بحبل إضاءة بيلمع، وفيونكة حمرا، وتلج بالليل، بيتباع على جوجل بلاي وعلى الموقع طول الموسم."
+  },
+  {
+   "en_title": "Budget Says What Is Left.",
+   "en": "Budget shows what is left in your plan and what is left for everyday side by side, answers “Can I afford this?” and covers an overspend in one tap.",
+   "ar_title": "الميزانية بتقولك المتبقي كام.",
+   "ar": "الميزانية بتوريك المتبقي في خطتك والمتبقي للمصاريف اليومية جنب بعض، وبتجاوب على «أقدر أشتري ده؟»، وبتغطي أي زيادة في الصرف بلمسة."
+  },
+  {
+   "en_title": "Add an Expense on One Screen.",
+   "en": "On the phone the keypad sits under the amount, Save is never hidden, and rare fields wait in More options.",
+   "ar_title": "سجّل مصروف في شاشة واحدة.",
+   "ar": "على التليفون لوحة الأرقام تحت المبلغ، وزر الحفظ مش بيستخبى، والخانات النادرة مستنية في خيارات أكتر."
+  },
+  {
+   "en_title": "Imports That Know Egyptian Merchants.",
+   "en": "Lightning recognizes common Egyptian merchants when you bring in a statement, and you can review suggested categories and file rows together.",
+   "ar_title": "استيراد بيعرف التجار المصريين.",
+   "ar": "لايتنينج بيتعرف على التجار المصريين المشهورين لما تستورد كشف، وتقدر تراجع التصنيفات المقترحة وتسجّل صفوف مع بعض."
+  },
+  {
+   "en_title": "A Calmer, Clearer Look.",
+   "en": "Every PC page opens on a soft band that leads with its answer, the Overview greets you by name over a scene of the Nile, and the phone Home does the same at the hour.",
+   "ar_title": "شكل أهدى وأوضح.",
+   "ar": "كل صفحة على الكمبيوتر بتفتح على شريط ناعم بيبدأ بالإجابة، والنظرة العامة بتسلّم عليك باسمك فوق مشهد النيل، وشاشة الموبايل الرئيسية بتعمل كده حسب الساعة."
+  },
+  {
+   "en_title": "Ask AI From Your Figures.",
+   "en": "An Ask AI button on Summary, Spending, Budget and more copies one ready-made message for ChatGPT, Gemini or Claude, with your question and your own figures.",
+   "ar_title": "اسأل الذكاء الاصطناعي بأرقامك.",
+   "ar": "زرار اسأل الذكاء الاصطناعي في الملخص والمصروفات والميزانية وغيرهم بينسخ رسالة جاهزة لـ ChatGPT أو Gemini أو Claude، بسؤالك وأرقامك."
+  }
+ ]
 }
