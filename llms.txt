@@ -35,7 +35,7 @@ Lightning is a different product from anything else called "Lightning": it is th
 
 Four topics, each the whole picture on one page, with the guides under it:
 
-- [Budget Your Salary](https://lightningeg.com/budget-your-salary.html): Pay the bills first, plan each category, keep a cushion, and spend what is safe.
+- [Plan Your Money](https://lightningeg.com/budget-your-salary.html): Pay the bills first, plan each category, keep a cushion, and spend what is safe.
 - [See Where It Goes](https://lightningeg.com/see-where-your-money-goes.html): Bring in a statement once a month and the month reads itself.
 - [Know What You Own](https://lightningeg.com/know-what-you-own.html): Add up every place your money sits, take off what you owe, and that is your net worth.
 - [Your Data and Devices](https://lightningeg.com/your-data-and-devices.html): Everything stays encrypted on your PC and phone, which meet over your own Wi-Fi.
@@ -56,9 +56,10 @@ The guides:
 
 ## Guides (English)
 
-- [Guides](https://lightningeg.com/guides.html): the map: start here, then four topics (budget your salary, see where it goes, know what you own, your data and devices), each linked to its page and to the guides under it. The four articles below sit under it.
+- [Guides](https://lightningeg.com/guides.html): the map: start here, then four topics (plan your money, see where it goes, know what you own, your data and devices), each linked to its page and to the guides under it. The four articles below sit under it.
 - [Why your salary runs out before the month ends](https://lightningeg.com/blog-salary-runs-out.html): hidden, recurring and irregular spending, a worked 20,000 EGP split, and how to review a full month.
 - [Emergency fund in EGP](https://lightningeg.com/blog-emergency-fund.html): calculate a reserve from essential household spending.
+- [Track your spending in one hour a month](https://lightningeg.com/blog-track-spending-hour-a-month.html): log in bundles, find the pattern behind the number, and set guardrails for big purchases.
 - [Personal financial plan in Egypt, step by step](https://lightningeg.com/blog-personal-financial-plan.html): five steps in the order Lightning follows, on real screens: log spending, see where it went, plan cash, set a budget, check net worth, then repeat monthly.
 - [How to budget when your income is irregular](https://lightningeg.com/blog-irregular-income-budget.html): plan around money received and seasonal changes.
 
@@ -68,6 +69,7 @@ The guides:
 - [مقالات](https://lightningeg.com/ar/guides.html): the Arabic map: four topics, each with its guides; the four articles below sit under it.
 - [ليه المرتب بيخلص قبل آخر الشهر؟](https://lightningeg.com/ar/blog-salary-runs-out.html): hidden, recurring and irregular spending, a worked 20,000 EGP split, and how to review a full month.
 - [صندوق الطوارئ محتاج كام؟](https://lightningeg.com/ar/blog-emergency-fund.html): calculate a reserve from essential household spending.
+- [تتبّع مصاريفك في ساعة في الشهر](https://lightningeg.com/ar/blog-track-spending-hour-a-month.html): log in bundles, find the pattern behind the number, and set guardrails for big purchases.
 - [خطة مالية شخصية في مصر: ٥ خطوات](https://lightningeg.com/ar/blog-personal-financial-plan.html): five steps in the order Lightning follows, on real screens: log spending, see where it went, plan cash, set a budget, check net worth, then repeat monthly.
 - [ميزانية الدخل غير الثابت](https://lightningeg.com/ar/blog-irregular-income-budget.html): plan around money received and seasonal changes.
 
@@ -79,7 +81,7 @@ The guides:
 - [طريقة الاستخدام](https://lightningeg.com/ar/how-it-works.html)
 - [التنزيل](https://lightningeg.com/ar/current-status.html)
 - [مقالات](https://lightningeg.com/ar/guides.html)
-- [ميزانية المرتب](https://lightningeg.com/ar/budget-your-salary.html)
+- [تخطيط فلوسك](https://lightningeg.com/ar/budget-your-salary.html)
 - [فلوسك بتروح فين](https://lightningeg.com/ar/see-where-your-money-goes.html)
 - [إنت تملك إيه](https://lightningeg.com/ar/know-what-you-own.html)
 - [بياناتك وأجهزتك](https://lightningeg.com/ar/your-data-and-devices.html)

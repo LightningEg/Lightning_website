@@ -39,3 +39,16 @@ html[dir=rtl] .g-go::after{content:" \2190"}
 .g-row-link:hover{color:var(--green-text)}
 .c-promise.g-two{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (max-width:1000px){.c-promise.g-two{grid-template-columns:minmax(0,1fr)}}
+
+/* Quick index (2026-12-06): four flat tiles that jump to a topic, then the guides as one-line question rows */
+.g-index{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 16px}
+.g-index a{display:flex;flex-direction:column;gap:4px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--surface,transparent);color:var(--ink);text-decoration:none;transition:border-color .2s,transform .2s}
+.g-index a:hover{border-color:var(--line-ctl);transform:translateY(-2px)}
+.g-index a:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.g-index svg{color:var(--green-text);margin-bottom:6px}
+.g-index b{font-size:17px;line-height:1.2;letter-spacing:-.02em}
+.g-index span{color:var(--muted);font-size:14px;font-weight:600}
+.g-lib .card{scroll-margin-top:88px}
+.g-lib li a span{font-weight:600}
+@media (max-width:860px){.g-index{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.g-index a,.g-index a:hover{transition:none;transform:none}}
