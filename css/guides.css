@@ -79,3 +79,21 @@ html[dir=rtl] .g-go::after{content:" \2190"}
 .g-more .g-go{margin-inline-start:6px}
 .g-library{margin-top:40px}
 .g-rows a .g-time{margin-inline-start:8px;font-style:normal;font-size:13px;font-weight:600;color:var(--ink2);white-space:nowrap}
+
+/* Topic pages wear their Guides band (owner, 2026-12-06): hero icon, tinted cards, and each link to another topic in that topic's tint */
+.g-topic .g-topic-icon{width:52px;height:52px;margin:0 auto 18px;border-radius:14px}
+.g-topic-budget .g-topic-icon{background:var(--green-text);color:#fff}
+.g-topic-see .g-topic-icon{background:var(--rose);color:var(--ink)}
+.g-topic-own .g-topic-icon{background:var(--azure);color:#fff}
+.g-topic-budget #pieces .card{background:var(--t-green)}
+.g-topic-see #pieces .card{background:var(--t-rose)}
+.g-topic-own #pieces .card{background:var(--t-azure)}
+.g-topic-data #pieces .card{background:var(--track)}
+.g-topic #pieces .card{border-color:transparent}
+.g-topic #more a.g-link[href="budget-your-salary.html"]{background:var(--t-green);border-color:transparent}
+.g-topic #more a.g-link[href="see-where-your-money-goes.html"]{background:var(--t-rose);border-color:transparent}
+.g-topic #more a.g-link[href="know-what-you-own.html"]{background:var(--t-azure);border-color:transparent}
+.g-topic #more a.g-link[href="your-data-and-devices.html"]{background:var(--track);border-color:transparent}
+.g-topic #more a.g-link[href="budget-your-salary.html"] .tile{background:var(--green-text);color:#fff}
+.g-topic #more a.g-link[href="see-where-your-money-goes.html"] .tile{background:var(--rose);color:var(--ink)}
+.g-topic #more a.g-link[href="know-what-you-own.html"] .tile{background:var(--azure);color:#fff}
