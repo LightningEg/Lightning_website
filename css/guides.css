@@ -78,3 +78,4 @@ html[dir=rtl] .g-go::after{content:" \2190"}
 .g-more{margin:20px 0 0;text-align:center;color:var(--ink2);font-weight:600}
 .g-more .g-go{margin-inline-start:6px}
 .g-library{margin-top:40px}
+.g-rows a .g-time{margin-inline-start:8px;font-style:normal;font-size:13px;font-weight:600;color:var(--ink2);white-space:nowrap}
