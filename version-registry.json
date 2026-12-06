@@ -4199,8 +4199,8 @@
       "id": "UX-2026.12.05.02",
       "name": "Bank Statement Budgeting · The app is published",
       "page": "bank-statement-budgeting.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.05.02.html"
     },
     {
       "id": "UX-2026.12.05.03",
@@ -4269,15 +4269,15 @@
       "id": "UX-2026.12.05.12",
       "name": "Dollar Savings Tracker Egypt · The app is published",
       "page": "dollar-savings-tracker-egypt.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.05.12.html"
     },
     {
       "id": "UX-2026.12.05.13",
       "name": "Expense Tracker Egypt · The app is published",
       "page": "expense-tracker-egypt.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.05.13.html"
     },
     {
       "id": "UX-2026.12.05.14",
@@ -4311,8 +4311,8 @@
       "id": "UX-2026.12.05.18",
       "name": "Investment Tracker Egypt · The app is published",
       "page": "investment-tracker-egypt.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.05.18.html"
     },
     {
       "id": "UX-2026.12.05.19",
@@ -4332,15 +4332,15 @@
       "id": "UX-2026.12.05.21",
       "name": "Net Worth Tracker · The app is published",
       "page": "net-worth-tracker.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.05.21.html"
     },
     {
       "id": "UX-2026.12.05.22",
       "name": "Offline Personal Finance App · The app is published",
       "page": "offline-personal-finance-app.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.05.22.html"
     },
     {
       "id": "UX-2026.12.05.23",
@@ -4374,8 +4374,8 @@
       "id": "UX-2026.12.05.27",
       "name": "Sync Phone And Pc Without Cloud · The app is published",
       "page": "sync-phone-and-pc-without-cloud.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.05.27.html"
     },
     {
       "id": "UX-2026.12.05.28",
@@ -4388,8 +4388,8 @@
       "id": "UX-2026.12.05.29",
       "name": "Track Money You Hold For Others · The app is published",
       "page": "track-money-you-hold-for-others.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.05.29.html"
     },
     {
       "id": "UX-2026.12.05.30",
@@ -4423,8 +4423,8 @@
       "id": "UX-2026.12.06.01",
       "name": "Lightning · Guides index",
       "page": "guides.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.06.01.html"
     },
     {
       "id": "UX-2026.12.06.02",
@@ -4437,15 +4437,15 @@
       "id": "UX-2026.12.06.03",
       "name": "Guides · Topic renamed Plan Your Money",
       "page": "know-what-you-own.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.06.03.html"
     },
     {
       "id": "UX-2026.12.06.04",
       "name": "Guides · Topic renamed Plan Your Money",
       "page": "budget-your-salary.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.06.04.html"
     },
     {
       "id": "UX-2026.12.06.05",
@@ -4458,8 +4458,8 @@
       "id": "UX-2026.12.06.06",
       "name": "Guides · Topic renamed Plan Your Money",
       "page": "your-data-and-devices.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.06.06.html"
     },
     {
       "id": "UX-2026.12.06.07",
@@ -4486,22 +4486,22 @@
       "id": "UX-2026.12.06.10",
       "name": "Guides · Topic renamed Plan Your Money",
       "page": "budget-app-egypt.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.06.10.html"
     },
     {
       "id": "UX-2026.12.06.11",
       "name": "Guides · Topic renamed Plan Your Money",
       "page": "cash-flow-planner.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.06.11.html"
     },
     {
       "id": "UX-2026.12.06.12",
       "name": "Guides · Topic renamed Plan Your Money",
       "page": "blog-personal-financial-plan.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.06.12.html"
     },
     {
       "id": "UX-2026.12.06.13",
@@ -4528,12 +4528,145 @@
       "id": "UX-2026.12.06.16",
       "name": "See Where It Goes · Links the new tracking guide",
       "page": "see-where-your-money-goes.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.06.16.html"
     },
     {
       "id": "UX-2026.12.06.17",
       "name": "Version Archive · Tracking guide linked",
+      "page": "versions.html",
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.06.17.html"
+    },
+    {
+      "id": "UX-2026.12.06.18",
+      "name": "Guides · Topic bands",
+      "page": "guides.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.06.19",
+      "name": "Version Archive · Topic bands",
+      "page": "versions.html",
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.06.19.html"
+    },
+    {
+      "id": "UX-2026.12.06.20",
+      "name": "Guides · Reading time",
+      "page": "budget-app-egypt.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.06.21",
+      "name": "Guides · Reading time",
+      "page": "cash-flow-planner.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.06.22",
+      "name": "Guides · Reading time",
+      "page": "expense-tracker-egypt.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.06.23",
+      "name": "Guides · Reading time",
+      "page": "bank-statement-budgeting.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.06.24",
+      "name": "Guides · Reading time",
+      "page": "net-worth-tracker.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.06.25",
+      "name": "Guides · Reading time",
+      "page": "investment-tracker-egypt.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.06.26",
+      "name": "Guides · Reading time",
+      "page": "dollar-savings-tracker-egypt.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.06.27",
+      "name": "Guides · Reading time",
+      "page": "track-money-you-hold-for-others.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.06.28",
+      "name": "Guides · Reading time",
+      "page": "offline-personal-finance-app.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.06.29",
+      "name": "Guides · Reading time",
+      "page": "sync-phone-and-pc-without-cloud.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.06.30",
+      "name": "Guides · Reading time",
+      "page": "blog-personal-financial-plan.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.06.31",
+      "name": "Version Archive · Reading time",
+      "page": "versions.html",
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.06.31.html"
+    },
+    {
+      "id": "UX-2026.12.06.32",
+      "name": "Topic page · Matches its Guides band",
+      "page": "budget-your-salary.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.06.33",
+      "name": "Topic page · Matches its Guides band",
+      "page": "see-where-your-money-goes.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.06.34",
+      "name": "Topic page · Matches its Guides band",
+      "page": "know-what-you-own.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.06.35",
+      "name": "Topic page · Matches its Guides band",
+      "page": "your-data-and-devices.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.06.36",
+      "name": "Version Archive · Topic colours",
       "page": "versions.html",
       "status": "current",
       "archive_url": null

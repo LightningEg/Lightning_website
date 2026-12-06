@@ -40,15 +40,60 @@ html[dir=rtl] .g-go::after{content:" \2190"}
 .c-promise.g-two{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (max-width:1000px){.c-promise.g-two{grid-template-columns:minmax(0,1fr)}}
 
-/* Quick index (2026-12-06): four flat tiles that jump to a topic, then the guides as one-line question rows */
-.g-index{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 16px}
-.g-index a{display:flex;flex-direction:column;gap:4px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--surface,transparent);color:var(--ink);text-decoration:none;transition:border-color .2s,transform .2s}
-.g-index a:hover{border-color:var(--line-ctl);transform:translateY(-2px)}
-.g-index a:focus-visible{outline:3px solid var(--green);outline-offset:3px}
-.g-index svg{color:var(--green-text);margin-bottom:6px}
-.g-index b{font-size:17px;line-height:1.2;letter-spacing:-.02em}
-.g-index span{color:var(--muted);font-size:14px;font-weight:600}
-.g-lib .card{scroll-margin-top:88px}
-.g-lib li a span{font-weight:600}
-@media (max-width:860px){.g-index{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (prefers-reduced-motion:reduce){.g-index a,.g-index a:hover{transition:none;transform:none}}
+/* Topic bands (2026-12-06): one white panel per topic, name and answer on the left, its guides as short labels on the right */
+.g-bands{display:grid;gap:16px}
+.g-band{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;padding:28px 32px;border-radius:var(--r-card,22px);background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);scroll-margin-top:88px}
+.g-band-head{display:flex;flex-direction:column;align-items:flex-start}
+.g-band-icon{display:grid;place-items:center;width:44px;height:44px;margin-bottom:16px;border-radius:12px;background:var(--nile);color:var(--on-nile)}
+.g-band h3{font-size:clamp(24px,2.6vw,30px);line-height:1.1;letter-spacing:-.03em}
+.g-band h3 a{color:var(--ink);text-decoration:none}
+.g-band h3 a:hover{color:var(--green-text)}
+.g-band .g-answer{margin:10px 0 0;color:var(--ink2);text-wrap:pretty}
+.g-band-foot{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin:auto 0 0;padding-top:20px}
+.g-band-foot span{color:var(--muted);font-size:14px;font-weight:700}
+.g-band-foot .g-go{margin:0;padding:0}
+.g-rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;align-content:start;list-style:none;margin:0;padding:0}
+.g-rows li{border-bottom:1px solid var(--line)}
+.g-rows a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:14px 0;line-height:1.3;color:var(--ink);text-decoration:none}
+.g-rows a b{display:block;font-weight:700}
+.g-rows a small{display:block;margin-top:3px;color:var(--muted);font-size:14px;font-weight:600;line-height:1.4;text-wrap:pretty}
+.g-rows a::after{content:"\2192";color:var(--muted);transition:transform .2s,color .2s}
+.g-rows a:hover b{color:var(--green-text)}
+.g-rows a:hover::after{color:var(--green-text);transform:translateX(4px)}
+.g-rows a:focus-visible{outline:3px solid var(--green);outline-offset:2px;border-radius:4px}
+[dir="rtl"] .g-rows a::after{content:"\2190"}
+[dir="rtl"] .g-rows a:hover::after{transform:translateX(-4px)}
+@media (max-width:860px){.g-band{grid-template-columns:minmax(0,1fr);gap:12px;padding:24px 20px}.g-band h3{margin-top:4px}.g-band-foot{order:3;padding-top:0}.g-band-head{display:contents}.g-band-icon{margin-bottom:0}.g-rows{order:2;grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.g-rows a::after{transition:none}.g-rows a:hover::after{transform:none}}
+/* Each topic band wears the brand tint that matches its meaning (owner, 2026-12-06): kept = green, money out = soft rose, held = azure, data = neutral */
+.g-band#budget{background:var(--t-green);border-color:transparent}
+.g-band#see{background:var(--t-rose);border-color:transparent}
+.g-band#own{background:var(--t-azure);border-color:transparent}
+.g-band#data{background:var(--track);border-color:transparent}
+#budget .g-band-icon{background:var(--green-text);color:#fff}
+#see .g-band-icon{background:var(--rose);color:var(--ink)}
+#own .g-band-icon{background:var(--azure);color:#fff}
+.g-band .g-rows li{border-color:color-mix(in srgb,var(--ink) 12%,transparent)}
+.g-band .g-rows a small{color:var(--ink2)}
+.g-more{margin:20px 0 0;text-align:center;color:var(--ink2);font-weight:600}
+.g-more .g-go{margin-inline-start:6px}
+.g-library{margin-top:40px}
+.g-rows a .g-time{margin-inline-start:8px;font-style:normal;font-size:13px;font-weight:600;color:var(--ink2);white-space:nowrap}
+
+/* Topic pages wear their Guides band (owner, 2026-12-06): hero icon, tinted cards, and each link to another topic in that topic's tint */
+.g-topic .g-topic-icon{width:52px;height:52px;margin:0 auto 18px;border-radius:14px}
+.g-topic-budget .g-topic-icon{background:var(--green-text);color:#fff}
+.g-topic-see .g-topic-icon{background:var(--rose);color:var(--ink)}
+.g-topic-own .g-topic-icon{background:var(--azure);color:#fff}
+.g-topic-budget #pieces .card{background:var(--t-green)}
+.g-topic-see #pieces .card{background:var(--t-rose)}
+.g-topic-own #pieces .card{background:var(--t-azure)}
+.g-topic-data #pieces .card{background:var(--track)}
+.g-topic #pieces .card{border-color:transparent}
+.g-topic #more a.g-link[href="budget-your-salary.html"]{background:var(--t-green);border-color:transparent}
+.g-topic #more a.g-link[href="see-where-your-money-goes.html"]{background:var(--t-rose);border-color:transparent}
+.g-topic #more a.g-link[href="know-what-you-own.html"]{background:var(--t-azure);border-color:transparent}
+.g-topic #more a.g-link[href="your-data-and-devices.html"]{background:var(--track);border-color:transparent}
+.g-topic #more a.g-link[href="budget-your-salary.html"] .tile{background:var(--green-text);color:#fff}
+.g-topic #more a.g-link[href="see-where-your-money-goes.html"] .tile{background:var(--rose);color:var(--ink)}
+.g-topic #more a.g-link[href="know-what-you-own.html"] .tile{background:var(--azure);color:#fff}
