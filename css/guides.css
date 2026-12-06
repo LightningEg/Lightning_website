@@ -97,3 +97,10 @@ html[dir=rtl] .g-go::after{content:" \2190"}
 .g-topic #more a.g-link[href="budget-your-salary.html"] .tile{background:var(--green-text);color:#fff}
 .g-topic #more a.g-link[href="see-where-your-money-goes.html"] .tile{background:var(--rose);color:var(--ink)}
 .g-topic #more a.g-link[href="know-what-you-own.html"] .tile{background:var(--azure);color:#fff}
+
+/* Answer first on short guides (owner, 2026-12-06): the guide's question
+   and its short answer sit in the hero, above the buttons. Soft well. */
+.g-quick{max-width:34em;margin:22px auto 0;padding:16px 20px;border-radius:18px;background:var(--t-green);color:var(--ink2);font-size:17px;line-height:1.85;text-align:start}
+html[lang="en"] .g-quick{line-height:1.6}
+.g-quick strong{display:block;margin-bottom:6px;color:var(--ink);font-weight:700}
+@media(max-width:760px){.g-quick{font-size:16px;padding:14px 16px}}
