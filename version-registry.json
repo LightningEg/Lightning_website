@@ -4472,8 +4472,8 @@
       "id": "UX-2026.12.06.08",
       "name": "Guides · Topic renamed Plan Your Money",
       "page": "see-where-your-money-goes.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.06.08.html"
     },
     {
       "id": "UX-2026.12.06.09",
@@ -4513,6 +4513,27 @@
     {
       "id": "UX-2026.12.06.14",
       "name": "Version Archive · Topic renamed",
+      "page": "versions.html",
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.06.14.html"
+    },
+    {
+      "id": "UX-2026.12.06.15",
+      "name": "Guides · Track spending in one hour a month",
+      "page": "blog-track-spending-hour-a-month.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.06.16",
+      "name": "See Where It Goes · Links the new tracking guide",
+      "page": "see-where-your-money-goes.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.06.17",
+      "name": "Version Archive · Tracking guide linked",
       "page": "versions.html",
       "status": "current",
       "archive_url": null
