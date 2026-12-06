@@ -4206,50 +4206,50 @@
       "id": "UX-2026.12.05.03",
       "name": "Blog Emergency Fund · The app is published",
       "page": "blog-emergency-fund.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.05.03.html"
     },
     {
       "id": "UX-2026.12.05.04",
       "name": "Blog Irregular Income Budget · The app is published",
       "page": "blog-irregular-income-budget.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.05.04.html"
     },
     {
       "id": "UX-2026.12.05.05",
       "name": "Blog Personal Financial Plan · The app is published",
       "page": "blog-personal-financial-plan.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.05.05.html"
     },
     {
       "id": "UX-2026.12.05.06",
       "name": "Blog Salary Runs Out · The app is published",
       "page": "blog-salary-runs-out.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.05.06.html"
     },
     {
       "id": "UX-2026.12.05.07",
       "name": "Budget App Egypt · The app is published",
       "page": "budget-app-egypt.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.05.07.html"
     },
     {
       "id": "UX-2026.12.05.08",
       "name": "Budget Your Salary · The app is published",
       "page": "budget-your-salary.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.05.08.html"
     },
     {
       "id": "UX-2026.12.05.09",
       "name": "Cash Flow Planner · The app is published",
       "page": "cash-flow-planner.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.05.09.html"
     },
     {
       "id": "UX-2026.12.05.10",
@@ -4318,15 +4318,15 @@
       "id": "UX-2026.12.05.19",
       "name": "Know What You Own · The app is published",
       "page": "know-what-you-own.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.05.19.html"
     },
     {
       "id": "UX-2026.12.05.20",
       "name": "Net Worth Budget Expense Tracker · The app is published",
       "page": "net-worth-budget-expense-tracker.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.05.20.html"
     },
     {
       "id": "UX-2026.12.05.21",
@@ -4367,8 +4367,8 @@
       "id": "UX-2026.12.05.26",
       "name": "See Where Your Money Goes · The app is published",
       "page": "see-where-your-money-goes.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.05.26.html"
     },
     {
       "id": "UX-2026.12.05.27",
@@ -4395,8 +4395,8 @@
       "id": "UX-2026.12.05.30",
       "name": "Your Data And Devices · The app is published",
       "page": "your-data-and-devices.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.05.30.html"
     },
     {
       "id": "UX-2026.12.05.31",
@@ -4429,6 +4429,90 @@
     {
       "id": "UX-2026.12.06.02",
       "name": "Version Archive · Guides index",
+      "page": "versions.html",
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.06.02.html"
+    },
+    {
+      "id": "UX-2026.12.06.03",
+      "name": "Guides · Topic renamed Plan Your Money",
+      "page": "know-what-you-own.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.06.04",
+      "name": "Guides · Topic renamed Plan Your Money",
+      "page": "budget-your-salary.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.06.05",
+      "name": "Guides · Topic renamed Plan Your Money",
+      "page": "blog-emergency-fund.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.06.06",
+      "name": "Guides · Topic renamed Plan Your Money",
+      "page": "your-data-and-devices.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.06.07",
+      "name": "Guides · Topic renamed Plan Your Money",
+      "page": "blog-irregular-income-budget.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.06.08",
+      "name": "Guides · Topic renamed Plan Your Money",
+      "page": "see-where-your-money-goes.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.06.09",
+      "name": "Guides · Topic renamed Plan Your Money",
+      "page": "blog-salary-runs-out.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.06.10",
+      "name": "Guides · Topic renamed Plan Your Money",
+      "page": "budget-app-egypt.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.06.11",
+      "name": "Guides · Topic renamed Plan Your Money",
+      "page": "cash-flow-planner.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.06.12",
+      "name": "Guides · Topic renamed Plan Your Money",
+      "page": "blog-personal-financial-plan.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.06.13",
+      "name": "Guides · Topic renamed Plan Your Money",
+      "page": "net-worth-budget-expense-tracker.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.06.14",
+      "name": "Version Archive · Topic renamed",
       "page": "versions.html",
       "status": "current",
       "archive_url": null
