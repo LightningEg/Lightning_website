@@ -4542,8 +4542,8 @@
       "id": "UX-2026.12.06.18",
       "name": "Guides · Topic bands",
       "page": "guides.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.06.18.html"
     },
     {
       "id": "UX-2026.12.06.19",
@@ -4640,8 +4640,8 @@
       "id": "UX-2026.12.06.32",
       "name": "Topic page · Matches its Guides band",
       "page": "budget-your-salary.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.06.32.html"
     },
     {
       "id": "UX-2026.12.06.33",
@@ -4668,6 +4668,48 @@
       "id": "UX-2026.12.06.36",
       "name": "Version Archive · Topic colours",
       "page": "versions.html",
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.06.36.html"
+    },
+    {
+      "id": "UX-2026.12.06.37",
+      "name": "Guides · Three new guides in Plan Your Money",
+      "page": "guides.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.06.38",
+      "name": "Plan Your Money · Links the three new guides",
+      "page": "budget-your-salary.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.06.39",
+      "name": "Version Archive · Three new guides",
+      "page": "versions.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.06.40",
+      "name": "Guides · Essential or not",
+      "page": "blog-essential-spending.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.06.41",
+      "name": "Guides · Before a big purchase",
+      "page": "blog-big-purchase-rule.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.06.42",
+      "name": "Guides · Budget carryover",
+      "page": "blog-budget-carryover.html",
       "status": "current",
       "archive_url": null
     }

@@ -60,6 +60,9 @@ The guides:
 - [Why your salary runs out before the month ends](https://lightningeg.com/blog-salary-runs-out.html): hidden, recurring and irregular spending, a worked 20,000 EGP split, and how to review a full month.
 - [Emergency fund in EGP](https://lightningeg.com/blog-emergency-fund.html): calculate a reserve from essential household spending.
 - [Track your spending in one hour a month](https://lightningeg.com/blog-track-spending-hour-a-month.html): log in bundles, find the pattern behind the number, and set guardrails for big purchases.
+- [Essential or not: sort your spending](https://lightningeg.com/blog-essential-spending.html): one question sorts every expense, with a worked month in EGP.
+- [How long to wait before a big purchase](https://lightningeg.com/blog-big-purchase-rule.html): waiting times as a share of yearly net income.
+- [Should your budget carry over?](https://lightningeg.com/blog-budget-carryover.html): when carryover helps, when it hurts, and a rule per category.
 - [Personal financial plan in Egypt, step by step](https://lightningeg.com/blog-personal-financial-plan.html): five steps in the order Lightning follows, on real screens: log spending, see where it went, plan cash, set a budget, check net worth, then repeat monthly.
 - [How to budget when your income is irregular](https://lightningeg.com/blog-irregular-income-budget.html): plan around money received and seasonal changes.
 
@@ -70,6 +73,9 @@ The guides:
 - [ليه المرتب بيخلص قبل آخر الشهر؟](https://lightningeg.com/ar/blog-salary-runs-out.html): hidden, recurring and irregular spending, a worked 20,000 EGP split, and how to review a full month.
 - [صندوق الطوارئ محتاج كام؟](https://lightningeg.com/ar/blog-emergency-fund.html): calculate a reserve from essential household spending.
 - [تتبّع مصاريفك في ساعة في الشهر](https://lightningeg.com/ar/blog-track-spending-hour-a-month.html): log in bundles, find the pattern behind the number, and set guardrails for big purchases.
+- [ضروري ولا لأ: رتّب مصاريفك](https://lightningeg.com/ar/blog-essential-spending.html): one question sorts every expense, with a worked month in EGP.
+- [تستنى قد إيه قبل الشرا الكبير](https://lightningeg.com/ar/blog-big-purchase-rule.html): waiting times as a share of yearly net income.
+- [الميزانية تترحّل ولا لأ؟](https://lightningeg.com/ar/blog-budget-carryover.html): when carryover helps, when it hurts, and a rule per category.
 - [خطة مالية شخصية في مصر: ٥ خطوات](https://lightningeg.com/ar/blog-personal-financial-plan.html): five steps in the order Lightning follows, on real screens: log spending, see where it went, plan cash, set a budget, check net worth, then repeat monthly.
 - [ميزانية الدخل غير الثابت](https://lightningeg.com/ar/blog-irregular-income-budget.html): plan around money received and seasonal changes.
 
