@@ -4423,8 +4423,8 @@
       "id": "UX-2026.12.06.01",
       "name": "Lightning · Guides index",
       "page": "guides.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.06.01.html"
     },
     {
       "id": "UX-2026.12.06.02",
@@ -4534,6 +4534,20 @@
     {
       "id": "UX-2026.12.06.17",
       "name": "Version Archive · Tracking guide linked",
+      "page": "versions.html",
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.06.17.html"
+    },
+    {
+      "id": "UX-2026.12.06.18",
+      "name": "Guides · Topic bands",
+      "page": "guides.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.06.19",
+      "name": "Version Archive · Topic bands",
       "page": "versions.html",
       "status": "current",
       "archive_url": null
