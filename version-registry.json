@@ -4290,8 +4290,8 @@
       "id": "UX-2026.12.05.15",
       "name": "Guides · The app is published",
       "page": "guides.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.05.15.html"
     },
     {
       "id": "UX-2026.12.05.16",
@@ -4415,6 +4415,20 @@
     {
       "id": "UX-2026.12.05.33",
       "name": "Version Archive · Counted as one, as a tally",
+      "page": "versions.html",
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.05.33.html"
+    },
+    {
+      "id": "UX-2026.12.06.01",
+      "name": "Lightning · Guides index",
+      "page": "guides.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.06.02",
+      "name": "Version Archive · Guides index",
       "page": "versions.html",
       "status": "current",
       "archive_url": null
