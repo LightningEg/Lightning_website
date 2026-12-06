@@ -118,3 +118,20 @@ html[dir="rtl"] .blog-lightning a b::after{content:" \2190"}
 .blog-get{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin:8px 0 0;padding-top:16px;border-top:1px solid var(--line)}
 .blog-get span{color:var(--muted);font-size:14px;line-height:1.5}
 .blog-lightning .blog-get a{display:inline-flex;color:var(--on-nile)}
+
+/* Readability pass (owner, 2026-12-06): a narrower measure, tighter leading, room before each heading, real bullets, and a lighter answer box */
+.blog-article{max-width:720px}
+.blog-body{line-height:1.85}
+html[lang="en"] .blog-body{line-height:1.65}
+.blog-body p{margin:0 0 18px}
+.blog-body h2{margin:52px 0 14px}
+.blog-body ul{list-style:disc}
+.blog-body li::marker{color:var(--green-text)}
+.blog-body li{margin:10px 0}
+.blog-body strong,.blog-body b{color:var(--ink);font-weight:700}
+.blog-deck{font-size:18px}
+html[lang="en"] .blog-deck{line-height:1.55}
+.blog-answer{padding:18px 20px;font-size:17px;line-height:1.8}
+html[lang="en"] .blog-answer{line-height:1.6}
+.blog-meta{line-height:1.6}
+@media(max-width:760px){.blog-deck{font-size:17px}.blog-body h2{margin-top:44px}.blog-answer{font-size:16px}}
