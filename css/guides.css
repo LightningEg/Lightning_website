@@ -75,3 +75,6 @@ html[dir=rtl] .g-go::after{content:" \2190"}
 #own .g-band-icon{background:var(--azure);color:#fff}
 .g-band .g-rows li{border-color:color-mix(in srgb,var(--ink) 12%,transparent)}
 .g-band .g-rows a small{color:var(--ink2)}
+.g-more{margin:20px 0 0;text-align:center;color:var(--ink2);font-weight:600}
+.g-more .g-go{margin-inline-start:6px}
+.g-library{margin-top:40px}
