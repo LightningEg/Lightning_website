@@ -4192,8 +4192,8 @@
       "id": "UX-2026.12.05.01",
       "name": "App Feedback · The app is published",
       "page": "app-feedback.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.05.01.html"
     },
     {
       "id": "UX-2026.12.05.02",
@@ -4262,8 +4262,8 @@
       "id": "UX-2026.12.05.11",
       "name": "Current Status · The app is published",
       "page": "current-status.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.05.11.html"
     },
     {
       "id": "UX-2026.12.05.12",
@@ -4283,8 +4283,8 @@
       "id": "UX-2026.12.05.14",
       "name": "Features · The app is published",
       "page": "features.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.05.14.html"
     },
     {
       "id": "UX-2026.12.05.15",
@@ -4353,8 +4353,8 @@
       "id": "UX-2026.12.05.24",
       "name": "Release Log · The app is published",
       "page": "release-log.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.05.24.html"
     },
     {
       "id": "UX-2026.12.05.25",
@@ -4409,8 +4409,8 @@
       "id": "UX-2026.12.05.32",
       "name": "Lightning · Counted as one, as a tally",
       "page": "index.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.05.32.html"
     },
     {
       "id": "UX-2026.12.05.33",
@@ -4856,6 +4856,48 @@
     {
       "id": "UX-2026.12.06.63",
       "name": "Version Archive · Readability pass",
+      "page": "versions.html",
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.06.63.html"
+    },
+    {
+      "id": "UX-2026.12.11.01",
+      "name": "Downloads · Lightning 2.4.1",
+      "page": "current-status.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.11.02",
+      "name": "Home · Lightning 2.4.1",
+      "page": "index.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.11.03",
+      "name": "Features · Lightning 2.4.1",
+      "page": "features.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.11.04",
+      "name": "Release log · Lightning 2.4.1",
+      "page": "release-log.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.11.05",
+      "name": "App feedback · Lightning 2.4.1",
+      "page": "app-feedback.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.11.06",
+      "name": "Version Archive · Lightning 2.4.1",
       "page": "versions.html",
       "status": "current",
       "archive_url": null
