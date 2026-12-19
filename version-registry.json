@@ -4675,15 +4675,15 @@
       "id": "UX-2026.12.06.37",
       "name": "Guides · Three new guides in Plan Your Money",
       "page": "guides.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.06.37.html"
     },
     {
       "id": "UX-2026.12.06.38",
       "name": "Plan Your Money · Links the three new guides",
       "page": "budget-your-salary.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.06.38.html"
     },
     {
       "id": "UX-2026.12.06.39",
@@ -4738,8 +4738,8 @@
       "id": "UX-2026.12.06.46",
       "name": "Readability pass",
       "page": "blog-salary-runs-out.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.06.46.html"
     },
     {
       "id": "UX-2026.12.06.47",
@@ -4899,6 +4899,41 @@
       "id": "UX-2026.12.11.06",
       "name": "Version Archive · Lightning 2.4.1",
       "page": "versions.html",
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.11.06.html"
+    },
+    {
+      "id": "UX-2026.12.19.01",
+      "name": "Salary Runs Out · The 20,000 EGP split has its own article again",
+      "page": "blog-salary-runs-out.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.19.02",
+      "name": "Plan Your Money · Split 20,000 EGP card is back",
+      "page": "budget-your-salary.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.19.03",
+      "name": "Guides · Split 20,000 EGP listed again",
+      "page": "guides.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.19.04",
+      "name": "Version Archive · 20,000 EGP article restored",
+      "page": "versions.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.19.05",
+      "name": "20,000 EGP Budget · Its own article again",
+      "page": "blog-budget-20000-egp.html",
       "status": "current",
       "archive_url": null
     }
