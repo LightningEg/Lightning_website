@@ -23,13 +23,13 @@
     <loc>https://lightningeg.com/guides.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://lightningeg.com/guides.html" />
     <xhtml:link rel="alternate" hreflang="ar-EG" href="https://lightningeg.com/ar/guides.html" />
-    <lastmod>2026-11-08</lastmod>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
     <loc>https://lightningeg.com/budget-your-salary.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://lightningeg.com/budget-your-salary.html" />
     <xhtml:link rel="alternate" hreflang="ar-EG" href="https://lightningeg.com/ar/budget-your-salary.html" />
-    <lastmod>2026-11-08</lastmod>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
     <loc>https://lightningeg.com/see-where-your-money-goes.html</loc>
@@ -113,7 +113,13 @@
     <loc>https://lightningeg.com/blog-salary-runs-out.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://lightningeg.com/blog-salary-runs-out.html" />
     <xhtml:link rel="alternate" hreflang="ar-EG" href="https://lightningeg.com/ar/blog-salary-runs-out.html" />
-    <lastmod>2026-11-08</lastmod>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://lightningeg.com/blog-budget-20000-egp.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lightningeg.com/blog-budget-20000-egp.html" />
+    <xhtml:link rel="alternate" hreflang="ar-EG" href="https://lightningeg.com/ar/blog-budget-20000-egp.html" />
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
     <loc>https://lightningeg.com/blog-emergency-fund.html</loc>
@@ -173,7 +179,7 @@
     <loc>https://lightningeg.com/ar/index.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://lightningeg.com/" />
     <xhtml:link rel="alternate" hreflang="ar-EG" href="https://lightningeg.com/ar/index.html" />
-    <lastmod>2026-10-21</lastmod>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
     <loc>https://lightningeg.com/sample-profiles.html</loc>
@@ -216,22 +222,16 @@
     <lastmod>2026-10-31</lastmod>
   </url>
   <url>
-    <loc>https://lightningeg.com/release-log.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://lightningeg.com/release-log.html" />
-    <xhtml:link rel="alternate" hreflang="ar-EG" href="https://lightningeg.com/ar/release-log.html" />
-    <lastmod>2026-10-21</lastmod>
-  </url>
-  <url>
     <loc>https://lightningeg.com/ar/guides.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://lightningeg.com/guides.html" />
     <xhtml:link rel="alternate" hreflang="ar-EG" href="https://lightningeg.com/ar/guides.html" />
-    <lastmod>2026-11-08</lastmod>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
     <loc>https://lightningeg.com/ar/budget-your-salary.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://lightningeg.com/budget-your-salary.html" />
     <xhtml:link rel="alternate" hreflang="ar-EG" href="https://lightningeg.com/ar/budget-your-salary.html" />
-    <lastmod>2026-11-08</lastmod>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
     <loc>https://lightningeg.com/ar/see-where-your-money-goes.html</loc>
@@ -306,16 +306,16 @@
     <lastmod>2026-10-21</lastmod>
   </url>
   <url>
-    <loc>https://lightningeg.com/ar/release-log.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://lightningeg.com/release-log.html" />
-    <xhtml:link rel="alternate" hreflang="ar-EG" href="https://lightningeg.com/ar/release-log.html" />
-    <lastmod>2026-10-21</lastmod>
-  </url>
-  <url>
     <loc>https://lightningeg.com/ar/blog-salary-runs-out.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://lightningeg.com/blog-salary-runs-out.html" />
     <xhtml:link rel="alternate" hreflang="ar-EG" href="https://lightningeg.com/ar/blog-salary-runs-out.html" />
-    <lastmod>2026-11-08</lastmod>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://lightningeg.com/ar/blog-budget-20000-egp.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lightningeg.com/blog-budget-20000-egp.html" />
+    <xhtml:link rel="alternate" hreflang="ar-EG" href="https://lightningeg.com/ar/blog-budget-20000-egp.html" />
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
     <loc>https://lightningeg.com/ar/blog-emergency-fund.html</loc>
@@ -388,18 +388,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://lightningeg.com/contribute.html" />
     <xhtml:link rel="alternate" hreflang="ar-EG" href="https://lightningeg.com/ar/contribute.html" />
     <lastmod>2026-10-19</lastmod>
-  </url>
-  <url>
-    <loc>https://lightningeg.com/community.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://lightningeg.com/community.html" />
-    <xhtml:link rel="alternate" hreflang="ar-EG" href="https://lightningeg.com/ar/community.html" />
-    <lastmod>2026-11-08</lastmod>
-  </url>
-  <url>
-    <loc>https://lightningeg.com/ar/community.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://lightningeg.com/community.html" />
-    <xhtml:link rel="alternate" hreflang="ar-EG" href="https://lightningeg.com/ar/community.html" />
-    <lastmod>2026-11-08</lastmod>
   </url>
   <url>
     <loc>https://lightningeg.com/marketplace.html</loc>
