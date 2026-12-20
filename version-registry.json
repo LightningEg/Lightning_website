@@ -4717,22 +4717,22 @@
       "id": "UX-2026.12.06.43",
       "name": "Readability pass",
       "page": "blog-emergency-fund.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.06.43.html"
     },
     {
       "id": "UX-2026.12.06.44",
       "name": "Readability pass",
       "page": "blog-irregular-income-budget.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.06.44.html"
     },
     {
       "id": "UX-2026.12.06.45",
       "name": "Readability pass",
       "page": "blog-track-spending-hour-a-month.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.06.45.html"
     },
     {
       "id": "UX-2026.12.06.46",
@@ -4745,29 +4745,29 @@
       "id": "UX-2026.12.06.47",
       "name": "Readability pass",
       "page": "blog-budget-carryover.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.06.47.html"
     },
     {
       "id": "UX-2026.12.06.48",
       "name": "Readability pass",
       "page": "blog-big-purchase-rule.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.06.48.html"
     },
     {
       "id": "UX-2026.12.06.49",
       "name": "Readability pass",
       "page": "blog-personal-financial-plan.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.06.49.html"
     },
     {
       "id": "UX-2026.12.06.50",
       "name": "Readability pass",
       "page": "blog-essential-spending.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.06.50.html"
     },
     {
       "id": "UX-2026.12.06.51",
@@ -4934,8 +4934,8 @@
       "id": "UX-2026.12.19.05",
       "name": "20,000 EGP Budget · Its own article again",
       "page": "blog-budget-20000-egp.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.19.05.html"
     },
     {
       "id": "UX-2026.12.20.01",
@@ -4947,6 +4947,69 @@
     {
       "id": "UX-2026.12.20.02",
       "name": "Version Archive · Salary Runs Out illustrated",
+      "page": "versions.html",
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.20.02.html"
+    },
+    {
+      "id": "UX-2026.12.20.03",
+      "name": "Big Purchase Rule · Pictures instead of text blocks",
+      "page": "blog-big-purchase-rule.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.20.04",
+      "name": "Budget Carryover · Pictures instead of text blocks",
+      "page": "blog-budget-carryover.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.20.05",
+      "name": "20,000 EGP Budget · Pictures instead of text blocks",
+      "page": "blog-budget-20000-egp.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.20.06",
+      "name": "Emergency Fund · Pictures instead of text blocks",
+      "page": "blog-emergency-fund.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.20.07",
+      "name": "Essential Spending · Pictures instead of text blocks",
+      "page": "blog-essential-spending.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.20.08",
+      "name": "Irregular Income · Pictures instead of text blocks",
+      "page": "blog-irregular-income-budget.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.20.09",
+      "name": "Track Spending in an Hour · Pictures instead of text blocks",
+      "page": "blog-track-spending-hour-a-month.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.20.10",
+      "name": "Personal Financial Plan · Pictures instead of text blocks",
+      "page": "blog-personal-financial-plan.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.20.11",
+      "name": "Version Archive · Eight articles illustrated",
       "page": "versions.html",
       "status": "current",
       "archive_url": null
