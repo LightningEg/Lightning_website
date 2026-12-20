@@ -5013,20 +5013,6 @@
       "page": "versions.html",
       "status": "current",
       "archive_url": null
-    },
-    {
-      "id": "UX-2026.12.20.01",
-      "name": "Salary Runs Out · Pictures instead of text blocks",
-      "page": "blog-salary-runs-out.html",
-      "status": "current",
-      "archive_url": null
-    },
-    {
-      "id": "UX-2026.12.20.02",
-      "name": "Version Archive · Salary Runs Out illustrated",
-      "page": "versions.html",
-      "status": "current",
-      "archive_url": null
     }
   ],
   "app_releases": [
