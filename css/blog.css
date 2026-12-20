@@ -135,3 +135,41 @@ html[lang="en"] .blog-deck{line-height:1.55}
 html[lang="en"] .blog-answer{line-height:1.6}
 .blog-meta{line-height:1.6}
 @media(max-width:760px){.blog-deck{font-size:17px}.blog-body h2{margin-top:44px}.blog-answer{font-size:16px}}
+/* Illustrated articles (guideline B07, owner 2026-12-20): one picture per idea, a short line beside it */
+.blog-body .ill{margin:18px 0 22px;padding:18px;border-radius:var(--r-card);background:var(--panel);box-shadow:var(--shadow)}
+.blog-body .ill h3{margin:0 0 12px;font-size:15px;color:var(--ink)}
+.blog-body .ill-cap{margin:10px 0 0;font-size:13px;line-height:1.5;color:var(--muted)}
+.ill-stack{display:flex;height:44px;border-radius:12px;overflow:hidden;gap:3px}
+.ill-stack i{display:grid;place-items:center;font:700 12px/1 var(--body);font-style:normal;color:var(--ink);white-space:nowrap;overflow:hidden;background:color-mix(in srgb,var(--rose) 55%,transparent)}
+.ill-stack i.kept{background:color-mix(in srgb,var(--green) 30%,transparent);color:var(--green-text)}
+.ill-leg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:13px;color:var(--ink2)}
+.ill-leg b{color:var(--ink);font-variant-numeric:tabular-nums}
+.blog-body .ill-lead{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;margin:18px 0 22px;padding:20px;border-radius:var(--r-card);background:var(--lead)}
+.ill-lead .lead-fig{font-size:clamp(36px,5vw,52px)}
+.ill-lead .lead-sub{margin:6px 0 0}
+.ill-dots{display:grid;grid-template-columns:repeat(10,18px);gap:6px}
+.ill-dots i{width:18px;height:18px;border-radius:50%;background:color-mix(in srgb,var(--rose) 70%,transparent)}
+.ill-places{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.ill-places div{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:var(--r-tile);background:var(--t-azure)}
+.ill-places svg{width:26px;height:26px;color:var(--azure-d)}
+.ill-places b{font-size:14px;color:var(--ink)}
+.ill-flow{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:13px;color:var(--ink2)}
+.ill-flow b{padding:8px 12px;border-radius:999px;background:var(--canvas);color:var(--ink)}
+.ill-flow span{flex:1;min-width:40px;text-align:center;border-bottom:2px dashed var(--line);padding-bottom:2px}
+.ill-flow span.out{border-color:var(--rose);color:var(--ink)}
+.ill-months{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;align-items:end;height:140px}
+.ill-months i{display:block;border-radius:6px 6px 2px 2px;background:color-mix(in srgb,var(--rose) 60%,transparent)}
+.ill-months .ill-line{position:absolute;inset-inline:0;bottom:22px;border-top:2px solid var(--green)}
+.ill-mlab{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;margin-top:4px;font-size:11px;text-align:center;color:var(--muted)}
+.ill-tl{display:grid;gap:12px}
+.ill-tl div{display:grid;grid-template-columns:130px 1fr;gap:10px;align-items:center;font-size:13px;color:var(--ink2)}
+.ill-tl em{display:block;height:20px;border-radius:999px;background:color-mix(in srgb,var(--rose) 55%,transparent)}
+.ill-tl small{display:block;margin-top:4px;font-size:12px;font-weight:700;color:var(--green-text)}
+.blog-lightning .d-frame{margin:14px 0}
+.blog-lightning .d-frame img,.blog-lightning .ill-phone{display:block;width:100%;height:auto}
+.blog-lightning .ill-phone{display:none;max-width:300px;margin:14px auto}
+.blog-lightning .ill-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px;padding:0;list-style:none}
+.blog-lightning .ill-chips li{margin:0;padding:0;border:0}
+.blog-lightning .ill-chips a{display:inline-block;padding:8px 14px;border-radius:999px;background:var(--canvas);font-weight:700;font-size:14px;color:var(--ink);text-decoration:none}
+@media(max-width:700px){.ill-places{grid-template-columns:repeat(2,minmax(0,1fr))}.blog-body .ill-lead{grid-template-columns:1fr}.blog-lightning .d-frame{display:none}.blog-lightning .ill-phone{display:block}
+.ill-flow{display:grid;justify-items:start}.ill-flow span{border-bottom:0;border-inline-start:2px dashed var(--line);margin-inline-start:18px;padding:6px 12px;text-align:start}}
