@@ -4906,8 +4906,8 @@
       "id": "UX-2026.12.19.01",
       "name": "Salary Runs Out · The 20,000 EGP split has its own article again",
       "page": "blog-salary-runs-out.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.19.01.html"
     },
     {
       "id": "UX-2026.12.19.02",
@@ -4927,13 +4927,27 @@
       "id": "UX-2026.12.19.04",
       "name": "Version Archive · 20,000 EGP article restored",
       "page": "versions.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.19.04.html"
     },
     {
       "id": "UX-2026.12.19.05",
       "name": "20,000 EGP Budget · Its own article again",
       "page": "blog-budget-20000-egp.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.20.01",
+      "name": "Salary Runs Out · Pictures instead of text blocks",
+      "page": "blog-salary-runs-out.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.20.02",
+      "name": "Version Archive · Salary Runs Out illustrated",
+      "page": "versions.html",
       "status": "current",
       "archive_url": null
     }
