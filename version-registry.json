@@ -4920,8 +4920,8 @@
       "id": "UX-2026.12.19.03",
       "name": "Guides · Split 20,000 EGP listed again",
       "page": "guides.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.19.03.html"
     },
     {
       "id": "UX-2026.12.19.04",
@@ -5011,6 +5011,27 @@
       "id": "UX-2026.12.20.11",
       "name": "Version Archive · Eight articles illustrated",
       "page": "versions.html",
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.20.11.html"
+    },
+    {
+      "id": "UX-2026.12.20.12",
+      "name": "Guides · Net salary calculator",
+      "page": "guides.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.20.13",
+      "name": "Version Archive · Net salary calculator",
+      "page": "versions.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.20.14",
+      "name": "Net Salary Calculator · New page",
+      "page": "net-salary-calculator.html",
       "status": "current",
       "archive_url": null
     }
