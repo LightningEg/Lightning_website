@@ -4,7 +4,9 @@
 (() => {
   const PLAY = 'https://play.google.com/store/apps/details?id=com.lightningeg';
   const page = location.pathname.replace(/^\/|\.html$/g, '').replace(/[^\w/-]/g, '').replace(/\//g, '-').replace(/-$/, '') || 'index';
-  const tagged = `${PLAY}&referrer=${encodeURIComponent(`utm_source=lightningeg.com&utm_medium=website&utm_campaign=${page}`)}`;
+  // Play Console's help names the plain parameters; the referrer form is the one an install carries. Both are sent.
+  const utm = `utm_source=lightningeg.com&utm_medium=website&utm_campaign=${page}`;
+  const tagged = `${PLAY}&referrer=${encodeURIComponent(utm)}&${utm}`;
   if (/android/i.test(navigator.userAgent)) {
     document.querySelectorAll('a.btn[href]').forEach(a => {
       if (/^(\.\.\/)?current-status\.html(#downloads)?$/.test(a.getAttribute('href'))) a.href = PLAY;
