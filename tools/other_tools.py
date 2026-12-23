@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "20261223-1"
+VERSION = "20261223-2"
 SITE = "https://lightningeg.com/"
 PAGES = ["other-tools.html", "align.html"]
 
@@ -153,7 +153,7 @@ def arabic(html, name):
         return match[1] + text.replace(f'"item": "{SITE}"', f'"item": "{SITE}ar/index.html"') + match[3]
 
     html = re.sub(r'(<script type="application/ld\+json">)(.*?)(</script>)', ld, html, flags=re.S)
-    html = re.sub(r'<a id="lang"[^>]*>.*?</a>', f'<a id="lang" href="../{name}" lang="en" hreflang="en">English</a>', html)
+    html = re.sub(r'<a id="lang"[^>]*>.*?</a>', f'<a id="lang" class="lang-switch" href="../{name}" lang="en" hreflang="en">English</a>', html)
     # same folder for pages that have an Arabic twin, one up for everything else
     def link(match):
         target = match[2]

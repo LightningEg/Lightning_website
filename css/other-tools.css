@@ -31,7 +31,7 @@ a{color:inherit}
 #tools h2{font-size:clamp(36px,5.2vw,76px);line-height:.98;letter-spacing:-.045em;font-weight:600;text-wrap:balance}
 #tools h3{margin:0;font-size:22px;line-height:1.2;letter-spacing:-.02em;font-weight:600}
 #tools p{text-wrap:pretty}
-#tools .s-tail{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding-top:92px;padding-bottom:28px}
+#tools .s-tail{min-height:calc(100vh - var(--lift,0px));min-height:calc(100svh - var(--lift,0px));display:flex;flex-direction:column;padding-top:92px;padding-bottom:28px}
 .intro{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px 6vw;align-items:end}
 .intro h1{font-size:clamp(44px,min(6.4vw,11vh),100px);line-height:.92;letter-spacing:-.055em;font-weight:600;text-wrap:balance}
 .intro p{font-size:18px}
@@ -77,7 +77,7 @@ input[type=range]::-moz-range-thumb{width:32px;height:32px;border-radius:50%;bac
 .ask-you{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px 6vw;align-items:end;font-size:19px}
 .ask-you a{font-weight:600;text-underline-offset:5px;overflow-wrap:anywhere}
 
-.foot{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center;padding:20px max(20px,5vw) 36px;font-size:16px}.foot a{padding:10px 0;font-weight:500;text-decoration:none}.foot span{margin-inline-start:auto}
+.foot{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center;padding:20px max(20px,5vw) calc(36px + var(--lift,0px));font-size:16px}.foot a{padding:10px 0;font-weight:500;text-decoration:none}.foot span{margin-inline-start:auto}
 
 /* the story */
 #align section{height:calc(var(--h)*100vh);height:calc(var(--h)*100svh);position:relative}
@@ -97,6 +97,7 @@ input[type=range]::-moz-range-thumb{width:32px;height:32px;border-radius:50%;bac
 .ask p.lead{animation-delay:4s}
 @keyframes in{from{opacity:0;transform:translateY(.35em)}}
 .cap.low{justify-content:flex-end;padding-bottom:5vh;width:min(90vw,980px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);align-content:end;align-items:end;gap:32px}
+.cap.low{padding-bottom:calc(5vh + var(--lift,0px))}
 .cap.low h2{font-size:clamp(26px,2.6vw,38px)}
 .says{height:0;z-index:3}
 .says q{quotes:none;position:absolute;inset:0 0 auto;height:100vh;height:100svh;display:grid;place-content:center;text-align:center;padding:0 12vw 14vh;font-size:clamp(44px,8vw,128px);line-height:.94;letter-spacing:-.055em;font-weight:700;text-wrap:balance;opacity:0;pointer-events:none}
@@ -126,17 +127,18 @@ input[type=range]::-moz-range-thumb{width:32px;height:32px;border-radius:50%;bac
   .ctl{grid-template-columns:minmax(0,1fr) auto}.ctl input{grid-column:1/-1;grid-row:2}
   .s-tail .ctl{grid-template-columns:minmax(0,1fr)}.s-tail .ctl output{grid-row:2}.s-tail .ctl input{grid-row:3}
   .s-own .stage{height:32vh}
-  .cap{width:auto;margin:0;padding:0 20px max(6vh,54px);justify-content:flex-end;gap:12px}
+  .cap{width:auto;margin:0;padding:0 20px calc(max(6vh,54px) + var(--lift,0px));justify-content:flex-end;gap:12px}
   .cap.two{align-content:end;align-items:end;justify-content:start}
   .cap h2{font-size:clamp(31px,6vw,46px)}
   .cap p{font-size:16px;line-height:1.45}
   .ask h1{font-size:clamp(38px,9.4vw,66px)}
   .ask{width:auto}
+  .go{gap:8px 16px}.go .btn{padding:14px 20px}.go a{font-size:16px}
   .cap.low{width:auto;grid-template-columns:minmax(0,1fr);gap:8px}
-  .says q{padding:0 24px 24vh;font-size:clamp(46px,12vw,96px)}
+  .says q{padding:0 24px calc(24vh + var(--lift,0px));font-size:clamp(46px,12vw,96px)}
   #labels>*{font-size:14px}#labels small{font-size:13px}#labels .big{font-size:72px}
-  #rail{inset-inline-end:auto;inset-inline-start:10px;top:auto;bottom:6px;translate:none;grid-auto-flow:column}
-  .cap.low{padding-bottom:max(6vh,54px)}
+  #rail{inset-inline-end:auto;inset-inline-start:10px;top:auto;bottom:calc(6px + var(--lift,0px));translate:none;grid-auto-flow:column}
+  .cap.low{padding-bottom:calc(max(6vh,54px) + var(--lift,0px))}
 }
 @media(max-width:620px){.cover{height:680px}.s-own ol,.s-how ul{grid-template-columns:minmax(0,1fr);gap:20px}.fig{flex-wrap:wrap}.intro p,.side{font-size:17px}}
 @media(max-width:480px){#play span{display:none}#play{padding:0 17px}}

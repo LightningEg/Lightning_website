@@ -117,7 +117,7 @@ const bust=blur=>({build(){this.s=BUST.slice();for(let i=this.s.length-1;i>0;i--
     if(blur){const q=J[i*4],w=(q<.3?1.5:.09)*(1+p*1.4)*blur,an=J[i*4+1]*TAU+t*(.1+.2*J[i*4+2]),l=(.2+J[i*4+3])*w*k;
       ox+=Math.cos(an)*l;oy+=Math.sin(an*1.2)*l*.8;or*=q<.3?.8:1;
       if(blur>.3)or*=sm(44,96,oy)*(wide?.25+.75*sm(W*.5,W*.62,ox):.2+.8*(1-sm(askTop-60,askTop-8,oy)))}}});
-S.cover=bust(.12);S.ask=bust(.5);S.end=bust(0);
+S.cover=bust(.12);S.ask=bust(.5);S.end=bust(0);S.end.box=()=>R.end;
 
 S.tenets={build(){this.s=[];[0,1,2].forEach(c=>square(this.s,c))},
   put(j,p,t){const s=this.s[j],a=R.big,e=back(sm(0,.3,p)*.4+.6);
@@ -233,11 +233,15 @@ const face=b=>{const big=b.w>560,h=b.h*(big?.62:.37),f=big?.7:.56;return{x:b.x+b
 function layLib(){for(const k of LIB){const q=S[k],b=box(q.el);if(b.w<10)return;q.b=k==='cover'?face(b):b;if(k!=='cover')q.build(b);q.map=hand(q.s)}}
 
 /* ---- layout ---- */
+let up=0;
 function measure(){W=innerWidth;H=innerHeight;D=Math.min(devicePixelRatio||1,2);wide=W>=900;
   cv.width=W*D;cv.height=H*D;
-  const x=wide?W*.45:20,y=wide?H*.15:76,w=wide?W*.485:W-40,h=wide?H*.72:H*.56-76;
-  const fh=wide?Math.min(H*.6,W*.36):Math.min(H*.32,W*.56);
+  const V=H-(wide?0:up); // on phones the drawing keeps to the space above the consent bar
+  const x=wide?W*.45:20,y=wide?H*.15:76,w=wide?W*.485:W-40,h=wide?H*.72:V*.56-76;
+  const fh=wide?Math.min(H*.6,W*.36):Math.min(V*.32,W*.56);
   R.face=wide?{x:W*.73,y:H*.55,h:fh}:{x:W*.52,y:H*.095+fh*.93,h:fh};
+  const under=$('#get h2')?.offsetTop||H,eh=Math.max(90,Math.min(fh,(under-80)/1.75));R.end=wide?R.face:{x:R.face.x,y:72+eh*.92,h:eh}; // on phones the last figure ends above its words
+
   const bs=Math.min(w/3.2,h*.6);R.big={x:x+bs/2+(wide?0:4),step:(w-bs)/2,y:y+h*.46,s:bs,dy:wide?-bs*.3:0};
   const s=Math.min(h/3.9,w*.2),r=Math.min(h/6*.3,24),bw=Math.min(w*.2,150),top=y+(wide?0:18),hh=h-(wide?0:18);
   R.web={t:x+s/2,s,ty:c=>top+hh*(c+.5)/3,v1:x+w*.76,v2:x+w*.53,vy:v=>top+hh*(v+.5)/6,r,gap:hh/6,h:x+w-bw/2,bw,hy:i=>top+hh*[1,3,7.4][i]/9,line:wide?1.55:1.15};
@@ -406,6 +410,13 @@ lay();
 if(view==='align'){open=1;try{const o=JSON.parse(sessionStorage.getItem('ot-cover'));sessionStorage.removeItem('ot-cover');
     if(o&&o.b&&o.w===innerWidth&&Date.now()-o.at<8000&&scrollY<H*.2&&!calm.matches){S.cover.b=o.b;C0={x:o.b.x,y:o.b.y-o.b.h*.2};open=0}}catch(_){}
   sy=scrollY}
+/* counted by name only (js/analytics.js, README › Analytics and consent): opening Align, getting it, playing the story, trying the tool */
+const count=(q,ev,name,both)=>$(q)?.addEventListener(ev,()=>window.LightningTrack?.(name,both),{once:true});
+count('#cover','click','open-align',true);count('#get .btn','click','get-align',true);count('#play','click','play-story',true);
+count('#nm','input','tool-renamed');count('#cost','input','cost-moved');count('#labels','click','day-rated');
+/* the consent bar sits on the bottom edge, where phones keep the captions: lift them above it until it is answered */
+{const see=()=>{const b=$('.lc-bar'),h=b&&!b.hidden?b.offsetHeight:0;if(h!==up){up=h;document.documentElement.style.setProperty('--lift',h+'px');lay()}};
+  new MutationObserver(see).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});addEventListener('resize',see)}
 document.fonts?.ready.then(lay);
 requestAnimationFrame(frame);
 }
