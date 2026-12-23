@@ -5214,8 +5214,8 @@
       "id": "UX-2026.12.22.26",
       "name": "Home · Lightning 2.5.0",
       "page": "index.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.22.26.html"
     },
     {
       "id": "UX-2026.12.22.27",
@@ -5241,6 +5241,20 @@
     {
       "id": "UX-2026.12.22.30",
       "name": "Version Archive · Lightning 2.5.0",
+      "page": "versions.html",
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.22.30.html"
+    },
+    {
+      "id": "UX-2026.12.23.01",
+      "name": "Lightning · Readable comparison in dark mode",
+      "page": "index.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.23.02",
+      "name": "Version Archive · Readable comparison in dark mode",
       "page": "versions.html",
       "status": "current",
       "archive_url": null

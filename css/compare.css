@@ -17,7 +17,7 @@
 @media (max-width:760px){.cmp-two{grid-template-columns:1fr}}
 /* Pill ratings, always a table (owner, 2026-11-15) */
 .cmp-all .cmp-rate{display:inline-block;padding:4px 12px;border-radius:99px;border:1px solid var(--line);font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
-.cmp-all .cmp-rate[data-rating="High"]{background:var(--nile);border-color:var(--nile);color:#fff}
+.cmp-all .cmp-rate[data-rating="High"]{background:var(--nile);border-color:var(--nile);color:var(--on-nile)}
 .cmp-all .cmp-rate[data-rating="Low"]{color:var(--muted);font-weight:700}
 .cmp-all td,.cmp-all th{vertical-align:middle}
 /* One table on the home page (tools/comparisons.py): Lightning plus four kinds of tool. */
