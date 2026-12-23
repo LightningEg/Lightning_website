@@ -61,7 +61,7 @@ MARK = ('<img class="geeks-mark-dark" src="assets/brand/lightning-mark-white.svg
 
 def link(href: str, text: str) -> str:
     # Inside For Geeks a link stays in the tab; a Normal page, GitHub or anything outside opens a new one (D09).
-    inside = href.startswith(("forgeeks", "#", "mailto:"))
+    inside = href.startswith(("forgeeks", "#", "mailto:", "index.html"))  # index.html: app, the way back to the main site, stays in the same tab (owner, 2026-12-02)
     return f'<a href="{href}"{"" if inside else " target=\"_blank\" rel=\"noopener\""}>{text}</a>'
 
 
@@ -77,7 +77,7 @@ def header(current: str) -> str:
     <span class="crumb" aria-hidden="true">{crumb}<span class="caret"></span></span>
     <nav class="links" aria-label="For Geeks">
 {links}
-      <a class="opt" href="index.html" target="_blank" rel="noopener">app</a>
+      <a class="opt" href="index.html">app</a>
     </nav>
     <div class="tools">
       <button class="chip" id="theme-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="themes" title="Change theme (T)">
