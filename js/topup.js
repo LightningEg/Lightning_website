@@ -76,7 +76,7 @@
 
  async function load(){clearFormError();const run=++version;user=FG.session()?.user.id||null;historyLimit=50;quoteRun++;quote=null;pay=null;existing=null;key=crypto.randomUUID();
   form.reset();form.hidden=true;$('topup-pay').hidden=true;$('topup-details').replaceChildren();$('topup-history').replaceChildren();$('topup-adjustments')?.replaceChildren();proposalSignature='';$('topup-balance').textContent='—';$('topup-processing').textContent='';$('topup-new').hidden=true;$('topup-history-more').hidden=true;clearInterval(timer);msg('');
-  if(!user){msg('Sign in to top up your wallet. ');const a=el('a','Sign in or create an account');a.href='account.html?next=topup.html';$('topup-status').append(a);return;}
+  if(!user){msg('Sign in to top up your wallet. ');const a=el('a','Sign in or create an account');a.href='account?next=topup';$('topup-status').append(a);return;}
   try{const [, details]=await Promise.all([refresh(),rpc('topup_payment_details')]);if(run!==version)return;
    if(!details?.enabled){msg('New payments are closed for now. Your top-ups and wallet stay available.');}
    else{pay=details;showPay();}

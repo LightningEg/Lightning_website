@@ -21,7 +21,7 @@
   })).then(function (found) {
     found.filter(Boolean).forEach(function (f) {
       var card = el('a', 'ft-card');
-      card.href = base + 'marketplace.html';
+      card.href = base + 'marketplace';
       var pv = el('div', 'ft-pv');
       pv.appendChild(PV.pc(PV.clean(Object.assign({}, PV.DEFAULT, f.m.parts.palette))));
       card.appendChild(pv);

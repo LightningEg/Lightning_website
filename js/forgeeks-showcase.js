@@ -34,7 +34,7 @@
   // The main site has its own profile page; For Geeks keeps forgeeks-profile.html.
   function profileHref(name) {
     var main = root.document && root.document.body && root.document.body.hasAttribute('data-main-store');
-    return (main ? 'profile.html' : 'forgeeks-profile.html') + '?u=' + encodeURIComponent(String(name));
+    return (main ? 'profile' : 'forgeeks-profile') + '?u=' + encodeURIComponent(String(name));
   }
 
   function num(n) {

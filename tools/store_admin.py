@@ -9,8 +9,10 @@ js/admin-operations.js, js/owner-catalog.js and the tests in supabase/tests/*pag
 from pathlib import Path
 import re
 
+from links import clean
+
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "20261121-roadmap-7"  # css/store-admin.css and every js/ file below
+VERSION = "20261223-clean-1"  # css/store-admin.css and every js/ file below
 
 ICON = {  # Lucide (A15), stroked by css/store-admin.css
     'today': '<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/>',
@@ -136,13 +138,13 @@ def build():
             f'<link rel="stylesheet" href="css/store-admin.css?v={VERSION}"><link rel="stylesheet" href="css/owner-analytics.css?v={VERSION}"><link rel="stylesheet" href="css/footer.css"><link rel="icon" href="assets/brand/lightning-app-icon.svg?v=20261003-1" type="image/svg+xml"><link rel="icon" href="assets/brand/lightning-icon-64.png?v=20261003-1" type="image/png" sizes="64x64"><link rel="apple-touch-icon" href="assets/brand/lightning-icon-180.png?v=20261003-1"><script src="js/theme.js"></script></head>'
             f'<body class="oc-body" data-account-page="account.html" data-main-store="true" data-owner-console="amount">{nav}<main class="oc ops">\n'
             '<header class="oc-head"><div class="oc-title"><h1>Owner console</h1><div id="store-overview" class="oc-chips" aria-label="Store status"></div><p id="store-overview-status" class="oc-status oc-quiet" role="status"></p></div><button class="btn ghost" id="store-unlock" type="button">Refresh</button></header>\n'
-            '<div class="oc-gate"><p id="store-access" class="oc-status" role="status">Checking account access…</p><a class="btn" id="store-signin" href="account.html?next=admin.html" hidden>Sign in with the owner account</a></div>\n'
+            '<div class="oc-gate"><p id="store-access" class="oc-status" role="status">Checking account access…</p><a class="btn" id="store-signin" href="account.html?next=admin" hidden>Sign in with the owner account</a></div>\n'
             f'<div id="store-owner" hidden><div class="oc-gate" id="ops-mfa">{mfa}</div><p class="ops-alert" id="owner-extra" hidden></p>\n'
             f'<div class="ops-shell"><nav class="ops-nav" aria-label="Owner tools">{menu}</nav>\n'
             f'<fieldset id="store-tools" class="ops-main" disabled><legend class="oc-sr">Owner tools</legend>{today}{roadmap}{requests}{sales}{activity}{catalogue}{members}{analytics}{social}{bank}{settings}</fieldset></div></div></main>'
             '<div class="wrap"><footer></footer></div><script src="analytics/rules.js?v=20261015-1"></script><script src="analytics/insights.js?v={VERSION}"></script><script src="js/vendor/supabase-2.118.0.js"></script><script src="js/forgeeks-config.js"></script><script src="js/forgeeks-auth.js?v=20261028-errors-1"></script>'
             f'{scripts}<script src="js/nav-menu.js"></script><script src="js/site-membership.js?v=20261027-looks-1" defer></script></body></html>')
-    (ROOT / 'admin.html').write_text(page)
+    (ROOT / 'admin.html').write_text(clean(page))
 
 
 if __name__ == '__main__':

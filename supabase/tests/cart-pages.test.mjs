@@ -139,7 +139,7 @@ await test('cart: not enough Cotton says how many more, offers a top-up, and kee
   assert.equal(p.$('cart-after').textContent, '−50 Cotton');
   assert.equal(p.$('cart-ok').disabled, true);
   assert.equal(p.$('cart-topup').hidden, false);
-  assert.equal(p.$('cart-topup').getAttribute('href'), 'topup.html');
+  assert.equal(p.$('cart-topup').getAttribute('href'), 'topup');
   assert.match(p.$('cart-status').textContent, /50 Cotton more/);
   assert.equal(p.rpcs('checkout_cart').length, 0, 'nothing is sent that cannot work');
 });

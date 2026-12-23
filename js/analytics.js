@@ -21,7 +21,7 @@
   const me = document.currentScript;
   const root = new URL('..', me ? me.src : location.href);
   const arabic = (document.documentElement.lang || '').startsWith('ar');
-  const privacyUrl = new URL(arabic ? 'ar/privacy.html' : 'privacy.html', root).href;
+  const privacyUrl = new URL(arabic ? 'ar/privacy' : 'privacy', root).href;
   const gpc = navigator.globalPrivacyControl === true;
 
   const page = (location.pathname.replace(/^\/+/, '').replace(/\/$/, '/index').replace(/\.html$/, '') || 'index');
@@ -294,7 +294,7 @@
 
   // Pages built by tools/footer.py already link Privacy; this covers any page with an older footer.
   const footer = document.querySelector('footer nav');
-  if (footer && !document.querySelector('footer a[href$="privacy.html"]')) {
+  if (footer && !document.querySelector('footer a[href$="privacy"]')) {
     const link = document.createElement('a');
     link.href = privacyUrl;
     link.textContent = WORDS.footer;

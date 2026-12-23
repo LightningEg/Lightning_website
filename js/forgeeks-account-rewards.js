@@ -55,7 +55,7 @@
   var doc = root.document;
   var FG = root.FG;
   var $ = function (id) { return doc.getElementById(id); };
-  var PAGE = root.location.origin + root.location.pathname;
+  var RETURN = root.location.origin + root.location.pathname.replace(/\.html$/, '') + '.html'; // as in js/forgeeks-account.js
   var sb, uid = null, started = null;
 
   // A failed GitHub link comes back as ?error_description=… on this page. The account script tidies the address
@@ -142,7 +142,7 @@
     var btn = $('gh-connect');
     flash('status-github', '');
     busy(btn, true);
-    var r = await sb.auth.linkIdentity({ provider: 'github', options: { redirectTo: PAGE } });
+    var r = await sb.auth.linkIdentity({ provider: 'github', options: { redirectTo: RETURN } });
     if (r && r.error) { busy(btn, false); flash('status-github', fail(r.error), true); }
     // Otherwise the browser is on its way to GitHub; it returns to this page and the link is synced.
   }

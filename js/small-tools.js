@@ -3,6 +3,8 @@
    One swarm of dots tells the whole story. Each chapter is a scene: a list of slots (which dot goes where, and in
    which tenet's colour) and put(j,p,t), which places slot j for scroll progress p and time t. Between chapters every
    dot travels from its slot in one scene to its slot in the next. */
+/* an old link or bookmark that ends in .html still opens; the address bar shows it without (tools/links.py) */
+if (/(^|\.)lightningeg\.com$/.test(location.hostname) && /\.html$/.test(location.pathname)) history.replaceState(history.state, '', location.pathname.replace(/(index)?\.html$/, '') + location.search + location.hash);
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
 const cl=(x,a=0,b=1)=>x<a?a:x>b?b:x,mix=(a,b,k)=>a+(b-a)*k,sm=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)};

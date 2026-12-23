@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "20261223-8"
+VERSION = "20261223-9"
 SITE = "https://lightningeg.com/"
 PAGES = ["small-tools.html", "align.html"]
 
@@ -121,6 +121,7 @@ def with_version(html):
 def arabic(html, name):
     """The Arabic page for an English one."""
     title, desc, alt = HEADS[name]
+    address = name.removesuffix(".html")
     missing = sorted(set(re.findall(r'data-(?:i|a|alt)="(\w+)"', html)) - set(AR))
     if missing:
         raise SystemExit(f"{name}: no Arabic for {', '.join(missing)}")
@@ -133,8 +134,8 @@ def arabic(html, name):
     html = re.sub(r'(<meta (?:name|property)="(?:og:)?description" content=")[^"]*', rf"\g<1>{desc}", html)
     html = re.sub(r'(<meta property="og:image:alt" content=")[^"]*', rf"\g<1>{alt}", html)
     html = re.sub(r"(assets/small-tools/[a-z-]+)\.jpg", r"\1-ar.jpg", html)
-    html = html.replace(f'rel="canonical" href="{SITE}{name}"', f'rel="canonical" href="{SITE}ar/{name}"')
-    html = html.replace(f'property="og:url" content="{SITE}{name}"', f'property="og:url" content="{SITE}ar/{name}"')
+    html = html.replace(f'rel="canonical" href="{SITE}{address}"', f'rel="canonical" href="{SITE}ar/{address}"')
+    html = html.replace(f'property="og:url" content="{SITE}{address}"', f'property="og:url" content="{SITE}ar/{address}"')
     html = html.replace('value="Walk more"', 'value="اتمشى أكتر"')
 
     def ld(match):
@@ -151,15 +152,16 @@ def arabic(html, name):
                 item["name"] = CRUMBS.get(item["name"], item["name"])
         text = json.dumps(data, ensure_ascii=False)
         for page in PAGES:
+            page = page.removesuffix(".html")
             text = text.replace(SITE + page, f"{SITE}ar/{page}")
-        return match[1] + text.replace(f'"item": "{SITE}"', f'"item": "{SITE}ar/index.html"') + match[3]
+        return match[1] + text.replace(f'"item": "{SITE}"', f'"item": "{SITE}ar/"') + match[3]
 
     html = re.sub(r'(<script type="application/ld\+json">)(.*?)(</script>)', ld, html, flags=re.S)
-    html = re.sub(r'<a id="lang"[^>]*>.*?</a>', f'<a id="lang" class="lang-switch" href="../{name}" lang="en" hreflang="en">English</a>', html)
+    html = re.sub(r'<a id="lang"[^>]*>.*?</a>', f'<a id="lang" class="lang-switch" href="../{address}" lang="en" hreflang="en">English</a>', html)
     # same folder for pages that have an Arabic twin, one up for everything else
     def link(match):
         target = match[2]
-        if re.match(r"(?:[a-z]+:|#|\.\./)", target) or target.split("#")[0] in {*PAGES, "index.html", "features.html", "community.html", "privacy.html"}:
+        if re.match(r"(?:[a-z]+:|#|\.\./)", target) or target.split("#")[0] in {"./", "small-tools", "align", "features", "community", "privacy"}:
             return match[0]
         return f'{match[1]}="../{target}"'
     html = re.sub(r'\b(href|src)="([^"]+)"', link, html)

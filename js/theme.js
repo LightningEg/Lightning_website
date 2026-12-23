@@ -4,6 +4,8 @@
 // and a dark side (variant below); a light theme leaves dark mode alone, so the switch shows the plain dark site. The skin repaints surfaces, text and buttons
 // only; good and bad keep their colours.
 // Load in <head> without defer so the right theme is set before the first paint.
+/* an old link or bookmark that ends in .html still opens; the address bar shows it without (tools/links.py) */
+if (/(^|\.)lightningeg\.com$/.test(location.hostname) && /\.html$/.test(location.pathname)) history.replaceState(history.state, '', location.pathname.replace(/(index)?\.html$/, '') + location.search + location.hash);
 (() => {
   const KEY = 'lightning-theme';
   const root = document.documentElement;

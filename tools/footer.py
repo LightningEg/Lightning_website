@@ -12,6 +12,9 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from links import clean  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 CSS_VERSION = "20261015-1"
 
@@ -94,7 +97,7 @@ def build(path: Path) -> str:
         # a third item adds attributes: the Arabic footer says For Geeks is English and opens it beside the Arabic page
         anchors = "".join(f'<li><a href="{p if ".html" in p else p + ".html"}"{a[0] if a else ""}>{t}</a></li>' for p, t, *a in links)
         return f'<nav class="sf-col" aria-label="{name}"><h3>{title}</h3><ul>{anchors}</ul></nav>'
-    return (
+    return clean(
         '<footer class="sf">'
         f'<section class="sf-contact" aria-labelledby="sf-contact-title"><div><h2 id="sf-contact-title">{w["contact"]}</h2><p>{w["intro"]}</p></div>'
         f'<ul>{"".join(items)}</ul></section>'

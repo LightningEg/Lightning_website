@@ -390,7 +390,7 @@ await test('tasks: signed out sees one line and a sign-in link, and nothing is r
   await p.fire('INITIAL_SESSION', null);
   assert.equal(p.visible('view-out'), true);
   assert.equal(p.visible('view-in'), false);
-  assert.equal(p.$('sign-in').getAttribute('href'), 'forgeeks-account.html?next=forgeeks-tasks.html');
+  assert.equal(p.$('sign-in').getAttribute('href'), 'forgeeks-account?next=forgeeks-tasks');
   assert.equal(p.calls.length, 0);
   assert.equal(p.$('task-list').children.length, 0);
 });
@@ -427,7 +427,7 @@ await test('tasks: a member without a linked GitHub account is told coins wait f
   const p = await boot('forgeeks-tasks.html', TASKS, { routes: { 'rpc:task_board': { data: board, error: null }, 'github_links:select': { data: null, error: null } } });
   await p.fire('INITIAL_SESSION', session);
   assert.match(p.text('gh-note'), /Not linked yet/);
-  assert.equal(p.$('gh-note').querySelector('a').getAttribute('href'), 'forgeeks-account.html');
+  assert.equal(p.$('gh-note').querySelector('a').getAttribute('href'), 'forgeeks-account');
 });
 
 await test('tasks: the empty board and a failing request both say so', async () => {
@@ -497,7 +497,7 @@ await test('admin: signed out sees only the owner sentence and a sign-in link; n
   assert.equal(p.visible('view-no'), true);
   assert.equal(p.visible('view-admin'), false);
   assert.equal(p.text('no-text'), 'This page is for the owner.');
-  assert.equal(p.$('sign-in').getAttribute('href'), 'forgeeks-account.html?next=forgeeks-admin.html');
+  assert.equal(p.$('sign-in').getAttribute('href'), 'forgeeks-account?next=forgeeks-admin');
   assert.equal(p.calls.length, 0);
 });
 

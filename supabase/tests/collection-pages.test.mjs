@@ -83,16 +83,16 @@ await test('collection: with nothing bought it says so and points to the marketp
   const p = await boot();
   assert.equal(p.$('col-empty').hidden, false);
   assert.match(p.$('col-empty').textContent, /do not own a paid look/);
-  assert.ok(p.w.document.querySelector('a[href="marketplace.html"]'));
+  assert.ok(p.w.document.querySelector('a[href="marketplace"]'));
   assert.equal(p.w.document.querySelectorAll('.mkt-cell').length, 1, 'only the free palette');
 });
 
 await test('collection: it is a destination in the community bar and the marketplace links to it', async () => {
-  assert.match(read('collection.html'), /<a href="collection\.html" aria-current="page">Collection<\/a>/);
-  for (const f of ['marketplace', 'account', 'stories', 'leaderboard', 'topup']) assert.match(read(f + '.html'), /<a href="collection\.html"[^>]*>Collection<\/a>/, f);
+  assert.match(read('collection.html'), /<a href="collection" aria-current="page">Collection<\/a>/);
+  for (const f of ['marketplace', 'account', 'stories', 'leaderboard', 'topup']) assert.match(read(f + '.html'), /<a href="collection"[^>]*>Collection<\/a>/, f);
   const m = await boot({ html: marketHtml, owned: ['moss'] });
   assert.equal(m.$('mkt-collection').hidden, false);
-  assert.equal(m.$('mkt-collection').getAttribute('href'), 'collection.html');
+  assert.equal(m.$('mkt-collection').getAttribute('href'), 'collection');
   assert.equal(m.w.document.querySelectorAll('.mkt-cell').length >= 5, true, 'the marketplace still shows everything');
 });
 

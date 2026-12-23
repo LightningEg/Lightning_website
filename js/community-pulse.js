@@ -21,7 +21,7 @@
         (r && r.data || []).slice(0, 4).forEach(function (s) {
           var name = s.author;
           if (!name) return;
-          var link = '<a href="' + (ar ? '../' : '') + 'stories.html">' + bdi(name) + '</a>';
+          var link = '<a href="' + (ar ? '../' : '') + 'stories">' + bdi(name) + '</a>';
           items.push({ t: Date.parse(s.created_at || s.published_at) || 0, html: ar ? link + ' حكى إزاي بيستخدم لايتنينج' : link + ' shared how they use Lightning' });
         });
         done();

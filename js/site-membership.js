@@ -12,7 +12,7 @@
   const close=()=>{if(dialog?.open)dialog.close();try{localStorage.setItem(KEY,String(Date.now()));}catch{}};
   const make=(tag,text)=>{const e=document.createElement(tag);if(text)e.textContent=text;return e;};
   function invite() {
-    if(dismissed() || !/\/(?:index\.html)?$/.test(location.pathname) || typeof HTMLDialogElement==='undefined')return;
+    if(dismissed() || !/\/(?:index(?:\.html)?)?$/.test(location.pathname) || typeof HTMLDialogElement==='undefined')return;
     dialog=make('dialog');dialog.className='site-invite';dialog.setAttribute('aria-labelledby','site-invite-title');dialog.setAttribute('aria-describedby','site-invite-description');
     const x=make('button','×');x.type='button';x.className='site-invite-close';x.setAttribute('aria-label',ar?'اقفل الدعوة':'Close invitation');x.addEventListener('click',close);dialog.append(x);
     const title=make('h2',ar?'خلي ليك مكان في Lightning.':'Make Lightning a little more yours.');title.id='site-invite-title';dialog.append(title);
@@ -33,8 +33,8 @@
     dialog.append(benefits);
     dialog.append(make('p',ar?'صفحات الحساب والمتجر بالإنجليزي حاليًا. بياناتك المالية بتفضل على أجهزتك.':'Your financial data stays on your devices.'));
     const actions=make('div');actions.className='site-invite-actions';
-    const signup=make('a',ar?'اعمل حساب مجاني':'Create a free account');signup.href=prefix+'account.html?signup=1';signup.className='btn btn-primary';signup.addEventListener('click',close);
-    const browse=make('a',ar?'شوف الأشكال':'See the looks');browse.href=prefix+'marketplace.html';browse.className='site-invite-quiet';browse.addEventListener('click',close);
+    const signup=make('a',ar?'اعمل حساب مجاني':'Create a free account');signup.href=prefix+'account?signup=1';signup.className='btn btn-primary';signup.addEventListener('click',close);
+    const browse=make('a',ar?'شوف الأشكال':'See the looks');browse.href=prefix+'marketplace';browse.className='site-invite-quiet';browse.addEventListener('click',close);
     const later=make('button',ar?'مش دلوقتي':'Maybe later');later.type='button';later.dataset.later='';later.addEventListener('click',close);
     actions.append(signup,browse,later);dialog.append(actions);dialog.addEventListener('cancel',e=>{e.preventDefault();close();});
     document.body.append(dialog);

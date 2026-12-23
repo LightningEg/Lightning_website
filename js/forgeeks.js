@@ -1,9 +1,11 @@
 /* For Geeks: shared by forgeeks.html, forgeeks-guide.html and forgeeks-roadmap.html. Themes, top bar, rail, reveal, and the field with its weather (lightning, or the theme's own). */
 (function(){
   'use strict';
+  /* an old link or bookmark that ends in .html still opens; the address bar shows it without (tools/links.py) */
+  if (/(^|\.)lightningeg\.com$/.test(location.hostname) && /\.html$/.test(location.pathname)) history.replaceState(history.state, '', location.pathname.replace(/(index)?\.html$/, '') + location.search + location.hash);
   // Keep links to the former home-page contribution section working: the steps now live on the contribute page.
   if(/\/forgeeks(\.html)?$/.test(location.pathname) && location.hash==='#build'){
-    location.replace('forgeeks-guide.html#path');
+    location.replace('forgeeks-guide#path');
     return;
   }
   var doc=document,root=doc.documentElement;
@@ -74,7 +76,7 @@
   /* Preview is free for everyone (cosmetics are not DRM); keeping a paid theme you do not own is not: the saved theme stays and the toast points to the market. */
   function keep(id){
     var t=find(id);if(!t)return false;
-    if(locked(t)){apply(saved);toast(t.name.toLowerCase()+' is a paid theme, '+t.price+' Cotton.',{href:'forgeeks-market.html',text:'open the market'});return false}
+    if(locked(t)){apply(saved);toast(t.name.toLowerCase()+' is a paid theme, '+t.price+' Cotton.',{href:'forgeeks-market',text:'open the market'});return false}
     use(id);equipOnServer(id);return true;
   }
   /* Archived themes (owner, 2026-10-25) leave the picker unless you own one or wear it; the market no longer sells them. */

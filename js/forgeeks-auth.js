@@ -6,20 +6,20 @@
   'use strict';
 
   /* ---------- pure helpers (tested in node: supabase/tests/auth.test.mjs) ---------- */
-  var ACCOUNT = root.document && root.document.body && root.document.body.dataset.accountPage === 'account.html' ? 'account.html' : 'forgeeks-account.html';
-  var MAIN_ACCOUNT = ACCOUNT === 'account.html';
-  var NEXT_RE = /^(?:forgeeks[a-z0-9-]*|marketplace|leaderboard|stories|topup|admin|index|features|guides|how-it-works|current-status)\.html(\?[^#\s<>"']*)?(#[^\s<>"']*)?$/;
+  var ACCOUNT = root.document && root.document.body && root.document.body.dataset.accountPage === 'account.html' ? 'account' : 'forgeeks-account';
+  var MAIN_ACCOUNT = ACCOUNT === 'account';
+  var NEXT_RE = /^(?:forgeeks[a-z0-9-]*|marketplace|leaderboard|stories|topup|admin|index|features|guides|how-it-works|current-status)(?:\.html)?(\?[^#\s<>"']*)?(#[^\s<>"']*)?$/;
 
   // Return only to explicitly supported main-site/For Geeks routes; never another origin or an account page.
   function safeNext(next) {
     if (typeof next !== 'string') return null;
     next = next.replace(/^\/+/, '');
-    if (!NEXT_RE.test(next) || ['account.html', 'forgeeks-account.html'].indexOf(next.split(/[?#]/)[0]) >= 0) return null;
+    if (!NEXT_RE.test(next) || ['account', 'forgeeks-account'].indexOf(next.split(/[?#]/)[0].replace(/\.html$/, '')) >= 0) return null;
     return next;
   }
 
   function signInHref(pathname, search, hash) {
-    var page = String(pathname || '').split('/').pop() || '';
+    var page = (String(pathname || '').split('/').pop() || '').replace(/\.html$/, '');
     var next = safeNext(page + (search || '') + (hash || ''));
     return next ? ACCOUNT + '?next=' + encodeURIComponent(next) : ACCOUNT;
   }
@@ -247,7 +247,7 @@
       menu.appendChild(gb);
       menu.appendChild(sub);
     });
-    if (ownerRole) menu.appendChild(link({ label: 'owner console', href: 'admin.html' }));
+    if (ownerRole) menu.appendChild(link({ label: 'owner console', href: 'admin' }));
     var out = doc.createElement('button');
     out.type = 'button';
     out.setAttribute('role', 'menuitem');
@@ -289,19 +289,19 @@
   function word(t) { return MAIN_ACCOUNT ? t.charAt(0).toUpperCase() + t.slice(1) : t; }
   var MENU = [
     { label: 'profile', items: [
-      { label: 'my profile', href: function (m) { return m && m.display_name ? (MAIN_ACCOUNT ? 'profile.html' : 'forgeeks-profile.html') + '?u=' + encodeURIComponent(m.display_name) : ACCOUNT; } },
+      { label: 'my profile', href: function (m) { return m && m.display_name ? (MAIN_ACCOUNT ? 'profile' : 'forgeeks-profile') + '?u=' + encodeURIComponent(m.display_name) : ACCOUNT; } },
       { label: 'settings', href: ACCOUNT }
     ] },
     { label: 'market', items: [
-      { label: MAIN_ACCOUNT ? 'marketplace' : 'market', href: MAIN_ACCOUNT ? 'marketplace.html' : 'forgeeks-market.html' },
+      { label: MAIN_ACCOUNT ? 'marketplace' : 'market', href: MAIN_ACCOUNT ? 'marketplace' : 'forgeeks-market' },
       // The looks you own, one tap from the account menu (the main site only; For Geeks equips from its market).
-      MAIN_ACCOUNT ? { label: 'my collection', href: 'collection.html' } : null,
-      { label: 'top up wallet', href: 'topup.html' }
+      MAIN_ACCOUNT ? { label: 'my collection', href: 'collection' } : null,
+      { label: 'top up wallet', href: 'topup' }
     ].filter(Boolean) },
     { label: 'community', items: [
-      { label: 'tasks', href: 'forgeeks-tasks.html' },
-      { label: 'stories', href: 'stories.html' },
-      { label: 'leaderboard', href: MAIN_ACCOUNT ? 'leaderboard.html' : 'forgeeks-leaderboard.html' }
+      { label: 'tasks', href: 'forgeeks-tasks' },
+      { label: 'stories', href: 'stories' },
+      { label: 'leaderboard', href: MAIN_ACCOUNT ? 'leaderboard' : 'forgeeks-leaderboard' }
     ] }
   ];
   FG.menu = MENU;
