@@ -1,11 +1,11 @@
-"""Write the Arabic Other Tools pages from the English ones, and check that they agree.
+"""Write the Arabic Small Tools pages from the English ones, and check that they agree.
 
-    python tools/other_tools.py          # write ar/other-tools.html and ar/align.html
-    python tools/other_tools.py --check  # list the pages that are out of date; change nothing
+    python tools/small_tools.py          # write ar/small-tools.html and ar/align.html
+    python tools/small_tools.py --check  # list the pages that are out of date; change nothing
 
-other-tools.html and align.html are edited by hand. Every sentence there carries data-i="key" (data-a="key" for an
+small-tools.html and align.html are edited by hand. Every sentence there carries data-i="key" (data-a="key" for an
 aria-label, data-alt="key" for an image), and its Egyptian Arabic is below under the same key. The shape, links and script are the same on both.
-tools/site_check.py runs the check. Bump VERSION when css/other-tools.css or js/other-tools.js changes.
+tools/site_check.py runs the check. Bump VERSION when css/small-tools.css or js/small-tools.js changes.
 """
 import json
 import re
@@ -13,23 +13,23 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "20261223-7"
+VERSION = "20261223-8"
 SITE = "https://lightningeg.com/"
-PAGES = ["other-tools.html", "align.html"]
+PAGES = ["small-tools.html", "align.html"]
 
 # title, description, card alt
 HEADS = {
-    "other-tools.html": ("أدوات تانية: حتى المشاكل الصغيرة تستاهل برنامج",
+    "small-tools.html": ("أدوات صغيرة: حتى المشاكل الصغيرة تستاهل برنامج",
                          "مكتبة أدوات صغيرة وببلاش، والكود بتاعها متاح للكل: خد واحدة، غيّر فيها، وخليها بتاعتك.",
                          "حتى المشاكل الصغيرة تستاهل برنامج"),
     "align.html": ("Align: خلّي عاداتك لعبة، بنظام",
                    "Align بيربط قيمك بعاداتك: مبادئ ومؤشرات وسلسلة عادات وتوكيدات، وتقييم واحد صريح كل ليلة. ببلاش على أندرويد ومن غير حساب.",
                    "إزاي تبقى الشخص اللي عايز تكونه، بنظام؟"),
 }
-CRUMBS = {"Home": "الرئيسية", "Other Tools": "أدوات تانية"}
+CRUMBS = {"Home": "الرئيسية", "Small Tools": "أدوات صغيرة"}
 
 AR = {
-    'name': 'أدوات تانية',
+    'name': 'أدوات صغيرة',
     'n1': 'المميزات',
     'n2': 'المجتمع',
     'n3': '<bdi lang="en">For Geeks</bdi>',
@@ -89,7 +89,7 @@ AR = {
     't1': 'ابقى الشخص اللي عايز تكونه، يوم بيوم.',
     't2': 'مشكلتك الصغيرة',
     't2b': 'اكتبلي:',
-    'back': 'Align، ارجع لأدوات تانية',
+    'back': 'Align، ارجع لأدوات صغيرة',
     's6': 'جهّز الرد قبل ما الحجة تيجي.',
     's17': '<b>التوكيد</b> هو المبدأ بكلامك إنت. Align بيعمل من كل واحد بوستر من نور، وتقراهم بالراحة، واحد واحد.',
     'u1': 'مش النهارده. تعبت.',
@@ -115,7 +115,7 @@ AR = {
 
 
 def with_version(html):
-    return re.sub(r"((?:css|js)/other-tools\.(?:css|js))\?v=[^\"]*", rf"\1?v={VERSION}", html)
+    return re.sub(r"((?:css|js)/small-tools\.(?:css|js))\?v=[^\"]*", rf"\1?v={VERSION}", html)
 
 
 def arabic(html, name):
@@ -132,7 +132,7 @@ def arabic(html, name):
     html = re.sub(r'(<meta property="og:title" content=")[^"]*', rf"\g<1>{title}", html)
     html = re.sub(r'(<meta (?:name|property)="(?:og:)?description" content=")[^"]*', rf"\g<1>{desc}", html)
     html = re.sub(r'(<meta property="og:image:alt" content=")[^"]*', rf"\g<1>{alt}", html)
-    html = re.sub(r"(assets/other-tools/[a-z-]+)\.jpg", r"\1-ar.jpg", html)
+    html = re.sub(r"(assets/small-tools/[a-z-]+)\.jpg", r"\1-ar.jpg", html)
     html = html.replace(f'rel="canonical" href="{SITE}{name}"', f'rel="canonical" href="{SITE}ar/{name}"')
     html = html.replace(f'property="og:url" content="{SITE}{name}"', f'property="og:url" content="{SITE}ar/{name}"')
     html = html.replace('value="Walk more"', 'value="اتمشى أكتر"')
@@ -163,7 +163,7 @@ def arabic(html, name):
             return match[0]
         return f'{match[1]}="../{target}"'
     html = re.sub(r'\b(href|src)="([^"]+)"', link, html)
-    return re.sub(r"<!-- (?:Other Tools|Align):.*?-->", f"<!-- Written by tools/other_tools.py from {name}. Do not edit it here. -->", html, count=1)
+    return re.sub(r"<!-- (?:Small Tools|Align):.*?-->", f"<!-- Written by tools/small_tools.py from {name}. Do not edit it here. -->", html, count=1)
 
 
 def build():
@@ -179,18 +179,18 @@ def stale():
 
 
 def errors():
-    return [f"{p.relative_to(ROOT).as_posix()}: out of date (run python tools/other_tools.py)" for p, _ in stale()]
+    return [f"{p.relative_to(ROOT).as_posix()}: out of date (run python tools/small_tools.py)" for p, _ in stale()]
 
 
 def main():
     if "--check" in sys.argv:
         found = errors()
-        print("\n".join(found) or "Other Tools: every page is up to date")
+        print("\n".join(found) or "Small Tools: every page is up to date")
         return 1 if found else 0
     pages = stale()
     for path, text in pages:
         path.write_text(text, encoding="utf-8")
-    print(f"Other Tools: {len(pages)} pages written")
+    print(f"Small Tools: {len(pages)} pages written")
     return 0
 
 

@@ -1,5 +1,5 @@
 {
-/* Other Tools (other-tools.html) and Align (align.html), English and Arabic. The page says which it is and which way it reads.
+/* Small Tools (small-tools.html) and Align (align.html), English and Arabic. The page says which it is and which way it reads.
    One swarm of dots tells the whole story. Each chapter is a scene: a list of slots (which dot goes where, and in
    which tenet's colour) and put(j,p,t), which places slot j for scroll progress p and time t. Between chapters every
    dot travels from its slot in one scene to its slot in the next. */
@@ -10,7 +10,7 @@ const out=x=>1-(1-cl(x))**3,TAU=Math.PI*2;
 const len2=(x,y)=>Math.sqrt(x*x+y*y),len3=(x,y,z)=>Math.sqrt(x*x+y*y+z*z); // Math.hypot is several times slower, and these run for every dot
 const ss=x=>{x=cl(x);return x*x*x*(x*(x*6-15)+10)}; // starts and lands without a jerk; everything that travels uses it
 const ar=document.documentElement.dir==='rtl',view=$('#tools')?'tools':'align';const L=w=>ar?W2[w]??w:w;
-/* words the script writes itself, in Arabic; the pages' own words are in tools/other_tools.py */
+/* words the script writes itself, in Arabic; the pages' own words are in tools/small_tools.py */
 const W2={Health:'الصحة',Ambition:'الطموح',Curiosity:'الفضول','My body and mind come first':'جسمي وعقلي الأول','I go after what matters':'بروح ورا المهم','I keep learning':'دايمًا بتعلم',
 Stress:'الضغط',Energy:'الطاقة',Discipline:'الالتزام',Focus:'التركيز',Growth:'التطور',Learning:'التعلم',Meditate:'تأمّل',Exercise:'تمرين',Read:'قراءة','After you wake up':'بعد ما تصحى','you already do this':'بتعملها أصلًا',min:'دقيقة','45 minutes, one start':'45 دقيقة، وبداية واحدة','weighs ':'وزنه ',
 'Play the story':'شغّل القصة',Pause:'وقّف','A team and a budget':'فريق وميزانية','A few people, a few months':'كام شخص وكام شهر','One person and a month':'شخص واحد وشهر','One person, AI and a few evenings':'شخص واحد وذكاء اصطناعي وكام سهرة',
