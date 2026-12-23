@@ -89,12 +89,12 @@ for(let i=0;i<N;i++){const u=i/N;home[i]=i%10<3?0:i%10<7?1:2;for(let k=0;k<4;k++
 const px=new Float32Array(N*2),pr=new Float32Array(N),pc=new Float32Array(N*3);
 let W=0,H=0,D=1,wide=true,R={};
 /* Give each dot a slot of its own colour first, so it keeps its colour from chapter to chapter; spare dots double up. */
-function hand(slots){const pool=[[],[],[]],rest=[],map=new Uint16Array(N).fill(65535),seen=[0,0,0];
+function hand(slots){const pool=[[],[],[]],rest=[],map=new Uint16Array(N).fill(65535),seen=[0,0,0];map.solo=new Float32Array(N).fill(1); // solo: 0 for a spare dot, unseen until it flies
   slots.forEach((s,j)=>s.c<3?pool[s.c].push(j):rest.push(j));
   for(let i=0;i<N;i++){const c=home[i];if(seen[c]<pool[c].length)map[i]=pool[c][seen[c]++]}
   pool.forEach((p,c)=>rest.push(...p.slice(seen[c])));
   let q=0,d=[0,0,0];
-  for(let i=N-1;i>=0;i--)if(map[i]===65535){const c=home[i];map[i]=q<rest.length?rest[q++]:pool[c].length?pool[c][d[c]++%pool[c].length]:rest[d[c]++%rest.length]}
+  for(let i=N-1;i>=0;i--)if(map[i]===65535){const c=home[i];map.solo[i]=q<rest.length?1:0;map[i]=q<rest.length?rest[q++]:pool[c].length?pool[c][d[c]++%pool[c].length]:rest[d[c]++%rest.length]}
   return map}
 let askTop=500;let ox=0,oy=0,or=0; // where put() writes
 
@@ -219,13 +219,15 @@ const box=e=>{const b=e.getBoundingClientRect();return{x:b.left,y:b.top,w:b.widt
 /* a long tail: every column is a problem, its height is how many people share it; the line is what software costs.
    Black had software from the start, blue comes within reach as the line falls. */
 const worth=x=>.055+.945/(1+x*13)**1.25,COST=[.62,.045];let costNow=COST[0],costTo=COST[0];
+/* the light walks along the tail at an even pace, so the price follows the curve down; at the very end it drops out of sight */
+const reach=c=>c<.058?1.4:((.945/(c-.055))**.8-1)/13,START=reach(COST[0]),costAt=v=>v<.92?worth(mix(START,1.06,v/.92)):mix(worth(1.06),COST[1],sm(.92,1,v));
 S.tail={el:$('#tail'),build(b){const o=this.s=[],nx=Math.round(b.w/(b.w>700?11:7.5)),g=this.g=b.w/nx,ny=this.ny=Math.floor(b.h/g);this.nx=nx;
     for(let x=0;x<nx;x++){const v=worth((x+.5)/nx),n=this.end=Math.max(2,Math.round(v*ny)),c=v>COST[0]?3:x%3;for(let y=0;y<n;y++)o.push({c,x,y,v,q:((x*37+y*61)%97)/97})}
     for(let i=0;i<nx*2;i++)o.push({c:3,k:1,x:i/2})},
   put(j,t){const s=this.s[j],b=this.b,g=this.g,X=s.x+(s.k?.25:.5);ox=ar?b.x+b.w-X*g:b.x+X*g;
-    if(s.k){oy=b.y+b.h-costNow*this.ny*g;or=1.5;return}
-    const l=sm(-.012,.02,s.v-costNow-(s.q-.5)*.012);
-    oy=b.y+b.h-(s.y+.5)*g;or=g*(mix(.09,.42,l)+.02*l*Math.sin(t*1.6+s.x*.35+s.y*.5))}};
+    if(s.k){oy=b.y+b.h-costNow*this.ny*g;or=1.5*sm(.06,.1,costNow)*sm(-.01,.03,s.x/this.nx-this.front);return}
+    const l=s.c===3?1:sm(0,.09,this.front-(s.x+.5)/this.nx-s.q*.035-s.y/this.ny*.05);
+    oy=b.y+b.h-(s.y+.5)*g;or=g*(mix(.09,.42,l)+.09*Math.sin(l*Math.PI)+.02*l*Math.sin(t*1.6+s.x*.35+s.y*.5))}};
 /* a year of saved hours: half is yours to keep, half goes into making the next tool. Large dots are kept, small ones spent,
    and the white line is one tool on its own. The year fills in from its first day once, when you arrive. */
 let year=[],yearTop=100,sweep=calm.matches?1:0,sweeping=0;
@@ -271,7 +273,7 @@ let docH=0,words=[];
 function layLib(){const top=scrollY;docH=document.documentElement.scrollHeight;
   for(const k of LIB){const q=S[k],b=box(q.el);if(b.w<10)return;b.y+=top;const size=b.w+'x'+b.h;q.at=b;if(k==='cover'||size===q.size)continue;q.size=size;q.build(b);q.map=hand(q.s)}
   words=inked($$('#tools .t :is(h1,h2,h3,p,label,output,dt,dd,strong),#tools .ends span,#tools .fig span,#tools .pays,#tools .fine,#grow span,#cover .c-text>*'),top);
-  const e=$('#mine');if(e)e.style.bottom=S.tail.end*S.tail.g-8+'px'}
+  const e=$('#mine');if(e){const g=S.tail.g,d=Math.max(12,g*1.5);e.style.cssText=`--d:${d}px;--out:${(g-d)/2}px;bottom:${(S.tail.end-.5)*g-d/2}px`}}
 
 /* The library, one frame. The canvas scrolls with the page, so the drawings cannot slip from the words when a frame is late;
    it is taller than the screen, and each frame moves it to where the reader is. */
@@ -279,7 +281,7 @@ let flow=-1,blank=false,fallen=null;
 const price=$('#price'),mineDot=$('#mine');
 function library(dt,t){const top=scrollY,still=calm.matches,ease=k=>still?1:1-Math.exp(-dt*k);
   costNow+=(costTo-costNow)*ease(7);if(Math.abs(costTo-costNow)<.0004)costNow=costTo;
-  if(fallen!==costNow){fallen=costNow;const q=S.tail;price.style.transform=`translateY(${(-costNow*q.ny*q.g).toFixed(1)}px)`;price.style.opacity=sm(.1,.19,costNow).toFixed(2);mineDot.classList.toggle('off',costNow>.06)}
+  if(fallen!==costNow){fallen=costNow;const q=S.tail;q.front=reach(costNow);price.style.transform=`translateY(${(-costNow*q.ny*q.g).toFixed(1)}px)`;price.style.opacity=sm(.11,.2,costNow).toFixed(2);mineDot.classList.toggle('off',costNow>.066)}
   /* how far along the four drawings the reader is; it follows the scroll smoothly, so a wheel notch does not jerk the dots */
   const mid=LIB.map(k=>S[k].at.y+S[k].at.h/2-H/2-top);let i=0;while(i<3&&mid[i+1]<=0)i++;
   let g=0;if(i<3&&mid[i]<0){const gap=Math.max(1,mid[i+1]-mid[i]),hold=Math.min(.24,S[LIB[i]].at.h/2/gap*.55);g=cl((-mid[i]/gap-hold)/(1-hold*2.4))}
@@ -295,9 +297,9 @@ function library(dt,t){const top=scrollY,still=calm.matches,ease=k=>still?1:1-Ma
   const near=words.filter(b=>b.d>top-40&&b.t<top+H+40).map(b=>({l:b.l,r:b.r,t:b.t-top,d:b.d-top})),c=S.cover.b,inside=(o,x,y)=>o===S.cover?cl((Math.min(x-c.l,c.r-x,y-c.t,c.d-y)-5)/14):1; // dots melt at the cover's edge
   const push=!still&&ptr.x>-900;
   for(let n=0;n<N;n++){const j=la.map[n];la===S.cover?la.put(j,0,t,n):la.put(j,t);
-    let x=ox,y=oy,r=or*inside(la,ox,oy),e=0;const c0=la.s[j].c;let c1=c0;
+    let x=ox,y=oy,r=or*inside(la,ox,oy)*la.map.solo[n],e=0;const c0=la.s[j].c;let c1=c0;
     if(g>0){const m=lb.map[n];lb===S.cover?lb.put(m,0,t,n):lb.put(m,t);c1=lb.s[m].c;const late=J[n*4+1]*.35;e=ss((g-late)/.65);
-      const w=Math.sin(e*Math.PI);x=mix(x,ox,e)+w*(J[n*4+2]-.5)*W*.14;y=mix(y,oy,e);r=mix(r,or*inside(lb,ox,oy),e)*(1-w*.45);
+      const w=Math.sin(e*Math.PI);x=mix(x,ox,e)+w*(J[n*4+2]-.5)*W*.14;y=mix(y,oy,e);r=mix(r,or*inside(lb,ox,oy)*lb.map.solo[n],e)*(1-w*.45);
       if(w>.001)r*=behind(near,x,y,w)}
     if(push){const mx=x-ptr.x,my=y-ptr.y,md=mx*mx+my*my;if(md<8100){const d=Math.sqrt(md)||1,f=(1-d/90)**2*20;x+=mx/d*f;y+=my/d*f}}
     const p=n*2,q=n*3,a=pA[2+c0],b=pB[2+c1];px[p]=x;px[p+1]=y;pr[n]=r;
@@ -430,9 +432,9 @@ function frame(ms){requestAnimationFrame(frame);
   while(rings.length&&now-rings[0].t>1.6)rings.shift();
   for(let i=0;i<N;i++){
     let x=0,y=0,r=0,c0=0,c1=0,e=0,pA=pal,pB=pal;
-    const ja=A.map[i];A.put(ja,pa,t,i);x=ox;y=oy;r=or;c0=c1=A.s[ja].c;
+    const ja=A.map[i];A.put(ja,pa,t,i);x=ox;y=oy;r=or*A.map.solo[i];c0=c1=A.s[ja].c;
     if(g>0){const jb=B.map[i];B.put(jb,pb,t,i);e=ea(g,i);c1=B.s[jb].c;const arc=Math.sin(e*Math.PI)*(J[i*4+2]-.5)*H*.1;
-      const dx=ox-x,dy=oy-y,d=len2(dx,dy)||1,m=Math.min(1,d/160);x=mix(x,ox,e)-dy/d*arc*m;y=mix(y,oy,e)+dx/d*arc*m;r=mix(r,or,e)}
+      const dx=ox-x,dy=oy-y,d=len2(dx,dy)||1,m=Math.min(1,d/160);x=mix(x,ox,e)-dy/d*arc*m;y=mix(y,oy,e)+dx/d*arc*m;r=mix(r,or*B.map.solo[i],e)}
     if(ar)x=W-x;
     if(e>0&&e<1)r*=behind(shut,x,y,Math.sin(e*Math.PI));
     if(useC){const j0=la.map[i];la.put(j0,0,t,i);const o=ea(open,i),w=Math.sin(o*Math.PI)*(J[i*4+2]-.5)*H*.5;x=mix(ox,x,o)+w;y=mix(oy,y,o)-w*.6;r=mix(or,r,o);if(o<.5){pA=pB=P.tools;c0=c1=la.s[j0].c}}
@@ -464,9 +466,9 @@ addEventListener('keydown',e=>{if(/^(Arrow|Page|Home|End| )/.test(e.key)&&e.targ
 /* ---- the library page ---- */
 if(view==='tools'){
   const steps=['A team and a budget','A few people, a few months','One person and a month','One person, AI and a few evenings'],cost=$('#cost');
-  const costO=$('#costO'),setCost=()=>{const v=cost.value/100,w=L(steps[Math.min(3,Math.floor(v*3.999))]);costTo=COST[0]*(COST[1]/COST[0])**v;if(costO.textContent!==w)costO.textContent=cost.ariaValueText=w};
+  const costO=$('#costO'),setCost=()=>{const v=cost.value/100,w=L(steps[Math.min(3,Math.floor(v*3.999))]);costTo=costAt(v);if(costO.textContent!==w)costO.textContent=cost.ariaValueText=w};
   /* the price of making software falls once, by itself, until someone takes the slider; it waits for the page to be on screen */
-  let shown=calm.matches,t0=0;const drop=n=>{if(shown)return;t0||=n;const k=cl((n-t0-400)/2500);cost.value=100*k*k*(3-2*k);setCost();if(k<1)requestAnimationFrame(drop);else{shown=true;cost.step=1}};
+  let shown=calm.matches,t0=0;const drop=n=>{if(shown)return;t0||=n;const k=cl((n-t0-500)/3400);cost.value=100*mix(k,ss(k),.7);setCost();if(k<1)requestAnimationFrame(drop);else{shown=true;cost.step=1}};
   if(shown){cost.value=100;setCost();costNow=costTo}else{cost.step='any';setCost();requestAnimationFrame(drop)}
   cost.oninput=()=>{shown=true;cost.step=1;setCost()};
   const redo=()=>{$mins=+$('#mins').value;save()};redo();$('#mins').oninput=$('#hrs').oninput=()=>{sweep=1;redo()};

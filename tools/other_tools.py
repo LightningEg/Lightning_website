@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "20261223-6"
+VERSION = "20261223-7"
 SITE = "https://lightningeg.com/"
 PAGES = ["other-tools.html", "align.html"]
 
