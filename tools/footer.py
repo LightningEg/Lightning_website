@@ -42,7 +42,7 @@ WORDS = {
         "explore": "Explore",
         "more": "More",
         "explore_links": [("features", "Features"), ("how-it-works", "How It Works"), ("current-status", "Downloads"), ("guides", "Guides"), ("index.html#compare", "Compare"), ("contribute", "Contribute")],
-        "more_links": [("release-log", "Release Log"), ("survey", "Survey"), ("privacy", "Privacy"), ("terms", "Terms"), ("forgeeks", "For Geeks"), ("account", "Account"), ("stories", "Stories"), ("leaderboard", "Leaderboard"), ("marketplace", "Marketplace")],
+        "more_links": [("release-log", "Release Log"), ("survey", "Survey"), ("privacy", "Privacy"), ("terms", "Terms"), ("forgeeks", "For Geeks"), ("other-tools", "Other Tools"), ("account", "Account"), ("stories", "Stories"), ("leaderboard", "Leaderboard"), ("marketplace", "Marketplace")],
         "mark": "Lightning",
     },
     "ar": {
@@ -58,7 +58,7 @@ WORDS = {
         "explore": "استكشف",
         "more": "كمان",
         "explore_links": [("features", "المزايا"), ("how-it-works", "بيشتغل إزاي"), ("current-status", "التنزيل"), ("guides", "مقالات"), ("index.html#compare", "قارن"), ("contribute", "ساهم معانا")],  # the Arabic Contribute page, not the English one
-        "more_links": [("release-log", "سجل التحديثات"), ("survey", "الاستبيان"), ("privacy", "الخصوصية"), ("terms", "الشروط"), ("../forgeeks", '<bdi lang="en">For Geeks</bdi> (بالإنجليزي)', ' hreflang="en" target="_blank" rel="noopener"')],
+        "more_links": [("release-log", "سجل التحديثات"), ("survey", "الاستبيان"), ("privacy", "الخصوصية"), ("terms", "الشروط"), ("../forgeeks", '<bdi lang="en">For Geeks</bdi> (بالإنجليزي)', ' hreflang="en" target="_blank" rel="noopener"'), ("other-tools", "أدوات تانية")],
         "mark": "Lightning",
     },
 }
@@ -66,8 +66,9 @@ WORDS = {
 FOOTER = re.compile(r"<footer\b[^>]*>.*?</footer>", re.S)
 
 
-# For Geeks is its own section with its own footer (owner, 2026-10-17), and so are its earlier concepts
-OWN_FOOTER = re.compile(r"^for-?geeks(-[a-z0-9]+)?\.html$")
+# For Geeks is its own section with its own footer (owner, 2026-10-17), and so are its earlier concepts;
+# so are Other Tools and Align (tools/other_tools.py)
+OWN_FOOTER = re.compile(r"^(for-?geeks(-[a-z0-9]+)?|other-tools|align)\.html$")
 
 
 def pages():
