@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="library">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Other Tools: Small Problems Deserve Software Too</title>
+  <meta name="description" content="Small problems deserve software too. A library of small, free tools with the code in the open: take one, change it, make it yours.">
+  <link rel="canonical" href="https://lightningeg.com/other-tools.html">
+  <link rel="alternate" hreflang="en" href="https://lightningeg.com/other-tools.html">
+  <link rel="alternate" hreflang="ar-EG" href="https://lightningeg.com/ar/other-tools.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lightning">
+  <meta property="og:title" content="Other Tools: Small Problems Deserve Software Too">
+  <meta property="og:description" content="Small problems deserve software too. A library of small, free tools with the code in the open: take one, change it, make it yours.">
+  <meta property="og:url" content="https://lightningeg.com/other-tools.html">
+  <meta property="og:image" content="https://lightningeg.com/assets/other-tools/other-tools.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Small problems deserve software too, over a long tail of coloured dots">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffc21a">
+  <link rel="icon" href="assets/brand/lightning-app-icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/other-tools.css?v=20261223-2">
+  <link rel="prefetch" href="align.html">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "@id": "https://lightningeg.com/other-tools.html#page", "url": "https://lightningeg.com/other-tools.html", "name": "Other Tools: Small Problems Deserve Software Too", "description": "Small problems deserve software too. A library of small, free tools with the code in the open: take one, change it, make it yours.", "inLanguage": "en", "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Align", "url": "https://lightningeg.com/align.html"}]}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://lightningeg.com/"}, {"@type": "ListItem", "position": 2, "name": "Other Tools", "item": "https://lightningeg.com/other-tools.html"}]}]}</script>
+<script src="js/analytics.js?v=20261101-traffic-1" defer></script>
+</head>
+<body data-view="tools">
+<!-- Other Tools: the library. Its own section, like For Geeks. Edit this English page, put the Arabic in tools/other_tools.py, then run it: it writes ar/other-tools.html. -->
+<a class="skip" href="#tools" data-i="skip">Skip to content</a>
+<div id="ground" aria-hidden="true"></div>
+<canvas id="dots" aria-hidden="true"></canvas>
+
+<header class="bar">
+  <a class="home" href="other-tools.html" id="back" aria-current="page">
+    <svg viewBox="-4 -4 208 288" width="15" height="21" aria-hidden="true"><g fill="currentColor"><path transform="translate(-3 0)" d="M100 10C100 3 94-1 88 2.5L50 22C19 37.5 0 66 0 105L0 196C0 221 20 231 41 219L100 190Z"/><path transform="translate(3 0) rotate(180 100 140)" d="M100 10C100 3 94-1 88 2.5L50 22C19 37.5 0 66 0 105L0 196C0 221 20 231 41 219L100 190Z"/></g></svg>
+    <span data-i="name">Other Tools</span>
+  </a>
+  <nav class="site" aria-label="Lightning">
+    <a href="index.html">Lightning</a>
+    <a href="features.html" data-i="n1">Features</a>
+    <a href="community.html" data-i="n2">Community</a>
+    <a href="forgeeks.html" data-i="n3">For Geeks</a>
+  </nav>
+  <a id="lang" class="lang-switch" href="ar/other-tools.html" lang="ar" hreflang="ar-EG">عربي</a>
+</header>
+
+<main id="tools" tabindex="-1">
+  <section class="s-tail" id="why">
+    <div class="intro t">
+      <h1 data-i="h1">Small problems deserve software too.</h1>
+      <p data-i="p1">Making software used to take a team and a budget, so only the big problems got any. With AI, one person can make a small tool in an evening. This is a library of them: free, with the code in the open, and yours to change.</p>
+    </div>
+    <div class="stage" id="tail" role="img" data-a="tailA" aria-label="A long tail of problems. As making software gets cheaper, smaller and more personal problems light up."></div>
+    <div class="ends t"><span data-i="many">Problems millions share</span><span data-i="few">Problems only you have</span></div>
+    <div class="ctl t"><label for="cost" data-i="cost">What it takes to make software</label><input id="cost" type="range" min="0" max="100" value="0"><output id="costO" for="cost"></output></div>
+  </section>
+
+  <section class="s-grow" id="compounds">
+    <div class="side t">
+      <h2 id="growH" data-i="growH">Ten minutes a day is 61 hours a year.</h2>
+      <p data-i="p2">Put half of that time into making the next small tool, and the hours stop adding up and start compounding.</p>
+      <div class="ctl"><label for="mins" data-i="mins">Minutes each tool saves a day</label><input id="mins" type="range" min="2" max="10" value="10"><output id="minsO" for="mins"></output></div>
+      <div class="ctl"><label for="hrs" data-i="hrs">Hours it takes to make one</label><input id="hrs" type="range" min="10" max="40" step="5" value="20"><output id="hrsO" for="hrs"></output></div>
+    </div>
+    <div class="right">
+      <p class="fig t"><strong id="growN">82</strong><span id="growT" data-i="growT">hours back in a year, from 3 tools</span></p>
+      <div class="stage" id="grow"></div>
+      <p class="fine t" data-i="fine">An illustration, not a forecast. The row of white dots is what one tool saves on its own.</p>
+    </div>
+  </section>
+
+  <section class="s-lib" id="library">
+    <div class="intro t"><h2 data-i="libH">The library</h2><p data-i="libP">One tool so far. Each one starts as a small problem I had, and gets a place of its own.</p></div>
+    <div class="shelf">
+      <a class="cover" id="cover" href="align.html">
+        <span class="c-text"><strong>Align</strong><b data-i="lead">Gamify your habits.</b><span data-i="cov">Decide who you want to be. Check in with that person every night.</span><em data-i="openA">Open Align</em></span>
+      </a>
+      <dl class="t">
+        <div><dt data-i="d1">The small problem</dt><dd data-i="d1b">Knowing who you want to be, and losing track of it by Tuesday.</dd></div>
+        <div><dt data-i="d2">What it does</dt><dd data-i="d2b">Ties your values to your habits, and asks for one honest rating a night.</dd></div>
+        <div><dt data-i="d3">What you can change</dt><dd data-i="d3b">Your tenets, vitals, habits and colours in the app. Everything else in the code.</dd></div>
+        <div><dt data-i="d4">Where it runs</dt><dd data-i="d4b">Android. No account, and your days stay on your phone.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="s-own" id="make-it-yours">
+    <div class="side t">
+      <h2 data-i="ownH">Change it until it fits.</h2>
+      <p data-i="ownP">Nobody else has your exact small problem. So every tool here is a starting point. Try it: this one is four lines long.</p>
+      <div class="code" dir="ltr">
+        <p>tool = {</p>
+        <p><label for="nm">name:</label> <input id="nm" type="text" maxlength="14" value="Walk more" autocomplete="off" dir="auto"></p>
+        <p role="group" aria-label="Colour"><span>colour:</span> <span id="sw"></span></p>
+        <p role="group" aria-label="Movement"><span>moves:</span> <span id="mv"></span></p>
+        <p>}</p>
+      </div>
+    </div>
+    <div class="stage" id="own"></div>
+    <ol class="t">
+      <li><h3 data-i="o1">Take it</h3><p data-i="o1b">Download the tool, or read its code. Both are free.</p></li>
+      <li><h3 data-i="o2">Change it</h3><p data-i="o2b">Edit a line yourself, or tell an AI what you want different.</p></li>
+      <li><h3 data-i="o3">Show me</h3><p data-i="o3b">Send me your version, so the next person starts further ahead.</p></li>
+    </ol>
+  </section>
+
+  <section class="s-how" id="how-i-build">
+    <div class="t"><h2 data-i="howH">I like systems. I also like them beautiful.</h2>
+      <p class="me" data-i="me">I work in finance. Most of my small problems were never going to be worth a company’s time. Now they only have to be worth my evening.</p></div>
+    <ul class="t">
+      <li><h3 data-i="r1">One tool, one problem</h3><p data-i="r1b">If it needs a manual, it is two tools.</p></li>
+      <li><h3 data-i="r2">Show the working</h3><p data-i="r2b">Any number it gives you can be traced to something you entered.</p></li>
+      <li><h3 data-i="r3">Made with AI, in the open</h3><p data-i="r3b">The code is public, and so is every change to it.</p></li>
+      <li><h3 data-i="r4">Worth looking at</h3><p data-i="r4b">You keep the tools you enjoy opening.</p></li>
+    </ul>
+    <div class="ask-you t"><h2 data-i="endH">What small thing eats ten minutes of your day?</h2><p><span data-i="endP">Write to me. The next tool can start there.</span> <a href="mailto:hello@lightningeg.com"><bdi>hello@lightningeg.com</bdi></a></p></div>
+  </section>
+</main>
+<footer class="foot">
+  <a href="index.html">Lightning</a>
+  <a href="features.html" data-i="n1">Features</a>
+  <a href="community.html" data-i="n2">Community</a>
+  <a href="forgeeks.html" data-i="n3">For Geeks</a>
+  <a href="privacy.html" data-i="n4">Privacy</a>
+  <span data-i="made">Made in Egypt.</span>
+</footer>
+<script src="js/other-tools.js?v=20261223-2"></script>
+</body>
+</html>

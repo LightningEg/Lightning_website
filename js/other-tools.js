@@ -1,0 +1,422 @@
+{
+/* Other Tools (other-tools.html) and Align (align.html), English and Arabic. The page says which it is and which way it reads.
+   One swarm of dots tells the whole story. Each chapter is a scene: a list of slots (which dot goes where, and in
+   which tenet's colour) and put(j,p,t), which places slot j for scroll progress p and time t. Between chapters every
+   dot travels from its slot in one scene to its slot in the next. */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+const cl=(x,a=0,b=1)=>x<a?a:x>b?b:x,mix=(a,b,k)=>a+(b-a)*k,sm=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)};
+const out=x=>1-(1-cl(x))**3,TAU=Math.PI*2;
+const back=x=>{x=cl(x);return 1+2.2*(x-1)**3+1.2*(x-1)**2};
+const bounce=x=>{x=cl(x);const n=7.56,d=2.75;return x<1/d?n*x*x:x<2/d?n*(x-=1.5/d)*x+.75:x<2.5/d?n*(x-=2.25/d)*x+.9375:n*(x-=2.625/d)*x+.984};
+const ar=document.documentElement.dir==='rtl',view=$('#tools')?'tools':'align';const L=w=>ar?W2[w]??w:w;
+/* words the script writes itself, in Arabic; the pages' own words are in tools/other_tools.py */
+const W2={Health:'الصحة',Ambition:'الطموح',Curiosity:'الفضول','My body and mind come first':'جسمي وعقلي الأول','I go after what matters':'بروح ورا المهم','I keep learning':'دايمًا بتعلم',
+Stress:'الضغط',Energy:'الطاقة',Discipline:'الالتزام',Focus:'التركيز',Growth:'التطور',Learning:'التعلم',Meditate:'تأمّل',Exercise:'تمرين',Read:'قراءة','After you wake up':'بعد ما تصحى','you already do this':'بتعملها أصلًا',min:'دقيقة','45 minutes, one start':'45 دقيقة، وبداية واحدة','weighs ':'وزنه ',
+'Play the story':'شغّل القصة',Pause:'وقّف','A team and a budget':'فريق وميزانية','A few people, a few months':'كام شخص وكام شهر','One person and a month':'شخص واحد وشهر','One person, AI and an evening':'شخص واحد وذكاء اصطناعي وسهرة',
+'The question':'السؤال',Tenets:'المبادئ',Vitals:'المؤشرات',Habits:'العادات','Habit stack':'سلسلة العادات',Affirmations:'التوكيدات',Ratings:'التقييم','Weighted average':'المتوسط المرجّح',Aligned:'النهاية'};
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+
+/* ---- the example ---- */
+const TENETS=[['Health','My body and mind come first'],['Ambition','I go after what matters'],['Curiosity','I keep learning']];
+const VITALS=[['Stress',[0]],['Energy',[0,1]],['Discipline',[1]],['Focus',[1]],['Growth',[1,2]],['Learning',[2]]];
+const HABITS=[['Meditate',10,[0],[0]],['Exercise',20,[0,1],[1]],['Read',15,[0,1,2],[0,3,5]]]; // name, minutes, colours, vitals fed
+const rating=[3,4,4,3,5,4];
+const LINKS=VITALS.flatMap(([,ts],v)=>ts.map(t=>[t,v])).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+const FEEDS=HABITS.flatMap((h,i)=>h[3].map(v=>[i,v]));
+/* Same rule as the app (breakdown.js): a rating counts once, split between the tenets its vital answers to. */
+function weigh(){const w=[0,0,0],s=[0,0,0];VITALS.forEach(([,ts],v)=>ts.forEach(t=>{w[t]+=1/ts.length;s[t]+=rating[v]/ts.length}));
+  return{share:w.map(x=>x/6),mean:s.map((x,i)=>x/w[i]),all:s.reduce((a,b)=>a+b)/6}}
+let W8=weigh();
+
+/* ---- colours: ground, ink, then the three tenets and plain dots, per chapter ---- */
+const P={
+  tools:['#ffc21a','#17131f','#ffffff','#bcc6ff','#ffe2a6','#ffffff'],
+  tail:['#ffc21a','#17131f','#ec2f14','#2a35e0','#ffffff','#17131f'],
+  grow:['#17112e','#ffffff','#ff6a50','#7f97ff','#ffc93c','#ffffff'],
+  own:['#ffcabd','#17131f','#ec2f14','#2a35e0','#e68a00','#17131f'],
+  ask:['#0c0d15','#ffffff','#ffffff','#bcc6ff','#ffe2a6','#ffffff'],
+  tenets:['#ffcabd','#17131f','#ec2f14','#2a35e0','#e68a00','#17131f'],
+  stack:['#9fd8ff','#101a3a','#ec2f14','#2a35e0','#ffc21a','#101a3a'],
+  a0:['#d5270f','#ffffff','#ffffff','#ffb39f','#ffd7a0','#ffffff'],
+  a1:['#2430cf','#ffffff','#ffffff','#9fc3ff','#ff9f8a','#ffffff'],
+  a2:['#ffc21a','#17131f','#ec2f14','#ffffff','#ff7a00','#17131f'],
+  night:['#17112e','#ffffff','#ff6a50','#7f97ff','#ffc93c','#ffffff'],
+  end:['#ffcabd','#17131f','#ec2f14','#2a35e0','#e68a00','#17131f']};
+for(const k in P)P[k]=P[k].map(h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255));
+const lpA=Array.from({length:6},()=>[0,0,0]),lpB=Array.from({length:6},()=>[0,0,0]);
+const pal=Array.from({length:6},()=>[0,0,0]);
+const blend=(A,B,k)=>{for(let i=0;i<6;i++)for(let j=0;j<3;j++)pal[i][j]=mix(A[i][j],B[i][j],k)};
+const css=c=>`rgb(${c.map(x=>Math.round(x*255)).join()})`;
+
+/* ---- the person: a bust carved from simple solids, lit, and turned into dots ---- */
+function carve(){
+  const smin=(a,b,k)=>{const h=Math.max(k-Math.abs(a-b),0)/k;return Math.min(a,b)-h*h*k*.25};
+  const ell=(x,y,z,cx,cy,cz,a,b,c)=>{x-=cx;y-=cy;z-=cz;const k0=Math.hypot(x/a,y/b,z/c),k1=Math.hypot(x/a/a,y/b/b,z/c/c);return k1?k0*(k0-1)/k1:-a};
+  const cap=(x,y,z,A,B,r)=>{const d=[B[0]-A[0],B[1]-A[1],B[2]-A[2]],h=cl(((x-A[0])*d[0]+(y-A[1])*d[1]+(z-A[2])*d[2])/(d[0]**2+d[1]**2+d[2]**2));return Math.hypot(x-A[0]-d[0]*h,y-A[1]-d[1]*h,z-A[2]-d[2]*h)-r};
+  const f=(x,y,z)=>{const m=Math.abs(x);
+    let d=ell(x,y,z,0,.66,-.05,.29,.34,.36);
+    d=smin(d,ell(x,y,z,0,.47,.09,.205,.27,.22),.12);
+    d=smin(d,ell(x,y,z,0,.27,.2,.09,.07,.09),.1);
+    d=smin(d,cap(x,y,z,[0,.62,.27],[0,.49,.365],.034),.06);
+    d=smin(d,ell(x,y,z,0,.475,.35,.055,.035,.05),.04);
+    d=smin(d,ell(x,y,z,0,.385,.29,.075,.022,.04),.03);
+    d=smin(d,ell(x,y,z,0,.345,.28,.06,.022,.04),.03);
+    d=-smin(-d,ell(m,y,z,.115,.585,.33,.068,.042,.05),.07);
+    d=smin(d,ell(m,y,z,.285,.53,-.03,.03,.085,.055),.03);
+    d=smin(d,cap(x,y,z,[0,.35,-.08],[0,-.05,-.12],.145),.12);
+    d=smin(d,cap(m,y,z,[.05,-.13,-.12],[.52,-.27,-.12],.13),.16);
+    return smin(d,ell(x,y,z,0,-.55,-.06,.55,.45,.25),.18)};
+  const yaw=-.62,pit=-.1,cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pit),sp=Math.sin(pit);
+  const un=(x,y,z)=>{const y1=y*cp-z*sp,z1=y*sp+z*cp;return[x*cy+z1*sy,y1,-x*sy+z1*cy]};
+  const o=[],g=.0212;let row=0;
+  for(let y=1.06;y>-.74;y-=g*.866,row++)for(let x=-.86+(row&1?g/2:0);x<.86;x+=g){
+    let z=1.4,hit=0;for(let i=0;i<56&&z>-1;i++){const d=f(...un(x,y,z));if(d<.0025){hit=1;break}z-=d*.9}
+    if(!hit)continue;
+    const F=(a,b,c)=>f(...un(a,b,c)),e=.004;let n=[F(x+e,y,z)-F(x-e,y,z),F(x,y+e,z)-F(x,y-e,z),F(x,y,z+e)-F(x,y,z-e)];
+    const l=Math.hypot(...n)||1;n=n.map(v=>v/l);
+    const key=Math.max(0,n[0]*.62+n[1]*.5+n[2]*.6),rim=Math.max(0,-n[0]*.85+n[1]*.1-n[2]*.1),top=Math.max(0,n[1]*.9+n[2]*.1);
+    let b=.05+key**1.5*.95+rim*.6;b*=sm(-.74,-.38,y);
+    if(b<.045)continue;
+    o.push({x,y:y-.16,z,r:g*.56*Math.sqrt(cl(b)),c:rim>.28?1:top>.62?2:0})}
+  return o}
+const BUST=carve();
+
+/* ---- the swarm ---- */
+const N=Math.max(5600,BUST.length+200),home=new Uint8Array(N),J=new Float32Array(N*4);
+for(let i=0;i<N;i++){const u=i/N;home[i]=i%10<3?0:i%10<7?1:2;for(let k=0;k<4;k++)J[i*4+k]=rnd()}
+const px=new Float32Array(N*2),pr=new Float32Array(N),pc=new Float32Array(N*3);
+let W=0,H=0,D=1,wide=true,R={};
+/* Give each dot a slot of its own colour first, so it keeps its colour from chapter to chapter; spare dots double up. */
+function hand(slots){const pool=[[],[],[]],rest=[],map=new Uint16Array(N).fill(65535),seen=[0,0,0];
+  slots.forEach((s,j)=>s.c<3?pool[s.c].push(j):rest.push(j));
+  for(let i=0;i<N;i++){const c=home[i];if(seen[c]<pool[c].length)map[i]=pool[c][seen[c]++]}
+  pool.forEach((p,c)=>rest.push(...p.slice(seen[c])));
+  let q=0,d=[0,0,0];
+  for(let i=N-1;i>=0;i--)if(map[i]===65535){const c=home[i];map[i]=q<rest.length?rest[q++]:pool[c].length?pool[c][d[c]++%pool[c].length]:rest[d[c]++%rest.length]}
+  return map}
+let askTop=500;let ox=0,oy=0,or=0; // where put() writes
+
+/* ---- shapes ---- */
+const HEX=[];for(let q=-3;q<=3;q++)for(let r=-3;r<=3;r++)if(Math.abs(q+r)<=3)HEX.push([(q+r/2)/3.5,r*.866/3.5]);
+const SQ=18;
+const square=(o,c)=>{for(let y=0;y<SQ;y++)for(let x=0;x<SQ;x++)o.push({k:0,c,u:(x+.5)/SQ-.5,v:(y+.5)/SQ-.5})};
+/* Each tenet's square moves its own way: a heartbeat, a climb, a swirl. */
+const pulse=(c,u,v,t)=>{const d=Math.hypot(u,v);
+  if(c===0){const b=(t*.85)%1,w=d*1.2;return .27+.21*Math.exp(-(((b*1.5-w)/.17)**2))+.1*Math.exp(-(((b*1.5-.32-w)/.12)**2))}
+  if(c===1)return .2+.27*(1-((v+.5+t*.32+Math.abs(u)*.7)*2%1+1)%1)**.9;
+  return .29+.19*Math.sin(Math.atan2(v,u)*2+d*13-t*2.2)};
+const curve=(x0,y0,x1,y1,s)=>{const m=(x0+x1)/2,a=(1-s)**3,b=3*s*(1-s)**2,c=3*s*s*(1-s),d=s**3;ox=a*x0+(b+c)*m+d*x1;oy=(a+b)*y0+(c+d)*y1};
+
+const S={};
+/* the person, scattered (ask) or sharp (cover, end) */
+const bust=blur=>({build(){this.s=BUST.slice();for(let i=this.s.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[this.s[i],this.s[j]]=[this.s[j],this.s[i]]}},
+  box(){return R.face},
+  put(j,p,t,i){const s=this.s[j],b=this.b,a=(calm.matches?0:Math.sin(t*.45)*.13)+ptr.sx*(ar?-.22:.22),k=b.h;
+    ox=b.x+(s.x*Math.cos(a)+(s.z-.1)*Math.sin(a))*k*(ar&&this===S.cover?-1:1);oy=b.y-s.y*k;or=s.r*k;
+    if(blur){const q=J[i*4],w=(q<.3?1.5:.09)*(1+p*1.4)*blur,an=J[i*4+1]*TAU+t*(.1+.2*J[i*4+2]),l=(.2+J[i*4+3])*w*k;
+      ox+=Math.cos(an)*l;oy+=Math.sin(an*1.2)*l*.8;or*=q<.3?.8:1;
+      if(blur>.3)or*=sm(44,96,oy)*(wide?.25+.75*sm(W*.5,W*.62,ox):.2+.8*(1-sm(askTop-60,askTop-8,oy)))}}});
+S.cover=bust(.12);S.ask=bust(.5);S.end=bust(0);S.end.box=()=>R.end;
+
+S.tenets={build(){this.s=[];[0,1,2].forEach(c=>square(this.s,c))},
+  put(j,p,t){const s=this.s[j],a=R.big,e=back(sm(0,.3,p)*.4+.6);
+    ox=a.x+s.c*a.step+s.u*a.s*e;oy=a.y+a.dy*(s.c-1)+s.v*a.s*e;or=pulse(s.c,s.u,s.v,t)*a.s/SQ}};
+
+/* tenets, threads and vitals; with habits it also holds the second set of threads */
+const web=full=>({
+  build(){const o=this.s=[];[0,1,2].forEach(c=>square(o,c));
+    LINKS.forEach(([c],l)=>{for(let i=0;i<64;i++)o.push({k:1,c,l,s:i/63})});
+    VITALS.forEach(([,ts],v)=>HEX.forEach(([u,w])=>o.push({k:2,v,u,w,c:ts.length>1?ts[u+w*.01>0?1:0]:ts[0]})));
+    if(full){HABITS.forEach(([,,cs],h)=>{for(let y=0;y<4;y++)for(let x=0;x<15;x++)o.push({k:3,h,c:cs[Math.floor(x/15*cs.length)],u:(x+.5)/15-.5,w:(y+.5)/4-.5})});
+      FEEDS.forEach(([h,v],l)=>{for(let i=0;i<60;i++)o.push({k:4,h,v,l,c:VITALS[v][1][0],s:i/59})})}},
+  reach(l,p){return full?1:cl((p-.03-l*.055)/.42)},
+  hit(v,p){let m=1;LINKS.forEach(([,w],l)=>{if(w===v)m=Math.min(m,sm(.86,1,this.reach(l,p)))});return m},
+  put(j,p,t){const s=this.s[j],g=R.web,vx=full?g.v2:g.v1;
+    if(s.k===0){ox=g.t+s.u*g.s;oy=g.ty(s.c)+s.v*g.s;or=pulse(s.c,s.u,s.v,t)*g.s/SQ}
+    else if(s.k===1){const[c,v]=LINKS[s.l],u=this.reach(s.l,p),x0=g.t+g.s/2+3,y0=g.ty(c)+((s.l*.37)%1-.5)*g.s*.7;
+      /* it aims at the wrong vital, wavers, then finds its own */
+      const wrong=(v+(s.l%2?2:4))%6,found=back((u-.56)/.36),len=u<.56?out(u/.56)*.8:mix(.8,1,sm(.6,.95,u)),wob=(1-sm(.55,.95,u))*g.gap*.45;
+      const y1=mix(g.vy(wrong),g.vy(v),u<.56?0:found)+Math.sin(t*3.1+s.l*2)*wob,x1=vx-g.r;
+      curve(x0,y0,x1+Math.cos(t*2.3+s.l)*wob*.5,y1,s.s*len);
+      or=g.line*(1+1.1*Math.exp(-(((((t*.35+s.l*.23)%1.3)-s.s)/.05)**2))*(u>=1?1:0)+(u<1&&u>0&&s.s>.97?2.4:0))*(u>0?1:0)}
+    else if(s.k===2){const h=this.hit(s.v,p),z=mix(.32,1,back(h));let f=0;if(full)FEEDS.forEach(([a,v],l)=>{if(v===s.v)f+=Math.exp(-(((p-.42-l*.07)/.06)**2))});
+      const q=g.r*(1+f*.4);ox=vx+s.u*q;oy=g.vy(s.v)+s.w*q;or=q/7*z*(.86+.1*Math.sin(t*2+s.v))}
+    else if(s.k===3){const e=back((p-.02-s.h*.05)/.2);ox=mix(W+g.bw,g.h,e)+s.u*g.bw;oy=g.hy(s.h)+s.w*g.bw*4/15;or=g.bw/15*.44}
+    else{const u=out((p-.2-s.l*.07)/.24);curve(g.h-g.bw/2-4,g.hy(s.h),vx+g.r+1,g.vy(s.v),s.s*u);
+      or=u>0?g.line*(1+1.3*Math.exp(-(((((t*.45+s.l*.31)%1.3)-s.s)/.06)**2))*(u>=1?1:0)):0}}});
+S.vitals=web(false);S.habits=web(true);
+
+/* the stack: slabs as thick as their minutes, dropped onto the thing you already do */
+const G=17,SLAB=[{n:2,cs:[3]},...HABITS.map(h=>({n:Math.round(h[1]/3.4),cs:h[2]}))];
+S.stack={build(){const o=this.s=[];
+    SLAB.forEach((b,k)=>{const col=x=>b.cs[Math.floor(x/G*b.cs.length)];
+      for(let z=0;z<b.n;z++)for(let i=0;i<G;i++){o.push({b:k,x:i+.5,y:G,z:z+.5,r:.4,c:col(i)});o.push({b:k,x:G,y:i+.5,z:z+.5,r:.23,c:col(G-1)})}
+      for(let y=0;y<G;y++)for(let x=0;x<G;x++)o.push({b:k,x:x+.5,y:y+.5,z:b.n,top:1,r:.5,c:col(x)})})},
+  land(k,p){return k?cl((p-.04-(k-1)*.24)/.24):1},
+  base(k){let z=0;for(let i=0;i<k;i++)z+=SLAB[i].n+.7;return z},
+  put(j,p,t){const s=this.s[j],g=R.iso,l=this.land(s.b,p),f=bounce((l-.25)/.75),
+      z=this.base(s.b)+s.z+(1-f)*(26-s.b*2)+(l<1?0:Math.sin(t*1.2-s.b*.5)*.12),slide=(1-out(l/.45))*16;
+    const x=s.x-G/2+slide,y=s.y-G/2-slide*.4;
+    ox=g.x+(x-y)*.866*g.u;oy=g.y+(x+y)*.5*g.u-z*g.u;
+    const over=s.top&&s.b<3?bounce((this.land(s.b+1,p)-.25)/.75):0;
+    or=s.r*g.u*(s.b?sm(0,.3,l):1)*(over>.97?0:1)*(s.top?.82+.18*Math.sin(t*2+s.x*.4+s.y*.4):1)}};
+
+/* affirmations: the dots fill the screen and light moves through them */
+S.affirm={build(){const o=this.s=[],n=N-60,g=Math.sqrt(W*H/n)*1.02,nx=Math.ceil(W/g)+1,ny=Math.ceil(H/g)+1;this.g=g;
+    for(let y=0;y<ny;y++)for(let x=0;x<nx&&o.length<N;x++){const X=(x+(y&1?.5:0))*g,Y=y*g;o.push({x:X,y:Y,u:(X-W/2)/Math.min(W,H)*2,v:(Y-H*.43)/Math.min(W,H)*2,c:3})}
+    for(const s of o){const h=Math.sin(s.u*2.1+1)*Math.cos(s.v*1.7);s.c=h>.45?2:h<-.35?1:0}},
+  put(j,p,t){const s=this.s[j],a=cl(p*3.15,0,2.999),k=Math.floor(a),e=k<2?sm(.8,1,a-k):0,{u,v}=s;
+    const L=k=>{const d=Math.hypot(u,v),th=Math.atan2(v,u);
+      if(k===0)return Math.exp(-(((d-.86-.07*Math.sin(th*3+t)-.03*Math.sin(t*5.3))/.17)**2));
+      if(k===1){const w=u*.42;return Math.max(Math.exp(-(((v-.74+w+.1*Math.sin(u*3-t*1.6))/.15)**2)),.9*Math.exp(-(((v+.72+w+.1*Math.sin(u*2.4-t*1.3))/.13)**2)))}
+      return sm(.55,.95,d)*(.5+.5*Math.sin(th*3+d*6-t*1.4))};
+    let l=mix(L(k),k<2?L(k+1):0,e);
+    const quiet=wide?sm(.62,1,Math.hypot(u*.52,v*1.6)):sm(.6,1,Math.hypot(u*.8,v*1.15)),foot=1-sm(H*(wide?.76:.66),H*(wide?.84:.74),s.y);
+    ox=s.x;oy=s.y;or=this.g*(.055+.44*l*quiet*foot*sm(58,116,s.y))}};
+
+/* the ratings */
+const lit=VITALS.map(()=>[0,0,0,0,0]);
+S.rate={build(){const o=this.s=[];VITALS.forEach(([,ts],v)=>{for(let n=0;n<5;n++)HEX.forEach(([u,w])=>o.push({v,n,u,w,c:ts.length>1?ts[u+w*.01>0?1:0]:ts[0]}))})},
+  put(j,p,t){const s=this.s[j],g=R.rate,l=lit[s.v][s.n],q=g.r*(1+.16*Math.sin(cl(l)*Math.PI));ox=g.x+s.n*g.dx+s.u*q;oy=g.y+s.v*g.dy+s.w*q;
+    or=q/7*mix(.24,.9+.06*Math.sin(t*2.4-s.n*.7+s.v),l)}};
+
+/* the weighted average: width is weight, height is the mean, the area never changes */
+const NX=[14,28,14],NY=28;
+S.mean={build(){const o=this.s=[];NX.forEach((n,c)=>{for(let y=0;y<NY;y++)for(let x=0;x<n;x++)o.push({c,x:(x+.5)/n,y:(y+.5)/NY})})},
+  put(j,p,t){const s=this.s[j],g=R.mean,m=sm(.46,.72,p),gap=g.gap*(1-sm(.38,.5,p)),w=g.w-gap*2;let x=0;for(let i=0;i<s.c;i++)x+=W8.share[i]*w+gap;
+    ox=g.x+x+s.x*W8.share[s.c]*w;const fx=(ox-g.x)/g.w,rise=out((p+.06)/.2);
+    const slosh=m>0?Math.sin(fx*7-p*46)*.32*(1-sm(.5,.86,p))*sm(.44,.54,p):0,calmSea=.035*Math.sin(fx*9+t*1.6)*m;
+    const h=(mix(W8.mean[s.c],W8.all,m)+slosh+calmSea)/5*g.h*rise;oy=g.y-s.y*h;or=Math.min(w/56,g.h/5*3.4/NY)*.46}};
+
+/* ---- the library's own drawings, each inside its box on the page ---- */
+const box=e=>{const b=e.getBoundingClientRect();return{x:b.left,y:b.top,w:b.width,h:b.height}};
+/* a long tail: every column is a problem, its height is how many people share it; the line is what software costs */
+const worth=x=>.055+.945/(1+x*13)**1.25;let costNow=.62,costTo=.62;
+S.tail={el:$('#tail'),build(b){const o=this.s=[],nx=Math.round(b.w/(b.w>700?11:7.5)),g=this.g=b.w/nx,ny=this.ny=Math.floor(b.h/g);this.nx=nx;
+    for(let x=0;x<nx;x++){const v=worth((x+.5)/nx),n=Math.max(2,Math.round(v*ny)),c=v>.5?3:Math.floor(rnd()*3);for(let y=0;y<n;y++)o.push({c,x,y,v,q:rnd()})}
+    for(let i=0;i<nx*2;i++)o.push({c:3,k:1,x:i/2})},
+  put(j,t){const s=this.s[j],b=this.b,g=this.g,X=s.x+(s.k?.25:.5);ox=ar?b.x+b.w-X*g:b.x+X*g;
+    if(s.k){oy=b.y+b.h-costNow*this.ny*g;or=1.5;return}
+    const l=sm(-.012,.02,s.v-costNow-(s.q-.5)*.012),pop=Math.exp(-(((s.v-costNow-.03)/.03)**2));
+    oy=b.y+b.h-(s.y+.5)*g;or=g*(mix(.09,.42,l)+pop*l*.1+.035*l*Math.sin(t*2+s.x*.35+s.y*.5))}};
+/* saved hours over a year: half of what the tools save goes into making the next one */
+let year=[],yearTop=100;
+function save(){const m=+$('#mins').value,H=+$('#hrs').value,k=[0];let bank=0;year=[];const born=[0];
+  for(let d=1;d<=365;d++){for(let i=0;i<k.length;i++)k[i]+=m/60;bank+=k.length*m/120;if(bank>=H){bank-=H;k.push(0);born.push(d)}year.push(k.slice())}
+  const all=k.reduce((a,b)=>a+b),one=m*365/60,n=Math.round;yearTop=Math.max(90,all*1.08);
+  $('#growH').textContent=ar?`${m===10?'عشر':m} ${m>10?'دقيقة':'دقايق'} في اليوم يعني ${n(one)} ساعة في السنة.`:`${m===10?'Ten':m} minutes a day is ${n(one)} hours a year.`;
+  $('#growN').textContent=n(all);$('#growT').textContent=k.length===1?(ar?'ساعة رجعت لك في سنة، من أداة واحدة':'hours back in a year, from one tool'):(ar?`ساعة رجعت لك في سنة، من ${k.length===2?'أداتين':k.length+(k.length>10?' أداة':' أدوات')}`:`hours back in a year, from ${k.length} tools`);
+  $('#minsO').textContent=m+(ar?(m>10?' دقيقة':' دقايق'):' min');$('#hrsO').textContent=H+(ar?(H>10?' ساعة':' ساعات'):' h');
+  $('#grow').innerHTML=born.slice(0,4).map((d,i)=>i&&born[i]-born[i-1]<60||d>320?'':`<span class="t" style="inset-inline-start:${d/365*100}%">${ar?'أداة':'Tool'} ${i+1}</span>`).join('')}
+S.grow={el:$('#grow'),build(b){const o=this.s=[],nx=this.nx=b.w>560?60:42,g=this.g=b.w/nx,ny=this.ny=Math.floor((b.h-34)/g);
+    for(let x=0;x<nx;x++)for(let y=0;y<ny;y++)o.push({x,y,c:(x+y)%3,z:0});for(let x=0;x<nx;x++)o.push({k:1,x:x+.5,c:3})},
+  put(j,t){const s=this.s[j],b=this.b,g=this.g,X=(s.k?s.x:s.x+.5)*g,d=year[Math.min(364,Math.floor((s.k?s.x:s.x+.9)/this.nx*365))],H=this.ny*g;ox=ar?b.x+b.w-X:b.x+X;
+    if(s.k){oy=b.y+b.h-Math.min(1,s.x/this.nx*$mins*365/60/yearTop)*H;or=g*.27;return}
+    const h=(s.y+.5)/this.ny*yearTop;let q=0,i=0;while(i<d.length&&q+d[i]<h)q+=d[i++];const on=i<d.length;if(on)s.c=i%3;
+    s.z+=((on?1:0)-s.z)*.12;oy=b.y+b.h-(s.y+.5)*g;or=g*(mix(.05,.43,s.z)+.03*s.z*Math.sin(t*2-s.x*.3+s.y*.2))}};
+let $mins=10;
+/* the visitor's own tool: a word they type, in dots, in their colour and their movement */
+const mine={name:'Walk more',c:0,m:0};
+S.own={el:$('#own'),build(b){const o=this.s=[],nx=this.nx=b.w>560?Math.floor(Math.sqrt((N-40)*b.w/b.h)):58,g=this.g=b.w/nx,ny=this.ny=Math.max(8,Math.floor(b.h/g));
+    for(let y=0;y<ny;y++)for(let x=0;x<nx;x++)if(o.length<N-20)o.push({x,y,c:mine.c,i:0,z:0});this.word()},
+  word(){const k=6,c=document.createElement('canvas');c.width=this.nx*k;c.height=this.ny*k;const q=c.getContext('2d',{willReadFrequently:true}),fam=getComputedStyle(document.body).fontFamily,w=mine.name.trim()||'?';
+    const ws=w.split(/\s+/),mid=ws.length>1?Math.ceil(ws.length/2):0,fit=ls=>{q.font=`700 100px ${fam}`;return Math.min(c.width*.95/Math.max(...ls.map(l=>q.measureText(l).width)),c.height*.92/(ls.length*(/[\u0600-\u06ff]/.test(w)?118:88)))*100};
+    let ls=[w],f=fit(ls);if(mid){const two=[ws.slice(0,mid).join(' '),ws.slice(mid).join(' ')],f2=fit(two);if(f2>f){f=f2;ls=two}}q.font=`700 ${f}px ${fam}`;q.textAlign='center';q.textBaseline='alphabetic';q.direction=/[\u0600-\u06ff]/.test(w)?'rtl':'ltr';
+    const m=q.measureText(ls.join('')),lh=f*(/[\u0600-\u06ff]/.test(w)?1.12:.86);ls.forEach((l,i)=>q.fillText(l,c.width/2,c.height/2+(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2+(i-(ls.length-1)/2)*lh));
+    const d=q.getImageData(0,0,c.width,c.height).data;for(const s of this.s){let a=0;for(let y=0;y<k;y++)for(let x=0;x<k;x++)a+=d[((s.y*k+y)*c.width+s.x*k+x)*4+3];s.i=a/255/k/k}},
+  put(j,t){const s=this.s[j],b=this.b,g=this.g,u=(s.x+.5)/this.nx-.5,v=((s.y+.5)/this.ny-.5)*.5;s.c=mine.c;s.z+=(s.i-s.z)*.12;ox=b.x+(s.x+.5)*g;oy=b.y+(s.y+.5)*g;
+    or=g*mix(.075,.3+.42*(pulse(mine.m,u,v,t)-.2),sm(.12,.8,s.z))}};
+S.cover.el=$('#cover');
+const LIB=['tail','grow','cover','own'],libPal={tail:'tail',grow:'grow',cover:'tools',own:'own'};
+const face=b=>{const big=b.w>560,h=b.h*(big?.62:.37),f=big?.7:.56;return{x:b.x+b.w*(ar?1-f:f),y:b.y+b.h*(big?.6:.79),h,t:b.y,l:b.x,r:b.x+b.w,d:b.y+b.h}};
+function layLib(){for(const k of LIB){const q=S[k],b=box(q.el);if(b.w<10)return;q.b=k==='cover'?face(b):b;if(k!=='cover')q.build(b);q.map=hand(q.s)}}
+
+/* ---- layout ---- */
+let up=0;
+function measure(){W=innerWidth;H=innerHeight;D=Math.min(devicePixelRatio||1,2);wide=W>=900;
+  cv.width=W*D;cv.height=H*D;
+  const V=H-(wide?0:up); // on phones the drawing keeps to the space above the consent bar
+  const x=wide?W*.45:20,y=wide?H*.15:76,w=wide?W*.485:W-40,h=wide?H*.72:V*.56-76;
+  const fh=wide?Math.min(H*.6,W*.36):Math.min(V*.32,W*.56);
+  R.face=wide?{x:W*.73,y:H*.55,h:fh}:{x:W*.52,y:H*.095+fh*.93,h:fh};
+  const under=$('#get h2')?.offsetTop||H,eh=Math.max(90,Math.min(fh,(under-80)/1.75));R.end=wide?R.face:{x:R.face.x,y:72+eh*.92,h:eh}; // on phones the last figure ends above its words
+
+  const bs=Math.min(w/3.2,h*.6);R.big={x:x+bs/2+(wide?0:4),step:(w-bs)/2,y:y+h*.46,s:bs,dy:wide?-bs*.3:0};
+  const s=Math.min(h/3.9,w*.2),r=Math.min(h/6*.3,24),bw=Math.min(w*.2,150),top=y+(wide?0:18),hh=h-(wide?0:18);
+  R.web={t:x+s/2,s,ty:c=>top+hh*(c+.5)/3,v1:x+w*.76,v2:x+w*.53,vy:v=>top+hh*(v+.5)/6,r,gap:hh/6,h:x+w-bw/2,bw,hy:i=>top+hh*[1,3,7.4][i]/9,line:wide?1.55:1.15};
+  const z4=S.stack.base(4),u=Math.min(w*(wide?.62:.58)/(G*1.74),h/(G+z4+3));R.iso={x:x+u*G*.9,y:y+h/2+u*z4/2+(wide?0:8),u};
+  const lab=wide?130:92,dx=Math.min((w-lab)/5,h/6*1.05);R.rate={x:x+lab+dx/2,y:y+h/12,dx,dy:h/6,r:Math.min(dx,h/6)*.4,lab:x};
+  R.mean={x:x+26,w:w-26-(wide?0:0),y:y+h,h:h*(wide?.92:.84),gap:wide?22:12};
+  for(const k in S){if(LIB.includes(k)&&k!=='cover')continue;const q=S[k];q.build();q.map=hand(q.s);if(k!=='cover'||!q.b)q.b=q.box?.()}}
+
+/* ---- drawing: WebGL points, or plain canvas where there is none ---- */
+const cv=$('#dots');let gl=cv.getContext('webgl',{alpha:true,antialias:false,premultipliedAlpha:true}),c2=null,buf;
+if(gl){const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o},pg=gl.createProgram();
+  gl.attachShader(pg,sh(gl.VERTEX_SHADER,'attribute vec2 p;attribute float r;attribute vec3 c;uniform vec3 s;varying vec3 k;varying float q;void main(){k=c;q=r*s.z;gl_Position=vec4(p.x/s.x*2.-1.,1.-p.y/s.y*2.,0,r>.02?1.:0.);gl_PointSize=q*2.+2.;}'));
+  gl.attachShader(pg,sh(gl.FRAGMENT_SHADER,'precision mediump float;varying vec3 k;varying float q;void main(){float d=length(gl_PointCoord-.5)*(q*2.+2.);float a=clamp(q+.5-d,0.,1.)*min(1.,q*1.6);gl_FragColor=vec4(k*a,a);}'));
+  gl.linkProgram(pg);gl.useProgram(pg);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+  buf=[['p',2,px],['r',1,pr],['c',3,pc]].map(([n,k,a])=>{const b=gl.createBuffer(),l=gl.getAttribLocation(pg,n);gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,a.byteLength,gl.DYNAMIC_DRAW);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,k,gl.FLOAT,false,0,0);return[b,a]});
+  buf.u=gl.getUniformLocation(pg,'s')}
+else c2=cv.getContext('2d');
+function paint(){
+  if(gl){gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform3f(buf.u,W,H,D);
+    for(const[b,a]of buf){gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferSubData(gl.ARRAY_BUFFER,0,a)}gl.drawArrays(gl.POINTS,0,N)}
+  else if(c2){c2.setTransform(D,0,0,D,0,0);c2.clearRect(0,0,W,H);for(let i=0;i<N;i++)if(pr[i]>.1){c2.fillStyle=css([pc[i*3],pc[i*3+1],pc[i*3+2]]);c2.beginPath();c2.arc(px[i*2],px[i*2+1],pr[i],0,TAU);c2.fill()}}}
+
+/* ---- labels that ride on the drawing ---- */
+const stub=()=>{const e=document.createElement('div');e.innerHTML='<i></i><span></span>';return e},labels=$('#labels')||stub(),tags=[];
+const tag=(html,when,at,cls='')=>{const e=document.createElement('div');e.className=cls;labels.append(e);tags.push({e,when,at,html});if(html)e.innerHTML=html()};
+const show=k=>()=>near[k]||0;
+TENETS.forEach(([n,d],c)=>{
+  tag(()=>L(n)+`<small>${L(d)}</small>`,()=>show('tenets')()*(wide?1:0),()=>[R.big.x+c*R.big.step-R.big.s/2,R.big.y+R.big.dy*(c-1)+R.big.s/2+14]);
+  tag(()=>L(n),()=>show('tenets')()*(wide?0:1),()=>[R.big.x+c*R.big.step-R.big.s/2,R.big.y+R.big.s/2+12]);
+  tag(()=>L(n),()=>Math.max(show('vitals')(),show('habits')()),()=>[R.web.t-R.web.s/2,R.web.ty(c)+R.web.s/2+(wide?8:4)])});
+VITALS.forEach(([n],v)=>{
+  tag(()=>L(n),()=>show('vitals')()*(.35+.65*S.vitals.hit(v,prog.vitals)),()=>[R.web.v1+R.web.r+10,R.web.vy(v)-9]);
+  tag(()=>L(n),show('habits'),()=>[R.web.v2-(wide?35:28),R.web.vy(v)-R.web.r-(wide?22:18)]);
+  tag(()=>L(n),show('rate'),()=>[R.rate.lab,R.rate.y+v*R.rate.dy-10])});
+HABITS.forEach(([n],h)=>tag(()=>L(n),()=>show('habits')()*sm(.12+h*.05,.25+h*.05,prog.habits),()=>[R.web.h-R.web.bw/2,R.web.hy(h)+R.web.bw*2/15+(wide?8:5)]));
+[['After you wake up','you already do this'],...HABITS.map(h=>[h[0],h[1]])].forEach(([n,m],k)=>
+  tag(()=>L(n)+`<small>${typeof m==='number'?m+' '+L('min'):L(m)}</small>`,()=>show('stack')()*(k?sm(.7,1,S.stack.land(k,prog.stack)):1),()=>[R.iso.x+G*.95*R.iso.u,R.iso.y-(S.stack.base(k)+SLAB[k].n/2)*R.iso.u-(k?wide?20:18:wide?4:0)]));
+tag(()=>L('45 minutes, one start'),()=>show('stack')()*sm(.8,.9,prog.stack),()=>[R.iso.x-G*.6*R.iso.u,R.iso.y-(S.stack.base(4)+G*.5+3)*R.iso.u]);
+for(let n=1;n<=5;n++)tag(()=>n,show('mean'),()=>[R.mean.x-24,R.mean.y-n/5*R.mean.h-8]);
+const means=TENETS.map(([n],c)=>{tag('',()=>show('mean')()*(1-sm(.42,.5,prog.mean))*sm(.08,.2,prog.mean),()=>{let x=0;const w=R.mean.w-R.mean.gap*2;for(let i=0;i<c;i++)x+=W8.share[i]*w+R.mean.gap;return[R.mean.x+x,R.mean.y-W8.mean[c]/5*R.mean.h-(wide?52:46)]});return tags.at(-1).e});
+tag('',()=>show('mean')()*sm(.72,.82,prog.mean),()=>[R.mean.x+8,R.mean.y-W8.all/5*R.mean.h-(wide?Math.min(W*.09,136):72)*.8-26],'big');const big=tags.at(-1).e;
+/* the rating buttons sit on the dotted discs */
+const btn=VITALS.map(([v],i)=>[1,2,3,4,5].map(n=>{const b=document.createElement('button');b.type='button';b.name_=()=>b.setAttribute('aria-label',ar?`${L(v)}: ${n} من 5`:`${v}: ${n} of 5`);b.onclick=e=>{rating[i]=n;touched=true;tally();splash(e.clientX||0,e.clientY||0,.4)};labels.append(b);return b}));
+let touched=false;
+function tally(){W8=weigh();const f=x=>x.toFixed(1);
+  means.forEach((e,c)=>e.innerHTML=`${L(TENETS[c][0])}<small>${f(W8.mean[c])}${ar?'، ':', '}${wide?L('weighs '):''}${W8.share[c]*100}%</small>`);
+  big.textContent=f(W8.all);
+  if($('#sum'))$('#sum').textContent=W8.mean.map((m,c)=>`${m.toFixed(2)} × ${W8.share[c]*100}%`).join(' + ')+` = ${W8.all.toFixed(2)}`;
+  btn.forEach((r,i)=>r.forEach((b,n)=>{b.name_();b.setAttribute('aria-pressed',rating[i]===n+1)}))}
+
+/* ---- words ---- */
+const ask=$('#q')||stub(),says=$$('.says q');
+{const tx=ask.textContent.trim();ask.setAttribute('aria-label',tx);
+  /* the last word arrives as loose letters that fall into line; Arabic letters join, so there the word lands whole */
+  ask.innerHTML=tx.split(' ').map((w,i,a)=>i<a.length-1?`<span style="--i:${i}">${w}</span>`:`<span class="sys">${(ar?[w]:[...w]).map((c,n)=>`<i style="--n:${n};--y:${((n*7)%5-2)*.42}em;--r:${((n*5)%7-3)*(ar?4:13)}deg">${c}</i>`).join('')}</span>`).join(' ');
+  says.forEach(q=>{q.innerHTML='<b>'+q.textContent.trim().split(' ').map(w=>`<span>${w}</span>`).join(' ')+'</b>'})}
+const [capA,capB]=$$('.two>div');
+
+/* ---- pointer: dots step aside, a tap sends a ring through them ---- */
+const ptr={x:-999,y:-999,sx:0,tx:0},rings=[];
+addEventListener('pointermove',e=>{ptr.x=e.clientX;ptr.y=e.clientY;ptr.tx=e.pointerType==='mouse'?e.clientX/W-.5:0});
+document.addEventListener('pointerleave',()=>{ptr.x=ptr.y=-999;ptr.tx=0});
+const splash=(x,y,a=1)=>{if(calm.matches)return;rings.push({x,y,a,t:now});if(rings.length>4)rings.shift()};
+addEventListener('pointerdown',e=>{if(view==='align'&&!e.target.closest('a,button'))splash(e.clientX,e.clientY)});
+addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')ptr.x=ptr.y=-999});
+
+/* ---- the chapters ---- */
+const secs=$$('#align section'),keys=['ask','tenets','vitals','habits','stack','affirm','rate','mean','end'],caps=secs.map(s=>s.querySelector('.cap')),NAMES=['The question','Tenets','Vitals','Habits','Habit stack','Affirmations','Ratings','Weighted average','Aligned'];
+const palOf={ask:'ask',tenets:'tenets',vitals:'tenets',habits:'tenets',stack:'stack',rate:'night',mean:'night',end:'end'};
+let C0={x:0,y:0};let gA,gB,gK=0;const ground=$('#ground'),prog={},near={};let tops=[],now=0,sy=0,open=0;
+const colours=(k,p)=>{gA=gB=k==='affirm'?P.a0:P[palOf[k]];gK=0;if(k!=='affirm')return P[palOf[k]];const a=cl(p*3.15,0,2.999),i=Math.floor(a),e=i<2?sm(.8,1,a-i):0;gA=P['a'+i];gB=P['a'+Math.min(2,i+1)];gK=e;blend(P['a'+i],P['a'+Math.min(2,i+1)],e);return pal.map(c=>c.slice())};
+const plan=()=>{askTop=ask.offsetTop||H*.6;tops=secs.map(s=>[s.offsetTop,s.offsetHeight])};
+const rail=$('#rail')||stub();rail.innerHTML=NAMES.map(n=>`<button type="button" title="${L(n)}" aria-label="${L(n)}"><i></i></button>`).join('');
+const dots=[...rail.children];dots.forEach((b,i)=>b.onclick=()=>{stop();const[t,h]=tops[i];scrollTo({top:t+(i&&i<8?(h-H)*.5:0),behavior:calm.matches?'auto':'smooth'})});
+
+let last='';const chrome=[{e:$('#back'),at:()=>[90,32]},{e:$('#play'),at:()=>[W-120,32]},{e:$('#lang'),at:()=>[W-260,32]},{e:rail,at:()=>wide?[W-26,H/2]:[150,H-20]}];
+function frame(ms){requestAnimationFrame(frame);
+  const dt=Math.min(.05,ms/1000-now);now=ms/1000;const t=calm.matches?1.3:now;
+  open+=((view==='align'?1:0)-open)*(calm.matches?1:1-Math.exp(-dt*3.4));if(open<.001)open=0;if(open>.999)open=1;
+  ptr.sx+=(ptr.tx-ptr.sx)*.06;
+  if(playing&&view==='align'){auto+=dt*(document.documentElement.scrollHeight-H)/72;scrollTo(0,auto);if(auto>=document.documentElement.scrollHeight-H)stop()}
+  /* where are we */
+  sy+=(scrollY-sy)*(calm.matches?1:1-Math.exp(-dt*11));
+  let k=0,g=0;if(view==='align'){while(k<8&&sy>=tops[k+1][0])k++;const[a,h]=tops[k];const loc=sy-a,pin=h-H;
+    keys.forEach((n,i)=>{prog[n]=cl((sy-tops[i][0]+(i?H*.1:0))/Math.max(1,tops[i][1]-H+(i?H*.1:0)));near[n]=0});
+    g=k<8?cl((loc-pin)/H):0;if(calm.matches)g=g>.5?1:0;near[keys[k]]=1-sm(.0,.22,g);if(k<8)near[keys[k+1]]=sm(.8,1,g)}
+  const A=S[keys[k]],B=k<8?S[keys[k+1]]:A,pa=prog[keys[k]]||0,pb=k<8?prog[keys[k+1]]||0:0;
+  /* the ratings light up as you arrive, then follow your taps */
+  VITALS.forEach((_,v)=>{for(let n=0;n<5;n++){const on=n<rating[v]&&(touched||(prog.rate||0)>.06+v*.05+n*.012)?1:0;lit[v][n]+=(on-lit[v][n])*(calm.matches?1:1-Math.exp(-dt*10))}});
+  /* colours */
+  const cb=k<8?colours(keys[k+1],pb):null,ca=colours(keys[k],pa),cg=sm(.2,.8,g);
+  /* the ground never crossfades: the next colour opens as a circle from the drawing */
+  let from=gA,to=gB,gk=gK,at=[W/2,H*.43];
+  if(g>0){from=gK>.5?gB:gA;to=P[keys[k+1]==='affirm'?'a0':palOf[keys[k+1]]];gk=cg;at=[wide?W*(ar?.3:.7):W/2,wide?H*.5:H*.34]}
+  blend(ca,cb||ca,cg);
+  if(open<1){if(view==='align'){from=P.tools;to=P.ask;gk=open;at=[C0.x,C0.y];if(open<.1)blend(P.tools,P.ask,open*10)}else{from=P.tools;gk=0;blend(P.tools,P.tools,0)}}
+  else C0={x:S.cover.b?.x||W/2,y:S.cover.b?.y||H/2};
+  const key=css(from[0])+css(to[0])+(gk>.5);if(key!==last){last=key;const r=document.documentElement.style;r.setProperty('--bg',css(from[0]));r.setProperty('--ink',css((gk>.5?to:from)[1]));ground.style.background=css(to[0])}
+  /* the bar and the chapter dots change colour one by one, as the circle reaches them */
+  for(const o of chrome)if(o.e){let[x,y]=o.at();if(ar)x=W-x;const v=css((gk*Math.hypot(W,H)*1.02>Math.hypot(x-at[0],y-at[1])?to:from)[1]);if(v!==o.v)o.e.style.color=o.v=v}
+  ground.style.clipPath=`circle(${(gk*Math.hypot(W,H)*1.02).toFixed(1)}px at ${at[0]}px ${at[1]}px)`;
+  /* the cover on the library page */
+  let la=S.cover,lb=S.cover,lg=0;
+  if(view==='tools'){costNow+=(costTo-costNow)*(calm.matches?1:1-Math.exp(-dt*5));const mid=LIB.map(k=>{const q=S[k],b=box(q.el);if(b.w>10)q.b=k==='cover'?face(b):b;return b.y+b.h/2-H/2});
+    let i=0;while(i<3&&mid[i+1]<=0)i++;la=S[LIB[i]];lb=S[LIB[Math.min(3,i+1)]];
+    lg=i<3&&mid[i]<0?-mid[i]/(mid[i+1]-mid[i]):0;const lh=Math.min(.24,la.el.offsetHeight/2/Math.max(1,mid[i+1]-mid[i]||1)*.55);lg=cl((lg-lh)/(1-lh*2.4));if(calm.matches)lg=lg>.5?1:0;
+    const A=P[libPal[LIB[i]]],B=P[libPal[LIB[Math.min(3,i+1)]]];for(let n=0;n<6;n++)for(let k=0;k<3;k++){lpA[n][k]=A[n][k];lpB[n][k]=B[n][k]}}
+  else for(let n=0;n<6;n++)for(let k=0;k<3;k++)lpA[n][k]=lpB[n][k]=P.tools[n][k];
+  const libOnly=view==='tools'&&open===0;
+  const cbx=S.cover.b||{x:0,y:0,h:1},useC=open<1,ea=(z,i)=>{const q=J[i*4+1]*.35;return sm(0,1,cl((z-q)/(1-.35)))};
+  while(rings.length&&now-rings[0].t>1.6)rings.shift();
+  for(let i=0;i<N;i++){
+    let x=0,y=0,r=0,c0=0,c1=0,e=0,pA=pal,pB=pal;
+    if(!libOnly){const ja=A.map[i];A.put(ja,pa,t,i);x=ox;y=oy;r=or;c0=c1=A.s[ja].c;
+      if(g>0){const jb=B.map[i];B.put(jb,pb,t,i);e=ea(g,i);c1=B.s[jb].c;const arc=Math.sin(e*Math.PI)*(J[i*4+2]-.5)*H*.22;
+        const dx=ox-x,dy=oy-y,d=Math.hypot(dx,dy)||1,m=Math.min(1,d/160);x=mix(x,ox,e)-dy/d*arc*m;y=mix(y,oy,e)+dx/d*arc*m;r=mix(r,or,e)}
+      if(ar)x=W-x}
+    if(useC&&la.map){const j0=la.map[i];la===S.cover?la.put(j0,0,t,i):la.put(j0,t);let X=ox,Y=oy,q=or,k0=la.s[j0].c,k1=k0,z=0;
+      const out=(o,x,y)=>o===S.cover&&(x<cbx.l+6||x>cbx.r-6||y<cbx.t+6||y>cbx.d-6);if(view==='tools'&&out(la,X,Y))q=0;
+      if(lg>0&&lb.map){const j1=lb.map[i];lb===S.cover?lb.put(j1,0,t,i):lb.put(j1,t);if(out(lb,ox,oy))or=0;z=ea(lg,i);k1=lb.s[j1].c;const w=Math.sin(z*Math.PI);X=mix(X,ox,z)+w*(J[i*4+2]-.5)*W*.3;Y=mix(Y,oy,z);q=mix(q,or,z)*(1-w*.45)}
+      if(libOnly){x=X;y=Y;r=q;c0=k0;c1=k1;e=z;pA=lpA;pB=lpB}
+      else{const o=ea(open,i),w=Math.sin(o*Math.PI)*(J[i*4+2]-.5)*H*.5;x=mix(X,x,o)+w;y=mix(Y,y,o)-w*.6;r=mix(q,r,o);if(view==='tools'&&(x<cbx.l+6||x>cbx.r-6||y<cbx.t+6||y>cbx.d-6))r=0;if(o<.5){pA=pB=lpA;c0=c1=k0}}}
+    const mx=x-ptr.x,my=y-ptr.y,md=mx*mx+my*my;if(md<8100&&!calm.matches){const d=Math.sqrt(md)||1,f=(1-d/90)**2*20;x+=mx/d*f;y+=my/d*f}
+    for(const o of rings){const dx=x-o.x,dy=y-o.y,d=Math.hypot(dx,dy)||1,a=now-o.t,f=Math.exp(-(((d-a*900)/70)**2))*(1-a/1.6)*o.a;x+=dx/d*f*26;y+=dy/d*f*26;r*=1+f*.7}
+    const p=i*2,q=i*3,a=pA[2+c0],b=pB[2+c1];px[p]=x;px[p+1]=y;pr[i]=r;
+    pc[q]=mix(a[0],b[0],e);pc[q+1]=mix(a[1],b[1],e);pc[q+2]=mix(a[2],b[2],e)}
+  paint();
+  /* words and labels */
+  if(view==='align'){
+    caps.forEach((c,i)=>{const v=(i===k?1-sm(.0,.32,g):i===k+1?sm(.72,1,g):0);c.style.opacity=v;c.style.visibility=v>.01?'':'hidden'});
+    const a=cl((prog.affirm||0)*3.15,0,2.999);says.forEach((q,i)=>{const l=a-i,o=near.affirm*sm(-.12,.06,l)*(i<2?1-sm(.78,.92,l):1);q.style.opacity=o>.01?1:0;if(o>.01)[...q.firstChild.children].forEach((w,n)=>{const z=near.affirm*sm(-.1+n*.035,.05+n*.035,l)*(i<2?1-sm(.76+n*.015,.86+n*.015,l):1);w.style.opacity=z;w.style.transform=`translateY(${(1-z)*(l>.5?-.5:.5)}em)`})});
+    const m=prog.mean||0;capA.style.opacity=1-sm(.36,.42,m);capB.style.opacity=sm(.44,.5,m);
+    dots.forEach((d,i)=>i===(g>.5?k+1:k)?d.setAttribute('aria-current','step'):d.removeAttribute('aria-current'))}
+  for(const l of tags){const o=view==='align'&&open>.6?l.when():0;if(o<.01){if(l.on!==0){l.e.style.visibility='hidden';l.on=0}continue}
+    const[x,y]=l.at();l.on=1;l.e.style.visibility='';l.e.style.opacity=o;l.e.style.transform=`translate(${(ar?-x:x).toFixed(1)}px,${y.toFixed(1)}px)`}
+  const ro=near.rate>.5&&view==='align';if(ro!==rateOn||ro&&rateW!==W+H+(ar?.5:0)){rateOn=ro;rateW=W+H+(ar?.5:0);btn.forEach((r,v)=>r.forEach((b,n)=>{b.style.visibility=ro?'':'hidden';const s=Math.min(R.rate.dx,R.rate.dy);b.style.cssText+=`;width:${s}px;height:${s}px;transform:translate(${(ar?-1:1)*(R.rate.x+n*R.rate.dx-s/2)}px,${R.rate.y+v*R.rate.dy-s/2}px)`}))}}
+let rateOn=null,rateW=0;
+
+/* ---- play ---- */
+let playing=false,auto=0;const play=$('#play')||stub();
+function stop(){if(!playing)return;playing=false;play.setAttribute('aria-pressed',false);play.lastElementChild.textContent=L('Play the story')}
+play.onclick=()=>{if(playing)return stop();playing=true;const end=document.documentElement.scrollHeight-H;auto=scrollY>=end-4?0:scrollY;play.setAttribute('aria-pressed',true);play.lastElementChild.textContent=L('Pause')};
+for(const e of['wheel','touchmove'])addEventListener(e,stop,{passive:true});
+addEventListener('keydown',e=>{if(/^(Arrow|Page|Home|End| )/.test(e.key)&&e.target!==play)stop()});
+
+
+/* ---- the library page ---- */
+if(view==='tools'){
+  const steps=['A team and a budget','A few people, a few months','One person and a month','One person, AI and an evening'],cost=$('#cost');
+  const setCost=()=>{const v=cost.value/100;costTo=.62*(.045/.62)**v;$('#costO').textContent=cost.ariaValueText=L(steps[Math.min(3,Math.floor(v*3.999))])};
+  /* the price of making software falls once, by itself, until someone takes the slider */
+  let shown=calm.matches;const t0=performance.now(),drop=n=>{if(shown)return;const k=cl((n-t0-900)/4200);cost.value=100*k*k*(3-2*k);setCost();k<1?requestAnimationFrame(drop):shown=true};
+  if(shown)cost.value=100;setCost();requestAnimationFrame(drop);
+  cost.oninput=()=>{shown=true;setCost()};
+  $('#mins').oninput=$('#hrs').oninput=()=>{$mins=+$('#mins').value;save()};$('#mins').oninput();
+  const nm=$('#nm');mine.name=nm.value;nm.oninput=()=>{mine.name=nm.value;S.own.word()};
+  const pick=(id,list,key,draw)=>{const p=$(id);p.innerHTML=list.map((n,i)=>`<button type="button" aria-pressed="${i===mine[key]}">${draw(n)}</button>`).join('');[...p.children].forEach((b,i)=>b.onclick=()=>{mine[key]=i;[...p.children].forEach((x,n)=>x.setAttribute('aria-pressed',n===i))})};
+  pick('#sw',[['red','#ec2f14'],['blue','#2a35e0'],['amber','#e68a00'],['ink','#17131f']],'c',n=>`<i style="background:${n[1]}"></i><span class="sr">${n[0]}</span>`);
+  pick('#mv',['beat','climb','swirl'],'m',n=>n);
+  /* Align starts from where its cover stood, so opening it is one movement across two pages */
+  S.cover.el.addEventListener('click',e=>{if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;try{sessionStorage.setItem('ot-cover',JSON.stringify({b:S.cover.b,w:innerWidth,at:Date.now()}))}catch(_){}});
+}
+const lay=()=>{measure();tally();if(view==='tools')layLib();else plan()};
+let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth===rw&&Math.abs(innerHeight-H)<120)return;rw=innerWidth;lay()});
+lay();
+if(view==='align'){open=1;try{const o=JSON.parse(sessionStorage.getItem('ot-cover'));sessionStorage.removeItem('ot-cover');
+    if(o&&o.b&&o.w===innerWidth&&Date.now()-o.at<8000&&scrollY<H*.2&&!calm.matches){S.cover.b=o.b;C0={x:o.b.x,y:o.b.y-o.b.h*.2};open=0}}catch(_){}
+  sy=scrollY}
+/* counted by name only (js/analytics.js, README › Analytics and consent): opening Align, getting it, playing the story, trying the tool */
+const count=(q,ev,name,both)=>$(q)?.addEventListener(ev,()=>window.LightningTrack?.(name,both),{once:true});
+count('#cover','click','open-align',true);count('#get .btn','click','get-align',true);count('#play','click','play-story',true);
+count('#nm','input','tool-renamed');count('#cost','input','cost-moved');count('#labels','click','day-rated');
+/* the consent bar sits on the bottom edge, where phones keep the captions: lift them above it until it is answered */
+{const see=()=>{const b=$('.lc-bar'),h=b&&!b.hidden?b.offsetHeight:0;if(h!==up){up=h;document.documentElement.style.setProperty('--lift',h+'px');lay()}};
+  new MutationObserver(see).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});addEventListener('resize',see)}
+document.fonts?.ready.then(lay);
+requestAnimationFrame(frame);
+}
