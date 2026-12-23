@@ -20,13 +20,13 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#0c0d15">
-  <link rel="icon" href="../assets/brand/lightning-app-icon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/other-tools/align-logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/other-tools.css?v=20261223-5">
+  <link rel="stylesheet" href="../css/other-tools.css?v=20261223-6">
   <script>try{if(Date.now()-JSON.parse(sessionStorage.getItem('ot-cover')).at<8000){document.documentElement.style.setProperty('--bg','#ffc21a');document.documentElement.style.setProperty('--ink','#17131f')}}catch(_){}</script>
-  <noscript><style>#align section{height:auto!important}#align section>*{position:static}.cap{height:auto;padding-block:40px}.cap.ask{padding-top:96px}.says{height:auto}.says q{position:static;height:auto;opacity:1;padding:24px;font-size:40px}.two>div{grid-area:auto}.two>div+div{opacity:1}#play,#rail{display:none!important}</style></noscript>
+  <noscript><style>#align section{height:auto!important}#align section>*{position:static}.cap{height:auto;padding-block:40px}.cap.ask{padding-top:96px}.says{height:auto}.says :is(s,q){position:static;display:block;height:auto;opacity:1;clip-path:none;width:auto;padding:12px 24px;font-size:32px}.two>div{grid-area:auto}.two>div+div{opacity:1}#play,#rail{display:none!important}</style></noscript>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://lightningeg.com/ar/align.html#page", "url": "https://lightningeg.com/ar/align.html", "name": "Align: خلّي عاداتك لعبة، بنظام", "description": "Align بيربط قيمك بعاداتك: مبادئ ومؤشرات وسلسلة عادات وتوكيدات، وتقييم واحد صريح كل ليلة. ببلاش على أندرويد ومن غير حساب.", "inLanguage": "ar-EG"}, {"@type": "SoftwareApplication", "name": "Align", "operatingSystem": "Android 8.0 or later", "applicationCategory": "LifestyleApplication", "description": "Align بيربط قيمك بعاداتك: مبادئ ومؤشرات وسلسلة عادات وتوكيدات، وتقييم واحد صريح كل ليلة. ببلاش على أندرويد ومن غير حساب.", "url": "https://lightningeg.com/ar/align.html", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://lightningeg.com/ar/index.html"}, {"@type": "ListItem", "position": 2, "name": "أدوات تانية", "item": "https://lightningeg.com/ar/other-tools.html"}, {"@type": "ListItem", "position": 3, "name": "Align", "item": "https://lightningeg.com/ar/align.html"}]}]}</script>
 <script src="../js/analytics.js?v=20261101-traffic-1" defer></script>
 </head>
@@ -37,9 +37,9 @@
 <canvas id="dots" aria-hidden="true"></canvas>
 
 <header class="bar">
-  <a class="home" href="other-tools.html#library" id="back">
-    <svg viewBox="-4 -4 208 288" width="15" height="21" aria-hidden="true"><g fill="currentColor"><path transform="translate(-3 0)" d="M100 10C100 3 94-1 88 2.5L50 22C19 37.5 0 66 0 105L0 196C0 221 20 231 41 219L100 190Z"/><path transform="translate(3 0) rotate(180 100 140)" d="M100 10C100 3 94-1 88 2.5L50 22C19 37.5 0 66 0 105L0 196C0 221 20 231 41 219L100 190Z"/></g></svg>
-    <span data-i="name">أدوات تانية</span>
+  <a class="home" href="other-tools.html#library" id="back" data-a="back" aria-label="Align، ارجع لأدوات تانية">
+    <img src="../assets/other-tools/align-logo.svg" width="34" height="34" alt="">
+    <span>Align</span>
   </a>
   <a id="lang" class="lang-switch" href="../align.html" lang="en" hreflang="en">English</a>
   <button id="play" type="button" aria-pressed="false"><i aria-hidden="true"></i><span data-i="play">شغّل القصة</span></button>
@@ -61,9 +61,13 @@
   <section id="habit-stack" data-s="stack" style="--h:3">
     <div class="cap"><h2 data-i="s5">كل عادة بتجرّ اللي بعدها.</h2><p data-i="s16"><b>سلسلة العادات</b> بتبدأ بحاجة بتعملها أصلًا. بعد ما تصحى، تأمّل. بعدها اتمرّن. بعدها اقرا. مش محتاج تفتكر غير أول واحدة.</p></div>
   </section>
-  <section id="affirmations" data-s="affirm" style="--h:4">
-    <div class="says" role="group" data-a="says" aria-label="تلات توكيدات للمثال"><q data-i="q1">أنا بحافظ على جسمي وعقلي.</q><q data-i="q2">اللي ببدأه بخلّصه.</q><q data-i="q3">أنا دايمًا عايز أفهم أكتر.</q></div>
-    <div class="cap low"><h2 data-i="s6">قولها قبل ما اليوم يبدأ.</h2><p data-i="s17"><b>التوكيد</b> هو المبدأ في جملة بتقراها لنفسك. Align بيعمل من كل جملة بوستر، واحد واحد، وبعدين يوريك الفرق بين الأيام اللي قريتها فيها والأيام التانية.</p></div>
+  <section id="affirmations" data-s="affirm" style="--h:5.8">
+    <div class="says" role="group" data-a="says" aria-label="تلات حجج، وكل واحدة قصادها توكيد">
+      <div><s data-i="u1">مش النهارده. تعبت.</s><q data-i="q1"><b>أنا بحافظ</b> <b>على جسمي</b> <b>وعقلي.</b></q></div>
+      <div><s data-i="u2">هبدأ من أول الأسبوع.</s><q data-i="q2"><b>اللي ببدأه</b> <b>بخلّصه.</b></q></div>
+      <div><s data-i="u3">اللي أعرفه كفاية.</s><q data-i="q3"><b>أنا دايمًا</b> <b>عايز أفهم</b> <b>أكتر.</b></q></div>
+    </div>
+    <div class="cap low"><h2 data-i="s6">جهّز الرد قبل ما الحجة تيجي.</h2><p data-i="s17"><b>التوكيد</b> هو المبدأ بكلامك إنت. Align بيعمل من كل واحد بوستر من نور، وتقراهم بالراحة، واحد واحد.</p></div>
   </section>
   <section id="ratings" data-s="rate" style="--h:2.6">
     <div class="cap"><h2 data-i="s7">بالليل، رقم واحد لكل مؤشر.</h2><p data-i="s18">قيّم اتعاملت إزاي مع كل مؤشر، من 1 لـ 5. أقل من دقيقة. <b>دوس على النقط وقيّم يومك</b>، والجزء اللي جاي هيحسب بأرقامك.</p></div>
@@ -81,6 +85,6 @@
 </main>
 <div id="labels"></div>
 <nav id="rail" aria-label="فصول القصة" data-a="rail"></nav>
-<script src="../js/other-tools.js?v=20261223-5"></script>
+<script src="../js/other-tools.js?v=20261223-6"></script>
 </body>
 </html>

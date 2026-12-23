@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/other-tools.css?v=20261223-5">
+  <link rel="stylesheet" href="css/other-tools.css?v=20261223-6">
   <link rel="prefetch" href="align.html">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "@id": "https://lightningeg.com/other-tools.html#page", "url": "https://lightningeg.com/other-tools.html", "name": "Other Tools: Small Problems Deserve Software Too", "description": "Small problems deserve software too. A library of small, free tools with the code in the open: take one, change it, make it yours.", "inLanguage": "en", "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Align", "url": "https://lightningeg.com/align.html"}]}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://lightningeg.com/"}, {"@type": "ListItem", "position": 2, "name": "Other Tools", "item": "https://lightningeg.com/other-tools.html"}]}]}</script>
 <script src="js/analytics.js?v=20261101-traffic-1" defer></script>
@@ -53,17 +53,48 @@
   <section class="s-tail" id="why">
     <div class="intro t">
       <h1 data-i="h1">Small problems deserve software too.</h1>
-      <p data-i="p1">Software used to take a team and a budget, so it was made for problems millions of people share. Now one person with AI can make a tool for a problem of their own. These are mine. Take one, and change it until it fits you.</p>
+      <div><p data-i="p1">This is a library of small tools I make with AI. Each one fixes one everyday problem. They are free, and you can change them until they fit you.</p>
+        <a class="first" href="#library"><img src="assets/other-tools/align-logo.svg" width="32" height="32" alt=""><span data-i="first">Meet the first one, Align</span></a></div>
     </div>
-    <div class="plot"><div class="stage" id="tail" role="img" data-a="tailA" aria-label="A long tail of problems. As making software gets cheaper, smaller and more personal problems light up, down to the one Align was made for."></div><span class="price t" id="price" aria-hidden="true" data-i="price">What it costs to make</span><a class="mine t" id="mine" href="#library">Align<i aria-hidden="true"></i></a></div>
+    <div class="plot"><div class="stage" id="tail" role="img" data-a="tailA" aria-label="A long tail of problems. As making software gets cheaper, smaller and more personal problems light up, down to one of mine."></div><span class="price t" id="price" aria-hidden="true" data-i="price">What it costs to make</span><a class="mine t" id="mine" href="#library"><span data-i="mine">One of mine</span><i aria-hidden="true"></i></a></div>
     <div class="ends t"><span data-i="many">Problems millions share</span><span data-i="few">Problems only you have</span></div>
     <div class="ctl t"><label for="cost" data-i="cost">What it takes to make software</label><input id="cost" type="range" min="0" max="100" value="0"><output id="costO" for="cost"></output></div>
+  </section>
+
+  <section class="s-lib" id="library">
+    <div class="intro t"><h2><i class="dot" aria-hidden="true"></i><span data-i="libH">So I made an app for one of mine.</span></h2><p data-i="libP">I kept deciding who I wanted to be, then losing track of it by Tuesday. No company was going to build an app for that. With AI, I could.</p></div>
+    <a class="cover" id="cover" href="align.html">
+      <span class="c-text"><img src="assets/other-tools/align-logo.svg" width="72" height="72" alt=""><strong>Align</strong><b data-i="lead">An Android app that turns who you want to be into what you do today.</b><em data-i="openA">See how it works</em></span>
+    </a>
+    <ol class="day t" tabindex="0" data-a="dayA" aria-label="A day with Align, in four screens">
+      <li><img src="assets/other-tools/align-morning.webp" width="600" height="1231" loading="lazy" decoding="async" data-alt="a1" alt="Align: a poster of light with the word Health and the sentence I protect my body and my mind"><h3 data-i="m1">Morning</h3><p data-i="m1b">Read who you want to be.</p></li>
+      <li><img src="assets/other-tools/align-day.webp" width="600" height="1231" loading="lazy" decoding="async" data-alt="a2" alt="Align: commitments and a morning stack, with Meditate and Exercise already done"><h3 data-i="m2">Day</h3><p data-i="m2b">Do the few habits that get you there.</p></li>
+      <li><img src="assets/other-tools/align-night.webp" width="600" height="1231" loading="lazy" decoding="async" data-alt="a3" alt="Align: a ring of light around the word Stress, with a scale from 1 to 5"><h3 data-i="m3">Night</h3><p data-i="m3b">Rate how it went, 1 to 5.</p></li>
+      <li><img src="assets/other-tools/align-month.webp" width="600" height="1231" loading="lazy" decoding="async" data-alt="a4" alt="Align: a weighted average of 3.45 over 30 days, with one number for each tenet"><h3 data-i="m4">After a month</h3><p data-i="m4b">See if you are getting closer.</p></li>
+    </ol>
+    <p class="fine t" data-i="real">Real screens with sample data. Free, no account, and your days stay on your phone.</p>
+  </section>
+
+  <section class="s-own" id="make-it-yours">
+    <div class="side t">
+      <h2 data-i="ownH">Yours is different. So change it.</h2>
+      <p data-i="ownP">Nobody has your exact small problem, so every tool here is a starting point. Try it on this one. It is four lines long.</p>
+      <div class="code" dir="ltr">
+        <p>tool = {</p>
+        <p><label for="nm">name:</label> <input id="nm" type="text" maxlength="14" value="Walk more" autocomplete="off" dir="auto"></p>
+        <p role="group" aria-label="Colour"><span>colour:</span> <span id="sw"></span></p>
+        <p role="group" aria-label="Movement"><span>moves:</span> <span id="mv"></span></p>
+        <p>}</p>
+      </div>
+      <p data-i="ownB">With a real one, download the code and tell an AI what you want different. That is how I make them too.</p>
+    </div>
+    <div class="stage" id="own"></div>
   </section>
 
   <section class="s-grow" id="compounds">
     <div class="side t">
       <h2 id="growH" data-i="growH">Ten minutes a day is 61 hours a year.</h2>
-      <p data-i="p2">Put half of that time into making the next small tool. You keep less at first. Then the tools start making time for each other.</p>
+      <p data-i="p2">That is what one small tool can give back. Spend half of it making the next one, and soon the tools are making time for each other.</p>
       <div class="ctl"><label for="mins" data-i="mins">Minutes each tool saves a day</label><input id="mins" type="range" min="2" max="10" value="10"><output id="minsO" for="mins"></output></div>
       <div class="ctl"><label for="hrs" data-i="hrs">Hours it takes to make one</label><input id="hrs" type="range" min="10" max="40" step="5" value="10"><output id="hrsO" for="hrs"></output></div>
     </div>
@@ -75,51 +106,13 @@
     </div>
   </section>
 
-  <section class="s-lib" id="library">
-    <div class="intro t"><h2 data-i="libH">The library</h2><p data-i="libP">One tool so far. Each one starts as a small problem I had, and gets a place of its own.</p></div>
-    <div class="shelf">
-      <a class="cover" id="cover" href="align.html">
-        <span class="c-text"><strong>Align</strong><b data-i="lead">Gamify your habits.</b><span data-i="cov">Decide who you want to be. Check in with that person every night.</span><em data-i="openA">Open Align</em></span>
-      </a>
-      <dl class="t">
-        <div><dt data-i="d1">The small problem</dt><dd data-i="d1b">Knowing who you want to be, and losing track of it by Tuesday.</dd></div>
-        <div><dt data-i="d2">What it does</dt><dd data-i="d2b">Ties your values to your habits, and asks for one honest rating a night.</dd></div>
-        <div><dt data-i="d3">What you can change</dt><dd data-i="d3b">Your tenets, vitals, habits and colours in the app. Everything else in the code.</dd></div>
-        <div><dt data-i="d4">Where it runs</dt><dd data-i="d4b">Android. No account, and your days stay on your phone.</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <section class="s-own" id="make-it-yours">
-    <div class="side t">
-      <h2 data-i="ownH">Change it until it fits.</h2>
-      <p data-i="ownP">Nobody else has your exact small problem. So every tool here is a starting point. Try it: this one is four lines long.</p>
-      <div class="code" dir="ltr">
-        <p>tool = {</p>
-        <p><label for="nm">name:</label> <input id="nm" type="text" maxlength="14" value="Walk more" autocomplete="off" dir="auto"></p>
-        <p role="group" aria-label="Colour"><span>colour:</span> <span id="sw"></span></p>
-        <p role="group" aria-label="Movement"><span>moves:</span> <span id="mv"></span></p>
-        <p>}</p>
-      </div>
-    </div>
-    <div class="stage" id="own"></div>
-    <ol class="t">
-      <li><h3 data-i="o1">Take it</h3><p data-i="o1b">Download the tool, or read its code. Both are free.</p></li>
-      <li><h3 data-i="o2">Change it</h3><p data-i="o2b">Edit a line yourself, or tell an AI what you want different.</p></li>
-      <li><h3 data-i="o3">Show me</h3><p data-i="o3b">Send me your version, so the next person starts further ahead.</p></li>
-    </ol>
-  </section>
-
-  <section class="s-how" id="how-i-build">
-    <div class="t"><h2 data-i="howH">I like systems. I also like them beautiful.</h2>
-      <p class="me" data-i="me">I work in finance. Most of my small problems were never going to be worth a company’s time. Now they only have to be worth a few of my evenings.</p></div>
-    <ul class="t">
-      <li><h3 data-i="r1">One tool, one problem</h3><p data-i="r1b">If it needs a manual, it is two tools.</p></li>
-      <li><h3 data-i="r2">Show the working</h3><p data-i="r2b">Any number it gives you can be traced to something you entered.</p></li>
-      <li><h3 data-i="r3">Made with AI, in the open</h3><p data-i="r3b">The code is public, and so is every change to it.</p></li>
-      <li><h3 data-i="r4">Worth looking at</h3><p data-i="r4b">You keep the tools you enjoy opening.</p></li>
+  <section class="s-next" id="next">
+    <div class="side t"><h2 data-i="endH">What should the next one fix?</h2>
+      <p data-i="me">I work in finance. Most of my small problems were never going to be worth a company’s time. Now they only have to be worth a few of my evenings. If something small keeps eating your day, tell me.</p></div>
+    <ul class="tiles t">
+      <li><a href="align.html"><img src="assets/other-tools/align-logo.svg" width="56" height="56" alt=""><strong>Align</strong><span data-i="t1">Become who you want to be, one day at a time.</span></a></li>
+      <li><a class="open" href="mailto:hello@lightningeg.com"><i aria-hidden="true"></i><strong data-i="t2">Your small problem</strong><span><span data-i="t2b">Write to me:</span> <bdi>hello@lightningeg.com</bdi></span></a></li>
     </ul>
-    <div class="ask-you t"><h2 data-i="endH">What small thing eats ten minutes of your day?</h2><p><span data-i="endP">Write to me. The next tool can start there.</span> <a href="mailto:hello@lightningeg.com"><bdi>hello@lightningeg.com</bdi></a></p></div>
   </section>
 </main>
 <footer class="foot">
@@ -130,6 +123,6 @@
   <a href="privacy.html" data-i="n4">Privacy</a>
   <span data-i="made">Made in Egypt.</span>
 </footer>
-<script src="js/other-tools.js?v=20261223-5"></script>
+<script src="js/other-tools.js?v=20261223-6"></script>
 </body>
 </html>

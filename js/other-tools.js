@@ -38,9 +38,9 @@ const P={
   ask:['#0c0d15','#ffffff','#ffffff','#bcc6ff','#ffe2a6','#ffffff'],
   tenets:['#ffcabd','#17131f','#ec2f14','#2a35e0','#e68a00','#17131f'],
   stack:['#9fd8ff','#101a3a','#ec2f14','#2a35e0','#ffc21a','#101a3a'],
-  a0:['#d5270f','#ffffff','#ffffff','#ffb39f','#ffd7a0','#ffffff'],
-  a1:['#2430cf','#ffffff','#ffffff','#9fc3ff','#ff9f8a','#ffffff'],
-  a2:['#ffc21a','#17131f','#ec2f14','#ffffff','#ff7a00','#17131f'],
+  a0:['#220a1a','#ffffff','#ffd9c9','#ff8a6b','#ff5f8f','#ffffff'],
+  a1:['#0a1038','#ffffff','#d3e2ff','#6f9bff','#b07bff','#ffffff'],
+  a2:['#1f1206','#ffffff','#fff0c4','#ffc14a','#ff8038','#ffffff'],
   night:['#17112e','#ffffff','#ff6a50','#7f97ff','#ffc93c','#ffffff'],
   end:['#ffcabd','#17131f','#ec2f14','#2a35e0','#e68a00','#17131f']};
 for(const k in P)P[k]=P[k].map(h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255));
@@ -163,20 +163,42 @@ S.stack={build(){const o=this.s=[];
     or=s.r*g.u*(s.b?sm(0,.3,l):1)*(1-sm(.8,1,over))*(s.top?.82+.18*Math.sin(t*2+s.x*.4+s.y*.4):1)}};
 
 /* affirmations: the dots fill the screen and light moves through them */
-S.affirm={foot:1e4/* where its caption starts; plan() sets it, and the light stops above it */,build(){const o=this.s=[],n=N-60,g=Math.sqrt(W*H/n)*1.02,nx=Math.ceil(W/g)+1,ny=Math.ceil(H/g)+1;this.g=g;
-    for(let y=0;y<ny;y++)for(let x=0;x<nx&&o.length<N;x++){const X=(x+(y&1?.5:0))*g,Y=y*g;o.push({x:X,y:Y,u:(X-W/2)/Math.min(W,H)*2,v:(Y-H*.43)/Math.min(W,H)*2,c:3})}
-    for(const s of o){const h=Math.sin(s.u*2.1+1)*Math.cos(s.v*1.7);s.c=h>.45?2:h<-.35?1:0}},
-  put(j,p,t){const s=this.s[j],a=cl(p*3.15,0,2.999),k=Math.floor(a),e=k<2?sm(.74,1,a-k):0,{u,v}=s;
-    const L=k=>{const d=len2(u,v),th=Math.atan2(v,u);
-      if(k===0)return Math.exp(-(((d-.86-.07*Math.sin(th*3+t)-.03*Math.sin(t*5.3))/.17)**2));
-      if(k===1){const w=u*.42;return Math.max(Math.exp(-(((v-.74+w+.1*Math.sin(u*3-t*1.6))/.15)**2)),.9*Math.exp(-(((v+.72+w+.1*Math.sin(u*2.4-t*1.3))/.13)**2)))}
-      return sm(.55,.95,d)*(.5+.5*Math.sin(th*3+d*6-t*1.4))};
-    let l=mix(L(k),k<2?L(k+1):0,e);
-    const quiet=wide?sm(.62,1,len2(u*.52,v*1.6)):sm(.6,1,len2(u*.8,v*1.15)),foot=1-sm(this.foot-90,this.foot-22,s.y);
-    ox=s.x;oy=s.y;const room=s.room?mix(s.room[k],s.room[Math.min(2,k+1)],e):1;
-    or=this.g*(.055+.44*l*quiet*room*foot*sm(58,116,s.y))},
-  /* the light keeps off the sentence being read */
-  clear(boxes){for(const s of this.s)s.room=boxes.map(b=>sm(8,70,Math.max(b.l-s.x,s.x-b.r,b.t-s.y,s.y-b.d)))}};
+/* Affirmations: an excuse in small dots, then the dots leave it to draw a light, and the answer lands on top in full size.
+   Three of them share the chapter; at() says which one is on (k) and how far it is (l, 0 to 1). */
+const LIGHT=[ // the line each light is drawn along, s from its start to its end: a breathing ring, a climb, an opening spiral
+  (s,t)=>{const b=R.light,a=s*TAU-TAU/4+t*.12,r=b.r*(1+.03*Math.sin(t*1.1)+.025*Math.sin(a*3+t*.8));lx=b.x+Math.cos(a)*r;ly=b.y+Math.sin(a)*r},
+  (s,t)=>{const b=R.light;lx=W*(-.08+1.16*s);ly=b.lo-(b.lo-b.hi)*s**1.25+Math.sin(s*6.6+t*.6)*H*.045*(1-s*.5)},
+  (s,t)=>{const b=R.light,a=s*TAU*2.3-t*.16+2,r=b.r*1.22*s**.8;lx=b.x+Math.cos(a)*r;ly=b.y+Math.sin(a)*r}];
+let lx=0,ly=0;
+const flare=l=>Math.exp(-(((l-.6)/.07)**2)),drawn=l=>sm(.28,.6,l);
+S.affirm={room:[],at(p){const a=cl(p*3.04,0,2.999),k=Math.floor(a);return[k,a-k]},
+  build(){const n=N-40;this.s=Array.from({length:n},(_,j)=>({c:j%3,q:rnd(),a:rnd(),u:rnd()*TAU,n:rnd()+rnd()-1,w:[]}));$$('.says s').forEach((e,k)=>this.write(e.textContent.trim(),k))},
+  write(text,k){const n=this.s.length,m=2,cw=wide?Math.min(W*.8,1100):W-48,ch=Math.round(R.light.r*2.1),c=document.createElement('canvas');c.width=cw*m;c.height=ch*m;
+    const q=c.getContext('2d',{willReadFrequently:true}),f=(wide?Math.min(84,W*.056):Math.min(50,W*.115))*m;q.font=`500 ${f}px ${getComputedStyle(document.body).fontFamily}`;q.textAlign='center';q.textBaseline='middle';q.direction=ar?'rtl':'ltr';
+    const ls=[''];for(const w of text.split(' ')){const l=(ls.at(-1)+' '+w).trim();if(q.measureText(l).width<cw*m*.96)ls[ls.length-1]=l;else ls.push(w)}
+    ls.forEach((l,i)=>q.fillText(l,c.width/2,c.height/2+(i-(ls.length-1)/2)*f*(ar?1.4:1.08)));
+    const d=q.getImageData(0,0,c.width,c.height).data;let ink=0;for(let i=3;i<d.length;i+=4)ink+=d[i]>128;
+    const g=Math.max(2,Math.sqrt(ink/n)*1.01),pts=[];for(let y=g/2;y<c.height;y+=g)for(let x=g/2;x<c.width;x+=g)if(d[((y|0)*c.width+(x|0))*4+3]>128)pts.push([x/m,y/m]);
+    for(let i=pts.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[pts[i],pts[j]]=[pts[j],pts[i]]}
+    this.s.forEach((s,j)=>{const o=pts[j%pts.length],x=W/2-cw/2+o[0];s.w[k]={x:ar?W-x:x,y:R.light.y-ch/2+o[1],r:j<pts.length?g/m*.43:0}})},
+  put(j,p,t){const s=this.s[j],[k,l]=this.at(p),back=k<2?ss((l-.9-s.q*.03)/.07):0,f=back>0?1-back:ss((l-.24-s.q*.12)/.16),w=s.w[back>0?k+1:k];
+    ox=w.x+Math.sin(t*.9+w.y*.02)*1.2;oy=w.y+Math.sin(t*1.1+w.x*.012)*2;or=w.r;if(!f)return;
+    /* sparks run along the light, thick near its middle */
+    const a=(s.a+t*.018*(.5+s.q))%1;LIGHT[k](a*drawn(l),t);const d=s.n*s.n*s.n*R.light.r*.5,x=lx+Math.cos(s.u)*d,y=ly+Math.sin(s.u)*d;
+    let r=(.45+1.9*s.q**3)*(1+.35*Math.sin(t*2.6+s.u*5))*(1+flare(l)*.6)*sm(0,.03,a)*(1-sm(.97,1,a));
+    if(l>.45)for(const b of this.room[k]||[]){const o=Math.max(b.l-x,x-b.r,b.t-y,y-b.d);if(o<14)r*=1-.75*sm(.45,.55,l)*(1-sm(-6,14,o))}
+    ox=mix(ox,x,f)+Math.sin(f*Math.PI)*s.n*70;oy=mix(oy,y,f)-Math.sin(f*Math.PI)*s.q*60;or=mix(or,r,f)}};
+/* the soft light under the sparks: blurred stamps on a small canvas that the browser smooths up to full size */
+const gv=document.createElement('canvas'),gx=gv.getContext('2d'),blob={};gv.id='glow';gv.setAttribute('aria-hidden','true');
+const stamp=(k,i)=>blob[k+'.'+i]||=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const q=c.getContext('2d'),g=q.createRadialGradient(32,32,0,32,32,32),v=P['a'+k][2+i].map(x=>Math.round(x*255)).join();for(let n=0;n<=8;n++)g.addColorStop(n/8,`rgba(${v},${(Math.exp(-((n/8)**2)*4.5)*(1-n/8)).toFixed(3)})`);q.fillStyle=g;q.fillRect(0,0,64,64);return c})();
+let glowing=false;
+function glow(p,v,t){const[k,l]=S.affirm.at(p),d=drawn(l),a=v*sm(.28,.4,l)*(k<2?1-sm(.88,.96,l):1)*(1+.7*flare(l));
+  if(a<.01){if(glowing){glowing=false;gx.clearRect(0,0,gv.width,gv.height)}return}
+  glowing=true;const z=gv.width/W,b=R.light.r,M=240,at=[];gx.globalCompositeOperation='source-over';gx.globalAlpha=1;gx.clearRect(0,0,gv.width,gv.height);gx.globalCompositeOperation='lighter';
+  let far=0;for(let n=0;n<=M;n++){const s=n/M,o=at[n-1];LIGHT[k](s*d,t);if(o)far+=len2(lx-o[0],ly-o[1]);at.push([lx,ly,far,.5+.5*Math.sin(s*5+t*.5),k?sm(0,.12,s)*(k===1?1:1-.5*sm(.85,1,s)):1])}
+  /* haze, body, core: each layer is stamped a third of its own size apart, so it is one even line however long the light is */
+  for(const[r,o,c]of[[.8,.13],[.3,.3],[.07,.6*(1-.5*sm(.46,.62,l)),1]]){const q=b*r*z,gap=b*r*.28;let next=0;
+    for(const[x,y,f,m,e]of at){if(f<next)continue;next=f+gap;const X=(ar?W-x:x)*z-q,Y=y*z-q;for(const[i,w]of c?[[0,1]]:[[1,1-m],[2,m]]){gx.globalAlpha=Math.min(1,a*o*w*e);gx.drawImage(stamp(k,i),X,Y,q*2,q*2)}}}}
 
 /* the ratings */
 const lit=VITALS.map(()=>[0,0,0,0,0]);
@@ -239,7 +261,7 @@ S.own={el:$('#own'),build(b){const o=this.s=[],nx=this.nx=b.w>560?Math.floor(Mat
   put(j,t){const s=this.s[j],b=this.b,g=this.g,u=(s.x+.5)/this.nx-.5,v=((s.y+.5)/this.ny-.5)*.5;ox=b.x+(s.x+.5)*g;oy=b.y+(s.y+.5)*g;
     or=g*mix(.075,.3+.42*(pulse(mine.m,u,v,t)-.2),sm(.12,.8,s.z))}};
 S.cover.el=$('#cover');
-const LIB=['tail','grow','cover','own'],libPal={tail:'tail',grow:'grow',cover:'tools',own:'own'};
+const LIB=['tail','cover','own','grow'],libPal={tail:'tail',grow:'grow',cover:'tools',own:'own'};
 const face=b=>{const big=b.w>560,h=b.h*(big?.62:.37),f=big?.7:.56;return{x:b.x+b.w*(ar?1-f:f),y:b.y+b.h*(big?.6:.79),h,t:b.y,l:b.x,r:b.x+b.w,d:b.y+b.h}};
 /* The boxes the words really fill, and how much of a dot is left behind them while it flies: none, so words stay readable. */
 const inked=(list,dy)=>{const q=document.createRange();return list.map(e=>{q.selectNodeContents(e);const b=(e.matches('output,#growN')?e:q).getBoundingClientRect();return{l:b.left,r:b.right,t:b.top+dy,d:b.bottom+dy}}).filter(b=>b.r>b.l)};
@@ -263,8 +285,8 @@ function library(dt,t){const top=scrollY,still=calm.matches,ease=k=>still?1:1-Ma
   let g=0;if(i<3&&mid[i]<0){const gap=Math.max(1,mid[i+1]-mid[i]),hold=Math.min(.24,S[LIB[i]].at.h/2/gap*.55);g=cl((-mid[i]/gap-hold)/(1-hold*2.4))}
   if(still)g=g>.5?1:0;
   flow=flow<0?i+g:flow+(i+g-flow)*ease(7);if(Math.abs(i+g-flow)<.0008)flow=i+g;
-  if(sweep<1&&(sweeping||flow>.85&&flow<1.6)){sweeping=Math.min(1,sweeping+dt/1.9);sweep=sm(0,1,sweeping);S.grow.late=true;kept()}
-  i=Math.min(3,Math.floor(flow));g=flow-i;if(!S.cover.map){chisel(i===2||i===1&&g>0?Infinity:4);if(BUST){S.cover.build();S.cover.map=hand(S.cover.s)}}
+  if(sweep<1&&(sweeping||flow>2.85)){sweeping=Math.min(1,sweeping+dt/1.9);sweep=sm(0,1,sweeping);S.grow.late=true;kept()}
+  i=Math.min(3,Math.floor(flow));g=flow-i;if(!S.cover.map){chisel(i===1||i===0&&g>0?Infinity:4);if(BUST){S.cover.build();S.cover.map=hand(S.cover.s)}}
   const la=S[LIB[i]],lb=S[LIB[Math.min(3,i+1)]],pA=P[libPal[LIB[i]]],pB=P[libPal[LIB[Math.min(3,i+1)]]];
   const seen=q=>q.at.y<top+H+over&&q.at.y+q.at.h>top-over;
   if(!seen(la)&&!(g>0&&seen(lb))){if(!blank){blank=true;pr.fill(0);paint(0)}return}
@@ -291,6 +313,8 @@ function measure(){W=innerWidth;H=innerHeight;D=Math.min(devicePixelRatio||1,2);
   const x=wide?W*.45:20,y=wide?H*.15:76,w=wide?W*.485:W-40,h=wide?H*.72:V*.56-76;
   const fh=wide?Math.min(H*.6,W*.36):Math.min(V*.32,W*.56);
   R.face=wide?{x:W*.73,y:H*.55,h:fh}:{x:W*.52,y:H*.095+fh*.93,h:fh};
+  const cap=$('#affirmations h2')?.offsetTop||H*.8,lr=Math.min(W*.4,V*.23,(cap-70)/2.25); // on phones the light ends above its caption
+  R.light=wide?{x:W/2,y:H*.4,r:Math.min(H*.31,W*.26),lo:H*.86,hi:H*.02}:{x:W/2,y:Math.min(64+(V-64)*.33,cap-lr*1.1),r:lr,lo:Math.min(V*.72,cap-lr*.2),hi:V*.02};gv.width=Math.ceil(W/6);gv.height=Math.ceil(H/6);
   const under=$('#get h2')?.offsetTop||H,eh=Math.max(90,Math.min(fh,(under-80)/1.75));R.end=wide?R.face:{x:R.face.x,y:72+eh*.92,h:eh}; // on phones the last figure ends above its words
 
   const bs=Math.min(w/3.2,h*.6);R.big={x:x+bs/2+(wide?0:4),step:(w-bs)/2,y:y+h*.46,s:bs,dy:wide?-bs*.3:0};
@@ -302,7 +326,7 @@ function measure(){W=innerWidth;H=innerHeight;D=Math.min(devicePixelRatio||1,2);
   for(const k in S){if(LIB.includes(k)&&k!=='cover')continue;const q=S[k],had=q.s;q.build();if(q.s!==had)q.map=hand(q.s);if(k!=='cover'||!q.b)q.b=q.box?.()}}
 
 /* ---- drawing: WebGL points, or plain canvas where there is none ---- */
-const cv=$('#dots');let gl=cv.getContext('webgl',{alpha:true,antialias:false,premultipliedAlpha:true}),c2=null,buf;
+const cv=$('#dots');if(view==='align')cv.before(gv);let gl=cv.getContext('webgl',{alpha:true,antialias:false,premultipliedAlpha:true}),c2=null,buf;
 if(gl){const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o},pg=gl.createProgram();
   gl.attachShader(pg,sh(gl.VERTEX_SHADER,'attribute vec2 p;attribute float r;attribute vec3 c;uniform vec4 s;varying vec3 k;varying float q;void main(){k=c;q=r*s.z;gl_Position=vec4(p.x/s.x*2.-1.,1.-(p.y+s.w)/s.y*2.,0,r>.02?1.:0.);gl_PointSize=q*2.+2.;}'));
   gl.attachShader(pg,sh(gl.FRAGMENT_SHADER,'precision mediump float;varying vec3 k;varying float q;void main(){float d=length(gl_PointCoord-.5)*(q*2.+2.);float a=clamp(q+.5-d,0.,1.)*min(1.,q*1.6);gl_FragColor=vec4(k*a,a);}'));
@@ -348,7 +372,7 @@ const ask=$('#q')||stub(),says=$$('.says q');
 {const tx=ask.textContent.trim();ask.setAttribute('aria-label',tx);
   /* the last word arrives as loose letters that fall into line; Arabic letters join, so there the word lands whole */
   ask.innerHTML=tx.split(' ').map((w,i,a)=>i<a.length-1?`<span style="--i:${i}">${w}</span>`:`<span class="sys">${(ar?[w]:[...w]).map((c,n)=>`<i style="--n:${n};--y:${((n*7)%5-2)*.42}em;--r:${((n*5)%7-3)*(ar?4:13)}deg">${c}</i>`).join('')}</span>`).join(' ');
-  says.forEach(q=>{q.innerHTML='<b>'+q.textContent.trim().split(' ').map(w=>`<span>${w}</span>`).join(' ')+'</b>'})}
+}
 const [capA,capB]=$$('.two>div');
 
 /* ---- pointer: dots step aside, a tap sends a ring through them ---- */
@@ -363,10 +387,14 @@ addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')ptr.x=ptr.y=-999});
 const secs=$$('#align section'),keys=['ask','tenets','vitals','habits','stack','affirm','rate','mean','end'],caps=secs.map(s=>s.querySelector('.cap')),NAMES=['The question','Tenets','Vitals','Habits','Habit stack','Affirmations','Ratings','Weighted average','Aligned'];
 const palOf={ask:'ask',tenets:'tenets',vitals:'tenets',habits:'tenets',stack:'stack',rate:'night',mean:'night',end:'end'};
 let C0={x:0,y:0};let gA,gB,gK=0;const ground=$('#ground'),prog={},near={};let tops=[],now=0,sy=0,open=0;
-const colours=(k,p)=>{gA=gB=k==='affirm'?P.a0:P[palOf[k]];gK=0;if(k!=='affirm')return P[palOf[k]];const a=cl(p*3.15,0,2.999),i=Math.floor(a),e=i<2?sm(.74,1,a-i):0;gA=P['a'+i];gB=P['a'+Math.min(2,i+1)];gK=e;blend(P['a'+i],P['a'+Math.min(2,i+1)],e);return pal.map(c=>c.slice())};
+const colours=(k,p)=>{gA=gB=k==='affirm'?P.a0:P[palOf[k]];gK=0;if(k!=='affirm')return P[palOf[k]];const[i,l]=S.affirm.at(p),e=i<2?sm(.88,1,l):0;gA=P['a'+i];gB=P['a'+Math.min(2,i+1)];gK=e;blend(P['a'+i],P['a'+Math.min(2,i+1)],e);return pal.map(c=>c.slice())};
 let capWords=[];if(view==='align')document.documentElement.classList.add('live'); // captions are pinned to the screen and cross-fade in place
-const plan=()=>{askTop=ask.offsetTop||H*.6;tops=secs.map(s=>[s.offsetTop,s.offsetHeight]);capWords=caps.map(c=>inked([...c.querySelectorAll('h1,h2,p')],0));S.affirm.foot=Math.min(...capWords[5].map(b=>b.t));
-  S.affirm.clear(says.map(q=>{const w=[...q.firstChild.children],l=Math.min(...w.map(e=>e.offsetLeft)),r=Math.max(...w.map(e=>e.offsetLeft+e.offsetWidth));return{l:ar?W-r:l,r:ar?W-l:r,t:Math.min(...w.map(e=>e.offsetTop)),d:Math.max(...w.map(e=>e.offsetTop+e.offsetHeight))}}))};
+const plan=()=>{askTop=ask.offsetTop||H*.6;tops=secs.map(s=>[s.offsetTop,s.offsetHeight]);capWords=caps.map(c=>inked([...c.querySelectorAll('h1,h2,p')],0));fit()};
+/* each answer fills the space above the caption: every line as wide as the space, unless it runs out of height */
+const fit=()=>{const top=wide?92:84,low=Math.min(...capWords[5].map(b=>b.t))-(wide?26:22),w=wide?Math.min(W*.62,980):W-40;
+  S.affirm.room=says.map(q=>{const ls=[...q.children],lh=ar?1.22:.91,size=ls.map(b=>{b.style.fontSize='100px';return Math.min(w/b.offsetWidth*100,(wide?.3:ar?.14:.2)*H)}),all=size.reduce((a,b)=>a+b*lh,0),k=Math.min(1,(low-top)/all);
+    let y=(wide?(top+low)/2-all*k/2:low-all*k);
+    return ls.map((b,i)=>{const f=size[i]*k;b.style.fontSize=f+'px';const bw=b.offsetWidth,x=(W-bw)/2;b.style.left=x+'px';b.style.top=y+(f*lh-b.offsetHeight)/2+'px';const o={l:x,r:x+bw,t:y,d:y+f*lh};y+=f*lh;return o})})};
 const rail=$('#rail')||stub();rail.innerHTML=NAMES.map(n=>`<button type="button" title="${L(n)}" aria-label="${L(n)}"><i></i></button>`).join('');
 const dots=[...rail.children];dots.forEach((b,i)=>b.onclick=()=>{stop();const[t,h]=tops[i];scrollTo({top:t+(i&&i<8?(h-H)*.5:0),behavior:calm.matches?'auto':'smooth'})});
 
@@ -415,7 +443,9 @@ function frame(ms){requestAnimationFrame(frame);
   paint();
   /* words and labels */
   {caps.forEach((c,i)=>{const v=seenCap(i);c.style.opacity=v;c.style.visibility=v>.01?'':'hidden'});
-    const a=cl((prog.affirm||0)*3.15,0,2.999);says.forEach((q,i)=>{const l=a-i,o=near.affirm*sm(-.12,.06,l)*(i<2?1-sm(.95,1,l):1);q.style.opacity=o>.01?1:0;if(o>.01)[...q.firstChild.children].forEach((w,n)=>{const z=near.affirm*sm(-.1+n*.03,.12+n*.03,l)*(i<2?1-sm(.62+n*.015,.8+n*.015,l):1);w.style.opacity=z;w.style.transform=`translateY(${(1-z)*(l>.5?-.5:.5)}em)`})});
+    const on=near.affirm||0,[ak,al]=S.affirm.at(prog.affirm||0);if(on>0||glowing)glow(prog.affirm||0,on,t);
+    says.forEach((q,i)=>{const v=i===ak&&on>0&&al>.4;q.style.opacity=v?1:0;if(v)[...q.children].forEach((b,n)=>{const z=sm(.44+n*.045,.52+n*.045,al),gone=i<2?sm(.85+n*.012,.91+n*.012,al):0;
+      b.style.opacity=on*Math.min(1,z*1.6)*(1-gone);b.style.transform=`translateY(${(-gone*.35).toFixed(3)}em) scale(${(1+(1-z)*.55).toFixed(3)})`})});
     const m=prog.mean||0;capA.style.opacity=1-sm(.3,.42,m);capB.style.opacity=sm(.42,.55,m);
     dots.forEach((d,i)=>i===(g>.5?k+1:k)?d.setAttribute('aria-current','step'):d.removeAttribute('aria-current'))}
   for(const l of tags){const o=open>.6?l.when():0;if(o<.01){if(l.on!==0){l.e.style.visibility='hidden';l.on=0}continue}
