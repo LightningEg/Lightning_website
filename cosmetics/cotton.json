@@ -26,7 +26,8 @@
       "transfer": "#6B645A",
       "warning": "#8A5A00",
       "focus": "#A8401C",
-      "hero": "#161616"
+      "hero": "#161616",
+      "ornament": "#161616"
     },
     "brand": {
       "logoVariant": "on-light"
@@ -55,7 +56,7 @@
       "surface": "surface",
       "edge": "accent",
       "finish": "satin",
-      "grain": "paper",
+      "grain": "none",
       "edgeStyle": "hairline",
       "depth": "mid",
       "artwork": "guilloche-rosette",
@@ -65,7 +66,7 @@
       "surface": "surface",
       "border": "border",
       "finish": "satin",
-      "grain": "paper",
+      "grain": "none",
       "edgeLight": "bright",
       "depth": "low",
       "hover": "lift"
@@ -107,7 +108,7 @@
       "surface": "surface",
       "backdrop": "text",
       "finish": "satin",
-      "grain": "paper",
+      "grain": "none",
       "depth": "high",
       "shade": "blur",
       "enter": "rise"

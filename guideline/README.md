@@ -1,19 +1,19 @@
-# Lightning brand and design guidelines
+# The website's brand and design guideline
 
-This is the authoritative map of the shared design system. Open the HTML
-documents in a browser; use their document titles for the current shared version
-(3.34 at this map's introduction). Voice and themes carry their own dated revisions.
+This is the map of the website's design system. Open the HTML documents in a
+browser; the document title carries the current version. Voice and themes carry
+their own dated revisions.
 
 | Surface / concern | English authority | Arabic companion |
 | --- | --- | --- |
-| A · PC app | [app.html](app.html) | [app-ar.html](app-ar.html) |
+| A · Shared base, from the PC app | [app.html](app.html) | [app-ar.html](app-ar.html) |
 | B · Main website | [website.html](website.html) | [website-ar.html](website-ar.html) |
-| C · Phone app | [phone.html](phone.html) | [phone-ar.html](phone-ar.html) |
+| C · Shared base, from the phone app | [phone.html](phone.html) | [phone-ar.html](phone-ar.html) |
 | D · For Geeks website | [coders.html](coders.html) | No separate Arabic Part D |
 | Writing and tone | [Brand voice](brand-voice.md) | Arabic rules included |
 | Theme parts and delivery | [Themes](themes.md) | Shared technical contract |
 
-Part C overrides Part A on a phone. English documents govern except Arabic
+Parts B and D govern the site. English documents govern except Arabic
 typography and wording in Part B Arabic (B04/B10). Follow Arabic-specific rules
 when producing Arabic screens; do not invent a separate layout or style system.
 
@@ -27,12 +27,10 @@ when producing Arabic screens; do not invent a separate layout or style system.
 
 ## Maintenance
 
-The app and website mirror this entire directory. Edit both in the same session,
-open a PR in each, and compare every Markdown and HTML file, including Arabic,
-voice, themes and this map. With sibling checkouts run the app's
-`python -m pytest tests/test_docs_structure.py -q`; the mirror comparison requires
-both repositories and reports a skip if the sibling checkout is absent.
+This is the website's own guideline (owner, 2026-12-23). Change it here, in one pull request: nothing is copied to or
+from the app repository, whose [guideline](https://github.com/LightningEg/Lightning/tree/main/guideline) governs the app
+and need not match this one. Parts A and C stay here because Parts B and D build on their shared rules (logo, colours,
+words); they no longer say how the app looks.
 
-For targeted reading from the app root, `python tools/guideline.py` lists sections
-and `python tools/guideline.py A12` prints one. From the website root use
-`python ../Lightning/tools/guideline.py --dir guideline B05` with the app beside it.
+With the app checked out beside this repository, `python ../Lightning/tools/guideline.py --dir guideline` lists the
+sections and `python ../Lightning/tools/guideline.py --dir guideline B05` prints one.

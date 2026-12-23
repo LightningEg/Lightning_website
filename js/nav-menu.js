@@ -1,3 +1,20 @@
+// On an Android phone every Download button opens Google Play itself instead of the Downloads page (owner, 2026-12-22);
+// plain text links still go to Downloads. Every Play link says which page it came from (never who), so Play Console
+// can show which pages bring installs. The HTML keeps the plain addresses: this only runs in the browser.
+(() => {
+  const PLAY = 'https://play.google.com/store/apps/details?id=com.lightningeg';
+  const page = location.pathname.replace(/^\/|\.html$/g, '').replace(/[^\w/-]/g, '').replace(/\//g, '-').replace(/-$/, '') || 'index';
+  // Play Console's help names the plain parameters; the referrer form is the one an install carries. Both are sent.
+  const utm = `utm_source=lightningeg.com&utm_medium=website&utm_campaign=${page}`;
+  const tagged = `${PLAY}&referrer=${encodeURIComponent(utm)}&${utm}`;
+  if (/android/i.test(navigator.userAgent)) {
+    document.querySelectorAll('a.btn[href]').forEach(a => {
+      if (/^(\.\.\/)?current-status\.html(#downloads)?$/.test(a.getAttribute('href'))) a.href = PLAY;
+    });
+  }
+  document.querySelectorAll(`a[href="${PLAY}"]`).forEach(a => { a.href = tagged; });
+})();
+
 // Phone menu: below 980px the top bar's page links fold into one Menu button, so the bar stays calm.
 (() => {
   const bar = document.querySelector('.d-bar');

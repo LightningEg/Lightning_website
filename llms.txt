@@ -7,8 +7,8 @@ Lightning is a different product from anything else called "Lightning": it is th
 ## Key facts
 
 - Who it is for: salaried people in Egypt who want one clear picture of their money in EGP.
-- Platform: Windows and Android. The current release is v2.3.2: a Windows ZIP to unzip and open, and Android from Google Play (become a tester on the Downloads page, then install). The phone holds the ledger, a paired Windows PC borrows it and hands it back over your own Wi-Fi, encrypted, with no server in between, and the phone can read bank SMS into review.
-- Price: free to download and use, and nothing is ever locked. After seven days, Lightning asks now and then for a one-time payment; you pay when it is worth it to you and own it forever.
+- Platform: Windows and Android. The current release is v2.5.0: a Windows ZIP to unzip and open, and Android from Google Play (https://play.google.com/store/apps/details?id=com.lightningeg). The phone holds the ledger, a paired Windows PC borrows it and hands it back over your own Wi-Fi, encrypted, with no server in between, and the phone can read bank SMS into review.
+- Price: free to download and use, and it stays free: every money feature is included, with no trial, subscription, licence fee or paywall, and nothing is locked. The only things for sale are optional cosmetic themes in the Marketplace (looks only, bought once to support development); they never unlock a feature.
 - Currencies and markets: each account keeps its own currency (dollars, euros, riyals and others), counted in EGP at the day's rate or a rate you type, with the gain or loss from the exchange rate shown apart. About 400 US stocks and 70 ETFs on Nasdaq, NYSE and NYSE Arca are priced automatically in dollars. Gulf and European shares can be held with prices you type.
 - Bank connection: none. Download a CSV from any bank or wallet, match its columns once, and review each row before it is saved.
 - Privacy: money data never goes online. It stays in an encrypted profile on your phone and computer, which talk to each other only over your own Wi-Fi. The only online lookups are the latest prices of what you hold (by ticker symbol) and exchange rates. No account is needed.
@@ -23,19 +23,21 @@ Lightning is a different product from anything else called "Lightning": it is th
 - [Downloads](https://lightningeg.com/current-status.html): the current Windows ZIP and how to get Android from Google Play, a safe sample year of fictional CSV statements to learn on, and how to give feedback.
 - [Sample profiles](https://lightningeg.com/sample-profiles.html): four fictional Egyptian 2026 profiles—Amr (irregular side income), Abdelrahman (steady salary and equity investing), Menna (freelance income), and Fatma (predictable household costs and an emergency reserve)—loadable in Lightning.
 - [Community](https://lightningeg.com/community.html): build Lightning with us: ship code, send feedback or share a story, and see this month’s builders.
-- [Marketplace](https://lightningeg.com/marketplace.html): optional themes (Dendera, Dendera Night, Papyrus and more) for the app, this site and your profile. Looks only: every money feature stays free.
+- [Marketplace](https://lightningeg.com/marketplace.html): optional themes (Christmas for the season, Dendera, Dendera Night, Papyrus and more) for the app, this site and your profile. Looks only: every money feature stays free.
 - [Release log](https://lightningeg.com/release-log.html): what changed build by build.
 - [Contribute](https://lightningeg.com/contribute.html): how anyone can help build Lightning, all on GitHub in the browser with nothing to install: pick a good first issue, comment /take (a bot assigns it; /drop gives it back), change it in a Codespace and open a pull request with "Closes #" and the task number. Questions go on the issue, security problems are reported privately, and non-coders can send app feedback.
 - [For Geeks](https://lightningeg.com/forgeeks.html): for developers: where help is needed (Arabic, screens, Python backend, Android and iOS, testing on real PCs and bank formats) and the three steps to a first pull request, then who builds Lightning and why the source is public (source-available, PolyForm Noncommercial 1.0.0), the stack (Python, FastAPI, SQLite with SQLCipher, no frontend build), the test and contract counts, and what is not finished.
-- [Roadmap](https://lightningeg.com/forgeeks-roadmap.html): the milestones in order: M1 finish the backend and features and set up the open-source contribution workflow (its items carry the plan codes, like 7B; a task titled [3C] is item C of milestone 3); M2 publish on Google Play (now: the store build is done and in a closed test; public release planned for 1 December); M3 publish on the App Store (iOS, not started). Each lists what is done, in progress and next.
+- [Small Tools](https://lightningeg.com/small-tools.html): a separate library of small free tools, apart from Lightning itself, with their code in the open. One tool so far. Also in Egyptian Arabic at https://lightningeg.com/ar/small-tools.html.
+- [Align](https://lightningeg.com/align.html): a free Android habit and check-in app, not part of Lightning: tenets (your values), vitals rated 1 to 5 each night, habits, habit stacks, affirmations and one weighted average. No account; the app itself is in English. Page also in Egyptian Arabic at https://lightningeg.com/ar/align.html.
+- [Roadmap](https://lightningeg.com/forgeeks-roadmap.html): the milestones in order: M1 finish the backend and features and set up the open-source contribution workflow (its items carry the plan codes, like 7B; a task titled [3C] is item C of milestone 3); M2 publish on Google Play (done: live at https://play.google.com/store/apps/details?id=com.lightningeg); M3 publish on the App Store (iOS, not started). Each lists what is done, in progress and next.
 - [Leaderboard](https://lightningeg.com/forgeeks-leaderboard.html): contributors ranked by Cotton earned from merged tasks and accepted feedback, this month (Cairo time) and all time, and the members who chose to show a public profile with their setup and verified work. Cotton buys cosmetics only; it never unlocks a feature.
-- [Contribute](https://lightningeg.com/forgeeks-guide.html): the one contribution page, in plain words: pick a good first issue and comment /take, change it in a Codespace (GitHub makes your fork), send a pull request; six GitHub terms, what happens after, what to do when stuck, ground rules and the licence, who does what and the merge gates for people and AI teammates, then what Lightning is, how it is built and its terms.
+- [Contribute](https://lightningeg.com/forgeeks-guide.html): the one contribution page, in plain words: pick a good first issue and comment /take, change it in a Codespace (GitHub makes your fork), send a pull request; six GitHub terms, what happens after, what to do when stuck, ground rules and the licence (who does what and the merge gates are in CONTRIBUTING.md on GitHub), then four things to know before you open the code.
 
 ## Guides
 
 Four topics, each the whole picture on one page, with the guides under it:
 
-- [Budget Your Salary](https://lightningeg.com/budget-your-salary.html): Pay the bills first, plan each category, keep a cushion, and spend what is safe.
+- [Plan Your Money](https://lightningeg.com/budget-your-salary.html): Pay the bills first, plan each category, keep a cushion, and spend what is safe.
 - [See Where It Goes](https://lightningeg.com/see-where-your-money-goes.html): Bring in a statement once a month and the month reads itself.
 - [Know What You Own](https://lightningeg.com/know-what-you-own.html): Add up every place your money sits, take off what you owe, and that is your net worth.
 - [Your Data and Devices](https://lightningeg.com/your-data-and-devices.html): Everything stays encrypted on your PC and phone, which meet over your own Wi-Fi.
@@ -56,9 +58,15 @@ The guides:
 
 ## Guides (English)
 
-- [Guides](https://lightningeg.com/guides.html): the map: start here, then four topics (budget your salary, see where it goes, know what you own, your data and devices), each linked to its page and to the guides under it. The four articles below sit under it.
-- [Why your salary runs out before the month ends](https://lightningeg.com/blog-salary-runs-out.html): hidden, recurring and irregular spending, a worked 20,000 EGP split, and how to review a full month.
+- [Guides](https://lightningeg.com/guides.html): the map: start here, then four topics (plan your money, see where it goes, know what you own, your data and devices), each linked to its page and to the guides under it. The four articles below sit under it.
+- [Net salary calculator for Egypt](https://lightningeg.com/net-salary-calculator.html): gross monthly salary to net pay after income tax (Law 7 of 2024) and social insurance (Law 148 of 2019), on the 2026 and 2027 rules.
+- [How to split a 20,000 EGP salary in Egypt](https://lightningeg.com/blog-budget-20000-egp.html): a clearly labeled example budget, not a claim about current prices.
+- [Why your salary runs out before the month ends](https://lightningeg.com/blog-salary-runs-out.html): hidden, recurring and irregular spending, and how to review a full month.
 - [Emergency fund in EGP](https://lightningeg.com/blog-emergency-fund.html): calculate a reserve from essential household spending.
+- [Track your spending in one hour a month](https://lightningeg.com/blog-track-spending-hour-a-month.html): log in bundles, find the pattern behind the number, and set guardrails for big purchases.
+- [Essential or not: sort your spending](https://lightningeg.com/blog-essential-spending.html): one question sorts every expense, with a worked month in EGP.
+- [How long to wait before a big purchase](https://lightningeg.com/blog-big-purchase-rule.html): waiting times as a share of yearly net income.
+- [Should your budget carry over?](https://lightningeg.com/blog-budget-carryover.html): when carryover helps, when it hurts, and a rule per category.
 - [Personal financial plan in Egypt, step by step](https://lightningeg.com/blog-personal-financial-plan.html): five steps in the order Lightning follows, on real screens: log spending, see where it went, plan cash, set a budget, check net worth, then repeat monthly.
 - [How to budget when your income is irregular](https://lightningeg.com/blog-irregular-income-budget.html): plan around money received and seasonal changes.
 
@@ -66,8 +74,14 @@ The guides:
 
 - [Sample profiles, Arabic](https://lightningeg.com/ar/sample-profiles.html): the four sample households in Egyptian Arabic.
 - [مقالات](https://lightningeg.com/ar/guides.html): the Arabic map: four topics, each with its guides; the four articles below sit under it.
-- [ليه المرتب بيخلص قبل آخر الشهر؟](https://lightningeg.com/ar/blog-salary-runs-out.html): hidden, recurring and irregular spending, a worked 20,000 EGP split, and how to review a full month.
+- [حاسبة صافي المرتب](https://lightningeg.com/ar/net-salary-calculator.html): the same calculator in Egyptian Arabic.
+- [إزاي تقسّم مرتب ٢٠٬٠٠٠ جنيه؟](https://lightningeg.com/ar/blog-budget-20000-egp.html): a clearly labeled example budget, not a claim about current prices.
+- [ليه المرتب بيخلص قبل آخر الشهر؟](https://lightningeg.com/ar/blog-salary-runs-out.html): hidden, recurring and irregular spending, and how to review a full month.
 - [صندوق الطوارئ محتاج كام؟](https://lightningeg.com/ar/blog-emergency-fund.html): calculate a reserve from essential household spending.
+- [تتبّع مصاريفك في ساعة في الشهر](https://lightningeg.com/ar/blog-track-spending-hour-a-month.html): log in bundles, find the pattern behind the number, and set guardrails for big purchases.
+- [ضروري ولا لأ: رتّب مصاريفك](https://lightningeg.com/ar/blog-essential-spending.html): one question sorts every expense, with a worked month in EGP.
+- [تستنى قد إيه قبل الشرا الكبير](https://lightningeg.com/ar/blog-big-purchase-rule.html): waiting times as a share of yearly net income.
+- [الميزانية تترحّل ولا لأ؟](https://lightningeg.com/ar/blog-budget-carryover.html): when carryover helps, when it hurts, and a rule per category.
 - [خطة مالية شخصية في مصر: ٥ خطوات](https://lightningeg.com/ar/blog-personal-financial-plan.html): five steps in the order Lightning follows, on real screens: log spending, see where it went, plan cash, set a budget, check net worth, then repeat monthly.
 - [ميزانية الدخل غير الثابت](https://lightningeg.com/ar/blog-irregular-income-budget.html): plan around money received and seasonal changes.
 
@@ -79,7 +93,7 @@ The guides:
 - [طريقة الاستخدام](https://lightningeg.com/ar/how-it-works.html)
 - [التنزيل](https://lightningeg.com/ar/current-status.html)
 - [مقالات](https://lightningeg.com/ar/guides.html)
-- [ميزانية المرتب](https://lightningeg.com/ar/budget-your-salary.html)
+- [تخطيط فلوسك](https://lightningeg.com/ar/budget-your-salary.html)
 - [فلوسك بتروح فين](https://lightningeg.com/ar/see-where-your-money-goes.html)
 - [إنت تملك إيه](https://lightningeg.com/ar/know-what-you-own.html)
 - [بياناتك وأجهزتك](https://lightningeg.com/ar/your-data-and-devices.html)
