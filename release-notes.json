@@ -1,30 +1,24 @@
 {
-  "version": "2.3.2",
-  "source": "The release notes of the app repository (RELEASES.md), shortened to what a person would notice. English is the source; the Arabic beside it is written in Egyptian Arabic.",
-  "items": [
-    {
-      "en_title": "A New Phone, With a Plan Tab.",
-      "en": "Every phone screen has a new card design, and a Plan tab shows what is due before payday: your bills, loans and what you set aside.",
-      "ar_title": "تليفون بشكل جديد وتبويب الخطة.",
-      "ar": "كل شاشة في التليفون بتصميم كروت جديد، وتبويب الخطة بيوريك المطلوب قبل يوم القبض: فواتيرك وقروضك واللي حاططه على جنب."
-    },
-    {
-      "en_title": "A Big Purchase Won’t Skew Your Budget.",
-      "en": "Leave one purchase, with its refunds, out of budget averages. Budget also shows next month as it will start, before the month begins.",
-      "ar_title": "مشتريات كبيرة مش هتبوّظ ميزانيتك.",
-      "ar": "استبعد مشتريات واحدة، مع مرتجعاتها، من متوسطات الميزانية. والميزانية كمان بتوريك الشهر الجاي زي ما هيبدأ، قبل ما الشهر يبدأ."
-    },
-    {
-      "en_title": "A More Honest Safe to Spend.",
-      "en": "Refilling the emergency fund by what the plan asks no longer lowers it, a side income before your salary adds to it, and you can count a fund you can sell in days as free cash.",
-      "ar_title": "المتاح للصرف أدق.",
-      "ar": "تعبئة صندوق الطوارئ بالمبلغ اللي الخطة طلبته مبقتش بتقلله، ودخل جانبي قبل المرتب بيزوّده، وتقدر تحسب صندوق تبيعه في كام يوم ضمن الكاش الحر."
-    },
-    {
-      "en_title": "Targets by Risk Level.",
-      "en": "Set your target mix as low, medium and high risk, and move any holding to the level you want. A money market fund can count toward your low-risk share.",
-      "ar_title": "أهدافك حسب مستوى المخاطرة.",
-      "ar": "حدد توزيعك المستهدف: مخاطرة قليلة ومتوسطة وعالية، وانقل أي أصل للمستوى اللي عايزه. صندوق سوق النقد ممكن يتحسب ضمن نصيبك قليل المخاطرة."
-    }
-  ]
+ "version": "2.5.0",
+ "source": "The release notes of the app repository (RELEASES.md), shortened to what a person would notice. English is the source; the Arabic beside it is written in Egyptian Arabic.",
+ "items": [
+  {
+   "en_title": "Add an Expense Faster.",
+   "en": "On the phone, type the amount on a number pad, write it in one line with Smart entry, or say it.",
+   "ar_title": "سجّل مصروفك أسرع.",
+   "ar": "على الموبايل، اكتب المبلغ على لوحة أرقام، أو اكتب المصروف في سطر واحد بالإدخال الذكي، أو قوله بصوتك."
+  },
+  {
+   "en_title": "Voice Entry That Answers.",
+   "en": "Lightning shows when the microphone is ready, Stop ends the recording so you can review the expense, and you can try again if it stalls.",
+   "ar_title": "إدخال بالصوت بيرد عليك.",
+   "ar": "لايتنينج بيوريك إمتى المايك جاهز، وزرار الإيقاف بينهي التسجيل عشان تراجع المصروف، ولو وقف في النص تقدر تجرّب تاني."
+  },
+  {
+   "en_title": "Cleaner Bank SMS.",
+   "en": "Verification codes, offers and more approval prompts are skipped, repeated alerts stay separate, and an unclear amount is yours to correct before it is saved.",
+   "ar_title": "رسايل بنك أنضف.",
+   "ar": "أكواد التحقق والعروض وطلبات الموافقة بتتساب، والرسايل المتكررة بتفضل منفصلة، ولو المبلغ مش واضح بتصلّحه إنت قبل ما يتحفظ."
+  }
+ ]
 }

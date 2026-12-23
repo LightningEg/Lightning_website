@@ -26,7 +26,7 @@
 
   /* ===================== themes: a window in the middle of the screen ===================== */
   var THEMES=[
-    {id:'mono',name:'Mono',note:'white on black, the default',c:['#0a0a0a','#f2f2f2','#b8b8b8','#ffffff']},
+    {id:'mono',name:'Original',note:'white on black, the default',c:['#0a0a0a','#f2f2f2','#b8b8b8','#ffffff']},
     {id:'paper',name:'Paper',note:'light, for daylight reading',c:['#f4f1ea','#161616','#45413a','#a8401c'],light:true,paid:true,price:300},
     {id:'meadow',name:'Meadow',note:'Lightning\'s own: night blue and green',c:['#08192A','#EAF4F1','#B8CAD2','#3FCB93'],paid:true,price:300},
     {id:'nile',name:'Nile',note:'night blue and gold',c:['#070b16','#e9edf7','#b7c0d8','#e6b450'],paid:true,price:300},
@@ -46,7 +46,8 @@
     /* textured tier (guideline/themes.md section 7): a palette plus a woven texture behind the page, 600 Cotton */
     {id:'papyrus',name:'Papyrus',note:'Nile night and gold over papyrus fibres, with a travelling gold thread',c:['#070b16','#e9edf7','#b7c0d8','#e6b450'],tex:'papyrus',paid:true,price:1000},
     {id:'cotton',name:'Cotton',note:'warm paper light over a cotton weave',c:['#f4f1ea','#161616','#45413a','#a8401c'],light:true,tex:'cotton',paid:true,price:600},
-    {id:'dendera',name:'Dendera',note:'temple pigments on aged papyrus: lapis, gold, turquoise and red ochre, with a slow pigment thread',c:['#f1e6cc','#1e1a14','#54483a','#1f3f8c'],light:true,tex:'dendera',paid:true,price:1000}
+    {id:'dendera',name:'Dendera',note:'temple pigments on aged papyrus: lapis, gold, turquoise and red ochre, with a slow pigment thread',c:['#f1e6cc','#1e1a14','#54483a','#1f3f8c'],light:true,tex:'dendera',paid:true,price:1000},
+    {id:'christmas',name:'Christmas',note:'pine night and candlelight gold, a red bow and a garland, for the season',c:['#0b2219','#fff8f0','#c3ccc6','#e9c46a'],paid:true,price:1000}
   ];
   var btn=$('#theme-btn'),tm=$('#themes'),grid=$('#theme-list'),nameEl=$('#theme-name'),meta=doc.querySelector('meta[name="theme-color"]');
   var saved=root.dataset.theme||'mono',cursor=0,listeners=[],lastFocus=null;
@@ -178,7 +179,7 @@
   addEventListener('scroll',onScroll,{passive:true});onScroll();
   if(rail&&'IntersectionObserver' in window){
     var secObs=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;railLinks.forEach(function(a){var on=a.getAttribute('href')==='#'+e.target.id;a.classList.toggle('on',on);if(on)centre(a)})})},{rootMargin:'-45% 0px -50% 0px'});
-    /* under 1300px the rail is a strip under the top bar: scroll it sideways so the current section shows */
+    /* under 1500px the rail is a strip under the top bar: scroll it sideways so the current section shows */
     var centre=function(a){if(rail.scrollWidth<=rail.clientWidth)return;var x=a.offsetLeft-(rail.clientWidth-a.offsetWidth)/2;rail.scrollTo({left:Math.max(0,x),behavior:reduce?'auto':'smooth'})};
     $$('section.s,#closing,#top').forEach(function(s){secObs.observe(s)});
   }

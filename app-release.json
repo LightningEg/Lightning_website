@@ -1,7 +1,7 @@
 {
-  "version": "2.3.2",
-  "date": "2026-11-15",
-  "commit": "6aa97680",
-  "windows": "Lightning-v2.3.2-Windows-x64.zip",
-  "android": "Lightning-2.3.2-1224-6aa97680.apk"
+  "version": "2.5.0",
+  "date": "2026-12-13",
+  "commit": "dbc7eab4",
+  "windows": "Lightning-v2.5.0-Windows-x64.zip",
+  "android": "Lightning-2.5.0-1355-dbc7eab4.apk"
 }

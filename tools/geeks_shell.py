@@ -13,11 +13,11 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "20261109-geeks-seo-1"  # css/forgeeks.css, js/forgeeks.js, js/forgeeks-auth.js, js/forgeeks-config.js; bump it when any changes
+VERSION = "20261205-geeks-original-1"  # css/forgeeks.css, js/forgeeks.js, js/forgeeks-auth.js, js/forgeeks-config.js; bump it when any changes
 SUPABASE_JS = "js/vendor/supabase-2.118.0.js"  # pinned; a new version is a new file name
 
 # Themes the head script may apply before first paint (js/forgeeks.js lists their names and colours).
-THEME_IDS = ["mono", "paper", "meadow", "nile", "ocean", "tokyo", "dracula", "rose", "synthwave", "phosphor", "amber", "solarized", "moss", "garnet", "frost", "papyrus", "cotton", "dendera"]
+THEME_IDS = ["mono", "paper", "meadow", "nile", "ocean", "tokyo", "dracula", "rose", "synthwave", "phosphor", "amber", "solarized", "moss", "garnet", "frost", "papyrus", "cotton", "dendera", "christmas"]
 
 GH = "https://github.com/LightningEg/Lightning"
 TASKS = f"{GH}/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22+no%3Aassignee"
@@ -47,10 +47,10 @@ FOOTER_COLUMNS = [
     ("System", [("forgeeks-guide.html#built", "Architecture"), (f"{GH}/blob/main/lightning/core/figures.py", "Figures registry"),
                 (f"{GH}/blob/main/pyproject.toml", "Import contracts"), (f"{GH}/blob/main/ai/GLOSSARY.md", "Glossary"),
                 (f"{GH}/blob/main/RELEASES.md", "Changelog")]),
-    ("Rules", [("forgeeks-guide.html#product", "What Lightning is"), ("forgeeks-guide.html#rules", "Ground rules"),
-               ("forgeeks-guide.html#team", "Who does what"), (f"{GH}/blob/main/LICENSE", "Licence"),
+    ("Rules", [(f"{GH}#readme", "What Lightning is"), ("forgeeks-guide.html#rules", "Ground rules"),
+               (f"{GH}/blob/main/CONTRIBUTING.md", "Who does what"), (f"{GH}/blob/main/LICENSE", "Licence"),
                (f"{GH}/security/advisories/new", "Report a flaw privately")]),
-    ("Community", [("community.html", "Builders and leaderboard"), ("https://discord.gg/fukkUs263W", "Discord"), ("https://chat.whatsapp.com/DNIR1vwjegeFU9dCIOp4ET", "WhatsApp"),
+    ("Community", [("community.html", "Builders and leaderboard"), ("https://discord.gg/fukkUs263W", "Discord"),
                    ("https://www.reddit.com/r/LightningEg/", "r/LightningEg"), ("mailto:geeks@lightningeg.com", "geeks@lightningeg.com"),
                    ("index.html", "Lightning, the app")]),
 ]

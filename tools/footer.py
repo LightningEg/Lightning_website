@@ -19,7 +19,6 @@ EMAIL_GENERAL = "hello@lightningeg.com"
 EMAIL_FEEDBACK = "feedback@lightningeg.com"
 REDDIT = "https://www.reddit.com/r/LightningEg/"
 DISCORD = "https://discord.gg/fukkUs263W"
-WHATSAPP = "https://chat.whatsapp.com/DNIR1vwjegeFU9dCIOp4ET"  # owner, 2026-10-15
 
 # Lucide icons (A15): drawn at 22px with a 1.75 stroke by css/footer.css
 ICONS = {
@@ -37,13 +36,13 @@ WORDS = {
             ("mail", "General questions", f"mailto:{EMAIL_GENERAL}", EMAIL_GENERAL, False),
             ("feedback", "Feedback on the app", f"mailto:{EMAIL_FEEDBACK}", EMAIL_FEEDBACK, False),
             ("community", "Community", REDDIT, "r/LightningEg on Reddit", True),
-            ("chat", "Chat with other users", [(WHATSAPP, "WhatsApp"), (DISCORD, "Discord")], None, True),
+            ("chat", "Chat with other users", [(DISCORD, "Discord")], None, True),
         ],
         "about": "Made in Egypt.",
         "explore": "Explore",
         "more": "More",
         "explore_links": [("features", "Features"), ("how-it-works", "How It Works"), ("current-status", "Downloads"), ("guides", "Guides"), ("index.html#compare", "Compare"), ("contribute", "Contribute")],
-        "more_links": [("release-log", "Release Log"), ("survey", "Survey"), ("privacy", "Privacy"), ("terms", "Terms"), ("forgeeks", "For Geeks"), ("account", "Account"), ("stories", "Stories"), ("leaderboard", "Leaderboard"), ("marketplace", "Marketplace")],
+        "more_links": [("release-log", "Release Log"), ("survey", "Survey"), ("privacy", "Privacy"), ("terms", "Terms"), ("forgeeks", "For Geeks"), ("small-tools", "Small Tools"), ("account", "Account"), ("stories", "Stories"), ("leaderboard", "Leaderboard"), ("marketplace", "Marketplace")],
         "mark": "Lightning",
     },
     "ar": {
@@ -53,13 +52,13 @@ WORDS = {
             ("mail", "أسئلة عامة", f"mailto:{EMAIL_GENERAL}", EMAIL_GENERAL, False),
             ("feedback", "رأيك في التطبيق", f"mailto:{EMAIL_FEEDBACK}", EMAIL_FEEDBACK, False),
             ("community", "المجتمع", REDDIT, "r/LightningEg على Reddit", True),
-            ("chat", "دردشة مع المستخدمين التانيين", [(WHATSAPP, "واتساب"), (DISCORD, "Discord")], None, True),
+            ("chat", "دردشة مع المستخدمين التانيين", [(DISCORD, "Discord")], None, True),
         ],
         "about": "اتعمل في مصر.",
         "explore": "استكشف",
         "more": "كمان",
         "explore_links": [("features", "المزايا"), ("how-it-works", "بيشتغل إزاي"), ("current-status", "التنزيل"), ("guides", "مقالات"), ("index.html#compare", "قارن"), ("contribute", "ساهم معانا")],  # the Arabic Contribute page, not the English one
-        "more_links": [("release-log", "سجل التحديثات"), ("survey", "الاستبيان"), ("privacy", "الخصوصية"), ("terms", "الشروط"), ("../forgeeks", '<bdi lang="en">For Geeks</bdi> (بالإنجليزي)', ' hreflang="en" target="_blank" rel="noopener"')],
+        "more_links": [("release-log", "سجل التحديثات"), ("survey", "الاستبيان"), ("privacy", "الخصوصية"), ("terms", "الشروط"), ("../forgeeks", '<bdi lang="en">For Geeks</bdi> (بالإنجليزي)', ' hreflang="en" target="_blank" rel="noopener"'), ("small-tools", "أدوات صغيرة")],
         "mark": "Lightning",
     },
 }
@@ -67,8 +66,9 @@ WORDS = {
 FOOTER = re.compile(r"<footer\b[^>]*>.*?</footer>", re.S)
 
 
-# For Geeks is its own section with its own footer (owner, 2026-10-17), and so are its earlier concepts
-OWN_FOOTER = re.compile(r"^for-?geeks(-[a-z0-9]+)?\.html$")
+# For Geeks is its own section with its own footer (owner, 2026-10-17), and so are its earlier concepts;
+# so are Small Tools and Align (tools/small_tools.py)
+OWN_FOOTER = re.compile(r"^(for-?geeks(-[a-z0-9]+)?|small-tools|align)\.html$")
 
 
 def pages():
