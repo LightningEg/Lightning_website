@@ -181,7 +181,7 @@
       var note = $('pf-status');
       note.textContent = p.visibility === 'members' ? 'Only signed-in members can see this profile. ' : 'Only you can see this profile. ';
       var a = doc.createElement('a');
-      a.href = $('pf-edit').getAttribute('href') || 'account.html';
+      a.href = $('pf-edit').getAttribute('href') || 'account';
       a.textContent = 'Change who can see it';
       note.appendChild(a);
       note.hidden = false;

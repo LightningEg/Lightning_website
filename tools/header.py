@@ -14,6 +14,9 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from links import clean  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 
 # (key, href from the English root, English label, Arabic label or None when the target is English only)
@@ -71,12 +74,12 @@ def nav(lang, name):
             attrs += ' aria-current="page"'
         out.append(f'      <a href="{href}"{attrs}>{text}</a>')
     out.append("    </nav>")
-    return "\n".join(out)
+    return clean("\n".join(out))
 
 
 def cta(lang, name):
     href, long, short = (CTA_DOWNLOADS if name == "current-status.html" else CTA)[lang]
-    return (f'<a class="btn btn-primary nav-cta" href="{href}" data-nav-cta>'
+    return clean(f'<a class="btn btn-primary nav-cta" href="{href}" data-nav-cta>'
             f'<span class="cta-long">{long}</span><span class="cta-short">{short}</span></a>')
 
 

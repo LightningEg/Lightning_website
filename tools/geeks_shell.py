@@ -12,8 +12,11 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from links import clean  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "20261205-geeks-original-1"  # css/forgeeks.css, js/forgeeks.js, js/forgeeks-auth.js, js/forgeeks-config.js; bump it when any changes
+VERSION = "20261223-clean-1"  # css/forgeeks.css, js/forgeeks.js, js/forgeeks-auth.js, js/forgeeks-config.js; bump it when any changes
 SUPABASE_JS = "js/vendor/supabase-2.118.0.js"  # pinned; a new version is a new file name
 
 # Themes the head script may apply before first paint (js/forgeeks.js lists their names and colours).
@@ -61,7 +64,7 @@ MARK = ('<img class="geeks-mark-dark" src="assets/brand/lightning-mark-white.svg
 
 def link(href: str, text: str) -> str:
     # Inside For Geeks a link stays in the tab; a Normal page, GitHub or anything outside opens a new one (D09).
-    inside = href.startswith(("forgeeks", "#", "mailto:", "index.html"))  # index.html: app, the way back to the main site, stays in the same tab (owner, 2026-12-02)
+    inside = href.startswith(("forgeeks", "#", "mailto:", "index.html", "./"))  # index.html: app, the way back to the main site, stays in the same tab (owner, 2026-12-02)
     return f'<a href="{href}"{"" if inside else " target=\"_blank\" rel=\"noopener\""}>{text}</a>'
 
 
@@ -108,8 +111,8 @@ def footer() -> str:
 
 
 def build(text: str, name: str) -> str:
-    text = re.sub(r'<header class="bar" id="bar">.*?</header>', lambda m: header(name), text, count=1, flags=re.S)
-    text = re.sub(r"<footer>.*?</footer>", lambda m: footer(), text, count=1, flags=re.S)
+    text = re.sub(r'<header class="bar" id="bar">.*?</header>', lambda m: clean(header(name)), text, count=1, flags=re.S)
+    text = re.sub(r"<footer>.*?</footer>", lambda m: clean(footer()), text, count=1, flags=re.S)
     text = re.sub(r"css/forgeeks\.css\?v=[\w-]+", f"css/forgeeks.css?v={VERSION}", text)
     # The theme boot script in <head> applies a saved theme before first paint; it knows every theme id.
     text = re.sub(r"(localStorage\.getItem\('lightning-geeks-theme'\);if\(/\^\()[a-z0-9|-]+(\)\$/)",

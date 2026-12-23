@@ -20,6 +20,9 @@ from urllib.parse import unquote
 ROOT = Path(__file__).resolve().parents[1]
 errors: list[str] = []
 warnings: list[str] = []
+sys.path.insert(0, str(ROOT / "tools"))
+import links  # noqa: E402
+
 live = sorted([*ROOT.glob("*.html"), *(ROOT / "ar").glob("*.html")])
 
 for page in live:
@@ -28,7 +31,7 @@ for page in live:
     for target in re.findall(r'(?:href|src|data-zoom)="([^"#?]+)', text):
         if re.match(r"^(?:[a-z]+:|//|/)", target):
             continue
-        if not (page.parent / unquote(target)).resolve().exists():
+        if not links.target(page, unquote(target)) and not (page.parent / unquote(target)).resolve().exists():
             errors.append(f"{rel}: missing {target}")
     for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', text, re.S):
         try:
@@ -72,7 +75,6 @@ for page in live:
         errors.append(f"{page.relative_to(ROOT).as_posix()}: {found.group(1)} is not current in the registry")
 
 # For Geeks: one top bar and one footer on its three pages (tools/geeks_shell.py)
-sys.path.insert(0, str(ROOT / "tools"))
 import app_release  # noqa: E402
 import comparisons  # noqa: E402
 import geeks_shell  # noqa: E402
@@ -84,6 +86,7 @@ for name, _, _ in geeks_shell.PAGES:
     if geeks_shell.build(text, name) != text:
         errors.append(f"{name}: the For Geeks top bar or footer is out of date (run python tools/geeks_shell.py)")
 
+errors += links.errors()  # no link ends in .html (tools/links.py)
 errors += small_tools.errors()  # the Arabic Small Tools pages match the English ones (tools/small_tools.py)
 errors += app_release.problems()  # every page that names the current app release agrees with app-release.json
 errors += app_release.notes_sync(False)  # Downloads and the release log show release-notes.json

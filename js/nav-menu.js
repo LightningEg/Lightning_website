@@ -9,7 +9,7 @@
   const tagged = `${PLAY}&referrer=${encodeURIComponent(utm)}&${utm}`;
   if (/android/i.test(navigator.userAgent)) {
     document.querySelectorAll('a.btn[href]').forEach(a => {
-      if (/^(\.\.\/)?current-status\.html(#downloads)?$/.test(a.getAttribute('href'))) a.href = PLAY;
+      if (/^(\.\.\/)?current-status(?:\.html)?(#downloads)?$/.test(a.getAttribute('href'))) a.href = PLAY;
     });
   }
   document.querySelectorAll(`a[href="${PLAY}"]`).forEach(a => { a.href = tagged; });

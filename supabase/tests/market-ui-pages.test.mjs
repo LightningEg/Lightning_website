@@ -127,7 +127,7 @@ await test('main: too few coins says exactly how many are missing, links ways to
   assert.equal(p.$('buy').hidden, false);
   assert.equal(p.$('buy-short').hidden, false);
   assert.match(p.$('buy-short').textContent, /You need 90 Cotton more/);
-  assert.ok(p.$('buy-short').querySelector('a[href="topup.html"]'));
+  assert.ok(p.$('buy-short').querySelector('a[href="topup"]'));
   assert.equal(p.$('buy-ok').hidden, true);
   assert.equal(p.calls.filter(c => c.fn === 'purchase_item_at_price').length, 0);
 });
@@ -192,7 +192,7 @@ await test('main: no second block of app themes; shipped themes carry an On PC a
   assert.match(guide.textContent, /Settings › Appearance/);
   assert.match(guide.textContent, /other devices unlock by themselves/);
   assert.doesNotMatch(guide.textContent, /not available in 1\.5\.0/);
-  assert.ok(guide.querySelector('a[href="current-status.html#app-themes"]'), 'a Downloads link');
+  assert.ok(guide.querySelector('a[href="current-status#app-themes"]'), 'a Downloads link');
   await p.click(p.byLabel('Papyrus details'));
   const views = p.qa('.mkt-view').map(b => b.textContent);
   assert.ok(views.includes('Computer') && views.includes('Phone'), views.join(' '));

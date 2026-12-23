@@ -78,7 +78,7 @@ def main() -> int:
         if not quiet:
             print(name.ljust(12) + "".join(cells) + ("   FAIL" if fails else ""))
     # the three lists of theme ids agree
-    js = (ROOT / "js/forgeeks.js").read_text(encoding="utf-8")
+    js = (ROOT / "js/forgeeks.js?v=20261223-clean-1").read_text(encoding="utf-8")
     js_ids = re.findall(r"\{id:'([a-z0-9-]+)',name:", js)
     py = (ROOT / "tools/geeks_shell.py").read_text(encoding="utf-8")
     py_ids = re.findall(r'"([a-z0-9-]+)"', re.search(r"THEME_IDS = \[(.*?)\]", py, re.S).group(1))

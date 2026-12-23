@@ -128,7 +128,7 @@ await test('market: signed out shows the whole catalog, no buy or equip buttons,
   const si = p.$('mkt-signin');
   assert.equal(si.hidden, false);
   assert.equal(si.textContent, 'sign in to buy');
-  assert.equal(si.getAttribute('href'), 'forgeeks-account.html?next=forgeeks-market.html');
+  assert.equal(si.getAttribute('href'), 'forgeeks-account?next=forgeeks-market');
   assert.equal(p.cell('moss').querySelector('.mkt-tag').textContent, '150 Cotton');
   assert.equal(p.cell('mono').querySelector('.mkt-tag').textContent, 'free');
   assert.ok(!p.calls.some(c => c.table === 'wallets'), 'no wallet read when signed out');
@@ -384,7 +384,7 @@ await test('picker: signed out, keeping a paid theme keeps nothing, restores the
   assert.ok(toast.classList.contains('on'));
   assert.match(toast.textContent, /moss is a paid theme, 150 Cotton\./);
   const a = toast.querySelector('a');
-  assert.equal(a.getAttribute('href'), 'forgeeks-market.html');
+  assert.equal(a.getAttribute('href'), 'forgeeks-market');
   assert.equal(p.rpcs('equip_item').length, 0);
   // the same through the keyboard: arrows preview, Enter keeps
   p.w.LG.open();

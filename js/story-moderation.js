@@ -28,11 +28,11 @@
   if(s.status==='published'){
    row.replaceChildren();confirmLabel.hidden=true;
    const blogCoins=ladder&&ladder.blog_coins!=null?Number(ladder.blog_coins):100;
-   if(s.blog_url){a.append(el('p','Blog bonus paid: '+(s.blog_coins_paid||0)+' coins · '+s.blog_url));}
+   if(s.blog_url){a.append(el('p','Blog bonus paid: '+(s.blog_coins_paid||0)+' coins · '+s.blog_url.replace(/\.html$/,'')));}
    else{
-    const url=el('input');url.type='url';url.placeholder='https://lightningeg.com/blog-….html';url.setAttribute('aria-label','Link to the blog post or guide');
+    const url=el('input');url.type='url';url.placeholder='https://lightningeg.com/blog-…';url.setAttribute('aria-label','Link to the blog post or guide');
     const bonus=el('button','Linked from the blog · pay '+blogCoins+' coins');bonus.className='btn';
-    run(bonus,()=>FG.sb.rpc('admin_story_blog_bonus',{p_id:s.id,p_blog_url:url.value}),false,false);
+    run(bonus,()=>FG.sb.rpc('admin_story_blog_bonus',{p_id:s.id,p_blog_url:url.value.trim().replace(/^(https:\/\/lightningeg\.com\/(?:ar\/)?[a-z0-9-]+)$/,'$1.html')}),false,false);
     a.append(url);
    }
   }

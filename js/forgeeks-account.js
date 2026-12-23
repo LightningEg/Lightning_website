@@ -110,7 +110,8 @@
   /* ---------- page ---------- */
   var doc = root.document;
   var $ = function (id) { return doc.getElementById(id); };
-  var PAGE = root.location.origin + root.location.pathname;
+  var PAGE = root.location.origin + root.location.pathname.replace(/\.html$/, '');
+  var RETURN = PAGE + '.html'; // where emails and Google bring people back: Supabase's allow list has this exact address (supabase/README.md)
   var NEXT_KEY = 'lightning-geeks-next';
   var sb, session, loadedUid = null, recovering = false, birthDate = null, mode = 'in', accountRun = 0;
 
@@ -378,7 +379,7 @@
     if (r.error) { note(r.error, 'bad'); return; }
     busy(btn, true); note('');
     var out;
-    if (mode === 'up') out = await sb.auth.signUp({ email: r.data.email, password: r.data.password, options: { emailRedirectTo: PAGE } });
+    if (mode === 'up') out = await sb.auth.signUp({ email: r.data.email, password: r.data.password, options: { emailRedirectTo: RETURN } });
     else out = await sb.auth.signInWithPassword(r.data);
     busy(btn, false);
     if (out.error) { note(say(out.error), 'bad'); return; }
@@ -390,14 +391,14 @@
 
   async function oauth(provider) {
     note('');
-    var out = await sb.auth.signInWithOAuth({ provider: provider, options: { redirectTo: PAGE } });
+    var out = await sb.auth.signInWithOAuth({ provider: provider, options: { redirectTo: RETURN } });
     if (out.error) note(say(out.error), 'bad');
   }
 
   async function forgot() {
     var r = credentials($('auth-email').value, '', 'reset');
     if (r.error) { note('Enter your email above first.', 'bad'); return; }
-    var out = await sb.auth.resetPasswordForEmail(r.data.email, { redirectTo: PAGE });
+    var out = await sb.auth.resetPasswordForEmail(r.data.email, { redirectTo: RETURN });
     if (out.error) { note(say(out.error), 'bad'); return; }
     note('If that email has an account, a reset link is on its way.', 'ok');
   }

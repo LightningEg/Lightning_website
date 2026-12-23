@@ -114,8 +114,8 @@
     var chip = $('wallet');
     if (chip) chip.insertBefore(coin(), chip.firstChild);
     var earn = el('p', 'mkt-earn');
-    if (MAIN) add(earn, [link('topup.html', 'Top up your wallet'), link('stories.html', 'Share a story to earn Cotton')]);
-    else add(earn, [link('forgeeks-tasks.html', 'Earn Cotton with open tasks')]);
+    if (MAIN) add(earn, [link('topup', 'Top up your wallet'), link('stories', 'Share a story to earn Cotton')]);
+    else add(earn, [link('forgeeks-tasks', 'Earn Cotton with open tasks')]);
     wallet.appendChild(earn);
 
     // what a buyer gets, said once, beside the wallet
@@ -502,7 +502,7 @@
     } else if (it && it.owned && !it.equipped) {
       acts.appendChild(btn('mkt-trybar-buy', 'Equip', function (ev) { M().act('equip', it, ev.currentTarget); }));
     } else if (it && !ms.signedIn) {
-      var a = link(FG && FG.signInHref ? FG.signInHref() : (MAIN ? 'account.html' : 'forgeeks-account.html'), 'Sign in to buy');
+      var a = link(FG && FG.signInHref ? FG.signInHref() : (MAIN ? 'account' : 'forgeeks-account'), 'Sign in to buy');
       a.className = 'mkt-trybar-buy';
       acts.appendChild(a);
     }
@@ -618,7 +618,7 @@
       else if (it.owned) acts.appendChild(btn('btn ghost', 'Equip', function () { closeDetail(true); M().act('equip', it, trigger); }));
       else { var b = btn('btn ghost', '', function () { closeDetail(true); M().buy(it, trigger); }); add(b, [el('span', null, ui('Buy · ')), priced(it.price)]); acts.appendChild(b); }
     } else if (it && it.price > 0) {
-      var a = link(FG && FG.signInHref ? FG.signInHref() : 'account.html', 'Sign in to buy'); a.className = 'btn ghost'; acts.appendChild(a);
+      var a = link(FG && FG.signInHref ? FG.signInHref() : 'account', 'Sign in to buy'); a.className = 'btn ghost'; acts.appendChild(a);
     } else if (e.app && !e.item) acts.appendChild(el('span', 'mkt-feat-price', ui('Price not set yet')));
     acts.appendChild(btn('btn ghost', 'Close', function () { closeDetail(); }));
     $('mkt-detail').hidden = false;
@@ -676,8 +676,8 @@
     add(s, [el('p', 'mkt-short-need', 'You need ' + coinsWord(missing) + ' more' + (egp(missing) ? ', about ' + Math.max(1, egp(missing)) + ' EGP.' : '.')),
       el('p', 'mkt-short-how', MAIN ? 'Cotton come from wallet top-ups and from stories you share. Your score stays as it is.' : 'Cotton come from merged tasks and accepted feedback. Your score stays as it is.')]);
     var ways = el('div', 'mkt-short-ways');
-    if (MAIN) add(ways, [link('topup.html', 'Top up your wallet'), link('stories.html', 'Share a story')]);
-    else add(ways, [link('forgeeks-tasks.html', 'See open tasks')]);
+    if (MAIN) add(ways, [link('topup', 'Top up your wallet'), link('stories', 'Share a story')]);
+    else add(ways, [link('forgeeks-tasks', 'See open tasks')]);
     s.appendChild(ways);
   }
   function buyClosed() { var s = $('buy-short'); if (s) s.hidden = true; }
@@ -717,7 +717,7 @@
     var legend=el('p','mkt-sup-legend'); s.tiers.forEach(function(t){ legend.appendChild(el(t.owned?'b':'span',null,ui(t.name))); }); box.appendChild(legend); if(!MAIN) legend.textContent=legend.textContent.toLowerCase();
     box.appendChild(el('p','mkt-sup-found','Earned through money and contributions together.'));
     if(s.founding_owned) box.appendChild(el('p','mkt-sup-found','You are a Founding supporter: one of the first 100.'));
-    if(state.signedIn && next) { box.appendChild(link('topup.html','Top up')); box.appendChild(link('community.html','Contribute')); }
+    if(state.signedIn && next) { box.appendChild(link('topup','Top up')); box.appendChild(link('community','Contribute')); }
     box.hidden=false;
   }
   // Themes tab, last: supporters choose the next theme. Everyone sees the count.

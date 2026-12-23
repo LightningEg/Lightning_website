@@ -148,7 +148,7 @@
     var row = el('div', 'row');
     [['cart-ok', 'btn', 'buy everything'], ['cart-topup', 'btn ghost', 'top up Cotton'], ['cart-close', 'btn ghost', 'close']].forEach(function (x) {
       var b = x[0] === 'cart-topup' ? el('a', x[1], T(x[2])) : el('button', x[1], T(x[2]));
-      if (b.tagName === 'A') b.href = 'topup.html'; else b.type = 'button';
+      if (b.tagName === 'A') b.href = 'topup'; else b.type = 'button';
       b.id = x[0];
       row.appendChild(b);
     });

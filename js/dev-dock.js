@@ -5,7 +5,7 @@
   const home = 'index.html';
   try { sessionStorage.setItem('lightning-home', home); } catch (_) {}
 
-  document.querySelectorAll('[data-home-link]').forEach(link => { link.href = home; });
+  document.querySelectorAll('[data-home-link]').forEach(link => { link.href = './'; });
 
   // On lightningeg.com the tab is for testers only: open any page once with ?testing (remembered; ?testing=off hides it).
   // Previews and local copies always show it (README › Header and testing panel).
@@ -29,10 +29,10 @@
     <div class="dev-dock__panel" id="dev-dock-panel" role="dialog" aria-label="Testing tools" hidden>
       <div class="dev-dock__head"><p class="dev-dock__title">Testing tools</p><button class="dev-dock__close" type="button" aria-label="Close testing tools">×</button></div>
       <p class="dev-dock__label">This page</p>
-      <a class="dev-dock__release" href="versions.html#${encodeURIComponent(releaseId)}"><span>Release ID</span><b>${releaseId}</b></a>
+      <a class="dev-dock__release" href="versions#${encodeURIComponent(releaseId)}"><span>Release ID</span><b>${releaseId}</b></a>
       <p class="dev-dock__label">Feedback</p>
       ${hasUx ? '<button class="dev-dock__ux" type="button" data-ux-open>Submit UX Test <span data-ux-count>0</span></button>' : ''}
-      <a class="dev-dock__app-feedback" href="app-feedback.html">Submit app feedback</a>
+      <a class="dev-dock__app-feedback" href="app-feedback">Submit app feedback</a>
     </div>`;
   document.body.append(dock);
 

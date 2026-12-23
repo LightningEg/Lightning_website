@@ -86,7 +86,7 @@
     line.textContent = '';
     line.appendChild(doc.createTextNode('Cotton is paid when the pull request is merged, to the GitHub account linked on '));
     var a = el('a', null, 'your account page');
-    a.href = 'forgeeks-account.html';
+    a.href = 'forgeeks-account';
     line.appendChild(a);
     line.appendChild(doc.createTextNode('. '));
     var r = await FG.sb.from('github_links').select('github_login').eq('user_id', uid).is('unlinked_at', null).maybeSingle();

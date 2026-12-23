@@ -79,7 +79,7 @@ await test('httpsUrl keeps https links and drops everything else', () => {
 await test('helpers: initial, profile address, dates, issue address, tags', () => {
   assert.equal(S.initial(' ada'), 'A');
   assert.equal(S.initial(''), '?');
-  assert.equal(S.profileHref('Ada L & Co/é'), 'forgeeks-profile.html?u=Ada%20L%20%26%20Co%2F%C3%A9');
+  assert.equal(S.profileHref('Ada L & Co/é'), 'forgeeks-profile?u=Ada%20L%20%26%20Co%2F%C3%A9');
   assert.equal(S.num(1234567), '1,234,567');
   assert.equal(S.num('x'), '0');
   assert.equal(S.ymd('2026-10-20T10:00:00+00:00'), '2026-10-20');
@@ -121,7 +121,7 @@ await test('leaderboard: signed out, it asks for this month and shows ranked row
   assert.deepEqual(rows.map(r => r.querySelector('.rk').textContent), ['1', '1', '3']);
   assert.deepEqual(rows.map(r => r.querySelector('.nm').textContent), ['Ada', 'Bo & Co', 'Cy']);
   assert.deepEqual(rows.map(r => r.querySelector('.nm').getAttribute('href')),
-    ['forgeeks-profile.html?u=Ada', 'forgeeks-profile.html?u=Bo%20%26%20Co', 'forgeeks-profile.html?u=Cy']);
+    ['forgeeks-profile?u=Ada', 'forgeeks-profile?u=Bo%20%26%20Co', 'forgeeks-profile?u=Cy']);
   assert.equal(rows[0].querySelector('.sc').textContent, '1,450');
   assert.equal(rows[0].querySelector('.ct').textContent, '3');
   assert.equal(rows[1].querySelector('.ct').textContent, '1');
@@ -226,7 +226,7 @@ await test('leaderboard: empty state sends people to pick a task, and says which
   assert.equal(p.$('lb-list').hidden, true);
   assert.match(p.$('lb-empty-title').textContent, /this month/);
   const hrefs = [...p.$('lb-empty').querySelectorAll('a')].map(a => a.getAttribute('href'));
-  assert.deepEqual(hrefs, [TASKS, 'forgeeks-guide.html']);
+  assert.deepEqual(hrefs, [TASKS, 'forgeeks-guide']);
   assert.equal(p.$('lb-empty').querySelector('a').rel, 'noopener');
   await p.click('tab-all');
   assert.doesNotMatch(p.$('lb-empty-title').textContent, /this month/);
@@ -286,7 +286,7 @@ await test('leaderboard: member cards show banner, avatar, name, one-line bio, u
   assert.deepEqual([...a.querySelectorAll('.mc-tags li')].map(l => l.textContent), ['Neovim', 'Arch Linux', 'Python', 'SQL']);
   assert.equal(a.querySelector('.mc-sc').textContent, '1,450 score');
   assert.equal(a.querySelector('.mc-bio').textContent, 'I build budgets.');
-  assert.equal(a.querySelector('.mc-name a').getAttribute('href'), 'forgeeks-profile.html?u=Ada');
+  assert.equal(a.querySelector('.mc-name a').getAttribute('href'), 'forgeeks-profile?u=Ada');
   assert.equal(a.querySelector('.fg-banner').getAttribute('data-item'), 'banner-aurora');
   assert.equal(a.querySelector('.av').textContent, 'A');
   assert.equal(q.querySelector('.mc-sc'), null);
@@ -294,7 +294,7 @@ await test('leaderboard: member cards show banner, avatar, name, one-line bio, u
   assert.equal(q.querySelector('.mc-tags'), null);
   assert.deepEqual(plain(p.rpcs('member_directory').map(c => c.args)), [{ p_limit: 24, p_offset: 0 }]);
   assert.match(p.$('members').textContent, /account/);
-  assert.equal(p.$('members').querySelector('.lb-how a').getAttribute('href'), 'forgeeks-account.html');
+  assert.equal(p.$('members').querySelector('.lb-how a').getAttribute('href'), 'forgeeks-account');
   assert.equal(p.$('mem-more').hidden, true);
 });
 
@@ -433,7 +433,7 @@ await test('profile: nothing to show looks the same for missing, private and hid
   assert.equal(p.doc.querySelector('h1').textContent, 'There is no profile to show here.');
   assert.equal(p.doc.title, 'Profile · For Geeks · Lightning');
   assert.equal(p.$('pf-missing').hidden, false);
-  assert.equal(p.$('pf-missing').querySelector('a').getAttribute('href'), 'forgeeks-leaderboard.html');
+  assert.equal(p.$('pf-missing').querySelector('a').getAttribute('href'), 'forgeeks-leaderboard');
   assert.equal(p.$('pf-banner').hidden, true);
   assert.equal(p.$('pf-work-sec').hidden, true);
   assert.equal(p.$('pf-actions').hidden, true);
@@ -487,7 +487,7 @@ await test('profile: a signed-in visitor who is not the owner gets the report bu
 await test('profile: the owner gets the edit link, whatever the case of the address, and no report button', async () => {
   const p = await boot('profile', { rpc: pfRpc(), search: '?u=ADA', signedIn: true, me: { user_id: UID, display_name: 'ada', avatar_url: null } });
   assert.equal(p.$('pf-edit').hidden, false);
-  assert.equal(p.$('pf-edit').getAttribute('href'), 'forgeeks-account.html');
+  assert.equal(p.$('pf-edit').getAttribute('href'), 'forgeeks-account');
   assert.equal(p.$('pf-report').hidden, true);
 });
 

@@ -14,12 +14,12 @@ def build():
         if name=='leaderboard':
             main=main.replace('The people who <span class="hi">build Lightning.</span>','The people who build Lightning.')
             main=main.replace('Meet the <span class="hi">members.</span>','Meet the members.').replace('Want your name <span class="hi">here.</span>','Want your name here.')
-            main=main.replace('<span class="k">$</span> ','').replace('forgeeks-account.html','account.html').replace('forgeeks-guide.html','contribute.html')
+            main=main.replace('<span class="k">$</span> ','').replace('href="forgeeks-account','href="account').replace('href="forgeeks-guide','href="contribute')
             main=main.replace('</main>\n\n</main>','</main>')
         if name=='profile':
             main=re.sub(r'<span class="hi">(.*?)</span>',r'\1',main).replace('<span class="hi" id="pf-name">','<span id="pf-name">')
             main=main.replace('<div id="closing" aria-hidden="true"></div>','<section class="wrap pf-stories" data-story-strip data-by-profile data-limit="6" hidden><h2 class="com-h">Stories</h2><div class="story-grid" data-story-list></div></section><div id="closing" aria-hidden="true"></div>')
-        main=main.replace('forgeeks-leaderboard.html','leaderboard.html')
+        main=main.replace('href="forgeeks-leaderboard','href="leaderboard')
         # The banner a member equipped, drawn above the page heading (js/site-banner.js).
         if name=='account':
             main=main.replace('<div class="wrap">','<div class="wrap"><div class="fg-banner site-banner" data-banner-strip aria-hidden="true" hidden></div>',1)
@@ -30,7 +30,7 @@ def build():
             dialog=text[start:text.index('<script src=',start)]
             main=main.replace('Cosmetics you <span class="hi">earned.</span>','Make it your own.')
             main=re.sub(r'<p class="lede">.*?</p>','''<p class="lede">Themes and looks for your profile, this site and the app. Try anything on before you buy.</p>
-      <ol class="mk-steps" aria-label="How buying works"><li><b>1</b><span><a href="topup.html">Top up with InstaPay</a>, or earn Cotton with <a href="community.html">your work</a>.</span></li><li><b>2</b><span>Try it on. Nothing is charged.</span></li><li><b>3</b><span>Buy it once. It dresses the site and <a href="#app-guide">the app</a>.</span></li></ol>
+      <ol class="mk-steps" aria-label="How buying works"><li><b>1</b><span><a href="topup">Top up with InstaPay</a>, or earn Cotton with <a href="community">your work</a>.</span></li><li><b>2</b><span>Try it on. Nothing is charged.</span></li><li><b>3</b><span>Buy it once. It dresses the site and <a href="#app-guide">the app</a>.</span></li></ol>
       <nav class="mk-jump" aria-label="Categories"><a href="#h-themes">Themes</a><a href="#h-sets">Sets</a><a href="#h-banners">Banners</a><a href="#h-frames">Frames</a><a href="#h-names">Names</a><a href="#h-badges">Badges</a></nav>''',main,count=1,flags=re.S)
             main=main.replace('>themes</h2>','>Themes</h2>').replace('>banners</h2>','>Banners</h2>').replace('>free palette</h3>','>Free palette</h3>').replace('>frames</h2>','>Frames</h2>').replace('>badges</h2>','>Badges</h2>')
             main=main.replace('A strip across the top of your profile when it is visible. No text, no links.','A strip across the top of your profile and your account page. No text, no links.')
@@ -39,15 +39,15 @@ def build():
             main=re.sub(r'<p class="lede">.*?</p>','<p class="lede">Your profile, coin history and collection in one place. The same account works here and in For Geeks. Your financial data stays on your devices.</p>',main,count=1,flags=re.S)
         if name=='marketplace':
             main=main.replace('</main>','<section class="wrap mkt-terms" aria-label="Payments"><details><summary>Payments and refunds</summary><p>Top-ups and cosmetic purchases are final. No discretionary refunds are offered at this time. Required legal rights and manual review of duplicate transfers, incorrect payments or failed delivery remain available.</p><p>Copy your account email into the transfer note, then confirm the date, amount and InstaPay address you paid from. Cotton is added after the owner confirms the money arrived.</p></details></section></main>')
-        main=main.replace('forgeeks-account.html','account.html')
-        signin='<a class="btn ghost" id="mkt-signin" href="account.html" hidden>sign in to buy</a>'
+        main=main.replace('href="forgeeks-account','href="account')
+        signin='<a class="btn ghost" id="mkt-signin" href="account" hidden>sign in to buy</a>'
         if name=='marketplace':
-            main=main.replace(signin,signin+'<a class="btn ghost" id="mkt-collection" href="collection.html" hidden>your collection</a>')
+            main=main.replace(signin,signin+'<a class="btn ghost" id="mkt-collection" href="collection" hidden>your collection</a>')
         if name=='collection':
             main=re.sub(r'<section class="s mkt-guide".*?</section>','',main,flags=re.S)
             main=re.sub(r'<h1 id="h1">.*?</h1>','<h1 id="h1">Your collection.</h1>',main,count=1,flags=re.S)
-            main=re.sub(r'<p class="lede">.*?</p>','<p class="lede">Everything you own, in one place. Equip a look on this website, or press <b>Get app code</b> on a theme to unlock it in the Lightning app: one code per profile, and the profile’s other devices unlock by themselves. Looks you do not own yet are in <a href="marketplace.html">the marketplace</a>.</p>',main,count=1,flags=re.S)
-            main=main.replace(signin,'<a class="btn ghost" id="mkt-signin" href="account.html" hidden>sign in to see your collection</a><a class="btn ghost" href="marketplace.html">browse the marketplace</a>')
+            main=re.sub(r'<p class="lede">.*?</p>','<p class="lede">Everything you own, in one place. Equip a look on this website, or press <b>Get app code</b> on a theme to unlock it in the Lightning app: one code per profile, and the profile’s other devices unlock by themselves. Looks you do not own yet are in <a href="marketplace">the marketplace</a>.</p>',main,count=1,flags=re.S)
+            main=main.replace(signin,'<a class="btn ghost" id="mkt-signin" href="account" hidden>sign in to see your collection</a><a class="btn ghost" href="marketplace">browse the marketplace</a>')
             main=re.sub(r'<p class="fine">.*?</p>','<p class="fine" id="col-empty" hidden>You do not own a paid look yet. Free themes are always yours; paid ones appear here the moment you buy them.</p>',main,count=1,flags=re.S)
         scripts=['js/vendor/supabase-2.118.0.js','js/forgeeks-config.js','js/forgeeks-auth.js']
         if name=='account':scripts+=['js/forgeeks-account.js','js/forgeeks-account-rewards.js','js/forgeeks-account-data.js']
@@ -77,8 +77,8 @@ def build():
 <!-- Generated by tools/site_accounts.py; shared forms, auth and catalog. -->
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="robots" content="noindex,nofollow"><title>{title}</title><meta name="description" content="Your Lightning profile, collection and marketplace.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&amp;family=Manrope:wght@500;600;700;800&amp;display=swap">{head}
-<link rel="icon" href="assets/brand/lightning-app-icon.svg?v=20261003-1" type="image/svg+xml"><link rel="icon" href="assets/brand/lightning-icon-64.png?v=20261003-1" type="image/png" sizes="64x64"><link rel="apple-touch-icon" href="assets/brand/lightning-icon-180.png?v=20261003-1"><script src="js/theme.js"></script></head>
-<body data-account-page="account.html" data-main-store="true"{' data-collection="true"' if name=='collection' else ''}>{nav}{main}<div class="wrap"><footer></footer></div>{dialog}{tail}<script src="js/nav-menu.js"></script></body></html>'''
+<link rel="icon" href="assets/brand/lightning-app-icon.svg?v=20261003-1" type="image/svg+xml"><link rel="icon" href="assets/brand/lightning-icon-64.png?v=20261003-1" type="image/png" sizes="64x64"><link rel="apple-touch-icon" href="assets/brand/lightning-icon-180.png?v=20261003-1"><script src="js/theme.js?v=20261223-clean-1"></script></head>
+<body data-account-page="account.html" data-main-store="true"{' data-collection="true"' if name=='collection' else ''}>{nav}{main}<div class="wrap"><footer></footer></div>{dialog}{tail}<script src="js/nav-menu.js?v=20261223-clean-1"></script></body></html>'''
         (ROOT/(name+'.html')).write_text(page)
     js=(ROOT/'js/forgeeks.js').read_text()
     registry=re.search(r'var THEMES=(\[.*?\]);',js,re.S).group(1)
@@ -97,7 +97,7 @@ def connect_public_pages():
             return m[1]+inner+m[3]
         text=re.sub(r'(<nav class="d-links"[^>]*>)(.*?)(</nav>)',nav_links,text,count=1,flags=re.S)
         if 'class="site-account-slot"' not in text:
-            icon=f'<span class="site-account-slot"><a class="chip me" id="me" data-site-account href="{up}account.html" aria-label="'+('حسابك' if ar else 'Your account')+'"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 22v-3a8 8 0 0 1 16 0v3"/></svg></a></span>'
+            icon=f'<span class="site-account-slot"><a class="chip me" id="me" data-site-account href="{up}account" aria-label="'+('حسابك' if ar else 'Your account')+'"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 22v-3a8 8 0 0 1 16 0v3"/></svg></a></span>'
             text=re.sub(r'<a class="btn btn-primary nav-cta".*?</a>',lambda _:icon,text,count=1,flags=re.S)
         if 'data-account-page=' not in text:
             text=text.replace('<body','<body data-account-page="account.html"',1)
@@ -105,7 +105,7 @@ def connect_public_pages():
             tags=''
             if 'js/forgeeks-auth.js' not in text:
                 tags=''.join(f'<script src="{up}{s}" defer></script>' for s in ['js/vendor/supabase-2.118.0.js','js/forgeeks-config.js','js/forgeeks-auth.js'])
-            tags+=f'<script src="{up}js/site-membership.js" defer></script>'
+            tags+=f'<script src="{up}js/site-membership.js?v=20261223-clean-1" defer></script>'
             text=text.replace('</body>',tags+'\n</body>')
         if 'css/site-account.css' not in text:
             text=text.replace('</head>',f'<link rel="stylesheet" href="{up}css/site-account.css">\n</head>')
@@ -125,7 +125,7 @@ def connect_public_pages():
         text=re.sub(r'(?m)^[ \t]+$', '', text)
         p.write_text(text)
 
-NAV_ITEMS=[('community','Overview','community.html'),('stories','Stories','stories.html'),('leaderboard','Leaderboard','leaderboard.html'),('marketplace','Marketplace','marketplace.html'),('collection','Collection','collection.html'),('wallet','Wallet','topup.html'),('account','Account','account.html')]
+NAV_ITEMS=[('community','Overview','community'),('stories','Stories','stories'),('leaderboard','Leaderboard','leaderboard'),('marketplace','Marketplace','marketplace'),('collection','Collection','collection'),('wallet','Wallet','topup'),('account','Account','account')]
 def community_nav(active):
     links=''.join(f'<a href="{h}"'+(' aria-current="page"' if k==active else '')+f'>{t}</a>' for k,t,h in NAV_ITEMS)
     return f'<div class="com-bar"><div class="wrap"><nav class="com-nav" aria-label="Community">{links}</nav></div></div>'
@@ -150,13 +150,13 @@ STORIES_MAIN='''<main id="main"><section class="s acct-top"><div class="wrap">
 <label>Link to your post (LinkedIn or Reddit)<input name="url" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" required placeholder="Paste the link from the post’s Share button"></label>
 <label>Short excerpt (20 to 400 characters)<textarea name="line" rows="3" minlength="20" maxlength="400" required></textarea></label>
 <label class="chk"><input name="consent" type="checkbox" required><span>I agree to share my post under my public display name, and to the community rules.</span></label></div>
-<p class="com-lead">A public <a href="account.html">profile</a> is needed. Editing a listed post takes it down until it is reviewed again.</p>
+<p class="com-lead">A public <a href="account">profile</a> is needed. Editing a listed post takes it down until it is reviewed again.</p>
 <div class="row"><button class="btn" type="submit">Share for review</button><button class="btn ghost" id="story-new" type="button" hidden>Cancel the edit</button></div></form>
 <ul class="com-rules"><li>Coins reward the post, never likes, votes, comments or the link alone, and each post can be rewarded once.</li>
 <li>Up to 3 rewarded posts in any 30 days.</li>
 <li>Never include account numbers, balances you want private or anything identifying. Posts are personal experiences, not financial advice.</li></ul>
 <h3 class="com-h" id="story-mine-h" hidden>Your posts</h3><div id="story-mine"></div></section>
-<p class="com-lead"><a href="account.html">Sign in or manage your account</a></p>
+<p class="com-lead"><a href="account">Sign in or manage your account</a></p>
 <section class="acct" id="story-review" hidden><h2 class="com-h">Moderation queue</h2><p class="com-lead">Read the title, excerpt, author name and linked post, then approve, ask for a change or decline. Approve pays the reward set in the owner console once per post: Cotton are spendable, points raise the leaderboard.</p>
 <div id="story-queue"></div></section>
 </div><aside class="community-rules" aria-labelledby="community-rules-title"><h2 id="community-rules-title">Community rules</h2><p>Only general money-management experiences and educational tips are accepted.</p><p>Solicitation, advertising or offering financial services, and personalized financial or investment advice are prohibited. Violations will result in removal of the content and a ban from the community.</p><h3>External platforms</h3><p>Posts may link to third-party platforms. Lightning does not control those platforms and is not responsible for communications, transactions, services or other interactions conducted outside this website, subject to applicable law. Official checkout purchases remain governed by our payment terms.</p><p><a href="mailto:hello@lightningeg.com">Report a concern</a></p></aside></div></div></section></main>'''
@@ -175,7 +175,7 @@ def build_stories():
 STRIP='''<section class="d-section story-strip" data-story-strip data-limit="3" hidden aria-labelledby="strip-title"><div class="wrap">
 <p class="d-label">From the community</p><h2 id="strip-title">How people manage their money with Lightning, in their own words.</h2><p class="com-lead">Posts on LinkedIn and Reddit by Lightning users. They open on those sites.</p>
 <div class="story-grid" data-story-list></div><p data-story-empty hidden>No stories yet. Yours could be the first.</p>
-<p class="story-more"><a class="btn btn-secondary" href="stories.html">See all posts</a> <a class="btn btn-primary" href="stories.html#story-member">Share yours and earn coins</a></p></div></section>
+<p class="story-more"><a class="btn btn-secondary" href="stories">See all posts</a> <a class="btn btn-primary" href="stories#story-member">Share yours and earn coins</a></p></div></section>
 '''
 
 def build_guides():
@@ -186,7 +186,7 @@ def build_guides():
     for css in ['css/forgeeks-cosmetics.css','css/site-community.css']:
         if css not in text:text=text.replace('<link rel="stylesheet" href="css/motion.css',f'<link rel="stylesheet" href="{css}">\n<link rel="stylesheet" href="css/motion.css',1)
     if 'js/story-strip.js' not in text:
-        text=text.replace('<script src="js/site-membership.js','<script src="js/forgeeks-showcase.js" defer></script><script src="js/story-card.js" defer></script><script src="js/story-strip.js" defer></script><script src="js/site-membership.js',1)
+        text=text.replace('<script src="js/site-membership.js','<script src="js/forgeeks-showcase.js?v=20261223-clean-1" defer></script><script src="js/story-card.js" defer></script><script src="js/story-strip.js" defer></script><script src="js/site-membership.js',1)
     path.write_text(text)
 
 ANALYTICS='js/analytics.js?v=20261101-traffic-1'

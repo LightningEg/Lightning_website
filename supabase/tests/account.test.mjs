@@ -109,10 +109,14 @@ await test('safeNext allows explicit main-site and For Geeks routes, never an ac
   assert.equal(auth.safeNext('/forgeeks-profile.html?u=Ada%20L#work'), 'forgeeks-profile.html?u=Ada%20L#work');
   for (const bad of ['https://evil.test/forgeeks.html', '//evil.test/x', 'javascript:alert(1)', 'unknown.html', 'account.html', 'forgeeks-account.html',
     'forgeeks-account.html?next=x', 'forgeeks.html"><script>', 'forgeeks.html\nx', '', null, 42]) assert.equal(auth.safeNext(bad), null, String(bad));
-  assert.equal(auth.signInHref('/forgeeks-guide.html', '?a=1', '#rules'), 'forgeeks-account.html?next=forgeeks-guide.html%3Fa%3D1%23rules');
-  assert.equal(auth.signInHref('/forgeeks-account.html', '', ''), 'forgeeks-account.html');
+  assert.equal(auth.safeNext('forgeeks-roadmap'), 'forgeeks-roadmap');
+  assert.equal(auth.safeNext('/forgeeks-profile?u=Ada%20L#work'), 'forgeeks-profile?u=Ada%20L#work');
+  for (const bad of ['https://evil.test/forgeeks', 'unknown', 'account', 'forgeeks-account', 'forgeeks-account?next=x', 'forgeeks"><script>', 'forgeeks.htmlx', 'forgeeks/../admin']) assert.equal(auth.safeNext(bad), null, bad);
+  // the same page signs in to the same place, with or without .html in the address bar
+  for (const at of ['/forgeeks-guide', '/forgeeks-guide.html']) assert.equal(auth.signInHref(at, '?a=1', '#rules'), 'forgeeks-account?next=forgeeks-guide%3Fa%3D1%23rules');
+  assert.equal(auth.signInHref('/forgeeks-account', '', ''), 'forgeeks-account');
   assert.equal(auth.safeNext('marketplace.html'), 'marketplace.html');
-  assert.equal(auth.signInHref('/index.html', '', ''), 'forgeeks-account.html?next=index.html');
+  assert.equal(auth.signInHref('/index.html', '', ''), 'forgeeks-account?next=index');
   assert.equal(auth.initial(' ada'), 'A');
   assert.equal(auth.initial(''), '?');
 });
@@ -263,6 +267,17 @@ await test('page: sign up without a session tells you to check your inbox; Googl
   assert.match(p.$('acct-msg').textContent, /reset link/);
 });
 
+await test('page: at the address without .html, emails and Google still come back to the exact address Supabase allows', async () => {
+  const p = await boot(() => ({ data: null, error: null }), 'https://lightningeg.com/forgeeks-account');
+  await p.fire('INITIAL_SESSION', null);
+  await p.click('auth-google');
+  assert.equal(p.calls.find(c => c.fn === 'signInWithOAuth').a.options.redirectTo, 'https://lightningeg.com/forgeeks-account.html');
+  await p.click('auth-switch');
+  p.set('auth-email', 'new@example.test'); p.set('auth-password', 'longenough1');
+  await p.submit('auth-form');
+  assert.equal(p.calls.find(c => c.fn === 'signUp').a.options.emailRedirectTo, 'https://lightningeg.com/forgeeks-account.html');
+});
+
 await test('page: signed in loads only the member own rows and fills the forms', async () => {
   const p = await boot(account());
   await p.fire('INITIAL_SESSION', session);
@@ -392,7 +407,7 @@ await test('top bar: signed out the chip is a sign-in link; signed in it is an a
   let me = p.$('me');
   assert.equal(me.tagName, 'A');
   assert.equal(me.textContent, 'sign in');
-  assert.equal(me.getAttribute('href'), 'forgeeks-account.html');
+  assert.equal(me.getAttribute('href'), 'forgeeks-account');
   await p.fire('SIGNED_IN', session); await tick(30);
   me = p.$('me');
   const btn = me.querySelector('button.me');
@@ -411,15 +426,15 @@ await test('top bar: signed out the chip is a sign-in link; signed in it is an a
   profile.dispatchEvent(new p.w.MouseEvent('click', { bubbles: true }));
   assert.equal(profile.getAttribute('aria-expanded'), 'true');
   assert.deepEqual(rows().map(i => i.textContent), ['profile', 'my profile', 'settings', 'market', 'community', 'sign out']);
-  assert.equal(rows()[1].getAttribute('href'), 'forgeeks-profile.html?u=geek-1a2b3c4d');
-  assert.equal(rows()[2].getAttribute('href'), 'forgeeks-account.html');
+  assert.equal(rows()[1].getAttribute('href'), 'forgeeks-profile?u=geek-1a2b3c4d');
+  assert.equal(rows()[2].getAttribute('href'), 'forgeeks-account');
   market.dispatchEvent(new p.w.MouseEvent('click', { bubbles: true }));
   assert.equal(profile.getAttribute('aria-expanded'), 'false', 'one group open at a time');
   assert.deepEqual(rows().map(i => i.textContent), ['profile', 'market', 'market', 'top up wallet', 'community', 'sign out']);
   community.focus();
   menu.dispatchEvent(new p.w.KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
   assert.equal(community.getAttribute('aria-expanded'), 'true');
-  const tasks = menu.querySelector('a[href="forgeeks-tasks.html"]');
+  const tasks = menu.querySelector('a[href="forgeeks-tasks"]');
   assert.equal(tasks.textContent, 'tasks');
   tasks.focus();
   menu.dispatchEvent(new p.w.KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }));
@@ -539,7 +554,7 @@ await test('owner account menu keeps the resolved profile and links to the main 
  const profile=account();const p=await boot(q=>q.op==='rpc'&&q.name==='is_admin'?{data:true,error:null}:profile(q));
  await p.fire('INITIAL_SESSION',session);await tick(30);
  assert.equal(p.$('me').querySelector('.me-name').textContent,'geek-1a2b3c4d');
- assert.ok(p.$('me-menu').querySelector('a[href="admin.html"]'));
+ assert.ok(p.$('me-menu').querySelector('a[href="admin"]'));
  await p.fire('SIGNED_OUT',null);assert.equal(p.$('me').tagName,'A');
 });
 

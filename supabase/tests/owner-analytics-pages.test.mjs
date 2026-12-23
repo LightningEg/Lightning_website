@@ -113,7 +113,7 @@ await test('no page views yet reads as nothing to show, not as an error', async 
 await test('the page code writes no markup, and the old key flow is gone', async () => {
   const js = read('js/owner-decisions.js');
   assert.doesNotMatch(js, /innerHTML|insertAdjacentHTML|script\.google\.com|readKey|ANALYTICS_READ_KEY/);
-  assert.match(read('analytics/dashboard.html'), /admin\.html#analytics/);
+  assert.match(read('analytics/dashboard.html'), /admin#analytics/);
 });
 
 

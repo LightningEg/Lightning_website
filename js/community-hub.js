@@ -16,7 +16,7 @@
     li.appendChild(el('span', 'hb-rk', String(r.rank || i + 1)));
     var who = el('div', 'hb-who');
     var name = el('a', 'hb-name', r.display_name || '');
-    name.href = window.FGShow ? window.FGShow.profileHref(r.display_name) : 'leaderboard.html';
+    name.href = window.FGShow ? window.FGShow.profileHref(r.display_name) : 'leaderboard';
     who.appendChild(name);
     var meta = el('p', 'hb-meta');
     var login = typeof r.github_login === 'string' && /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/.test(r.github_login) ? r.github_login : null;
@@ -59,6 +59,6 @@
     });
   }).catch(function () {
     status.textContent = 'The leaderboard did not load. ';
-    var a = el('a', '', 'Open it'); a.href = 'leaderboard.html'; status.appendChild(a);
+    var a = el('a', '', 'Open it'); a.href = 'leaderboard'; status.appendChild(a);
   });
 })();
