@@ -15,6 +15,9 @@ sets every row's state from the registry. English pages only: Arabic pages carry
 import json, re, shutil, sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from links import clean  # noqa: E402
+
 spec = json.load(open(sys.argv[1]))
 reg_path = Path("version-registry.json"); reg = json.loads(reg_path.read_text())
 rels = reg["releases"]
@@ -71,6 +74,6 @@ def fix(m):
              else '<span class="version-state">Current</span>')
     return re.sub(r'<(span|a) class="version-state"[^>]*>[^<]*</(span|a)>', state, m.group(0))
 v = re.sub(r'<article class="card version-row" id="(UX-[^"]+)">.*?</article>', fix, v)
-Path("versions.html").write_text(v, encoding="utf-8")
+Path("versions.html").write_text(clean(v), encoding="utf-8")
 reg_path.write_text(json.dumps(reg, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 for o, n, nm, _ in done: print(o, "->", n, nm)

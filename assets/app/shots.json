@@ -1,53 +1,52 @@
 {
  "about": "Which folder under assets/app/ holds each screen the live pages show. Edit here, then: python tools/shots.py apply. See tools/shots.py.",
  "folders": {
-  "en": "mohab-year-2026-12-22",
-  "ar": "ar-2026-12-22"
+  "en": "mohab-year-2026-12-23",
+  "ar": "ar-2026-12-23"
  },
  "shots": {
   "dendera-spending": {
-   "en": "themes-2026-12-05",
-   "ar": "themes-2026-12-05"
+   "en": "themes-2026-12-23",
+   "ar": "themes-2026-12-23"
   },
   "dendera-night-budget": {
-   "en": "themes-2026-12-05",
-   "ar": "themes-2026-12-05"
+   "en": "themes-2026-12-23",
+   "ar": "themes-2026-12-23"
   },
   "papyrus-overview": {
-   "en": "themes-2026-12-05",
-   "ar": "themes-2026-12-05"
+   "en": "themes-2026-12-23",
+   "ar": "themes-2026-12-23"
   },
   "phone-import": {
-   "en": "mohab-year-2026-11-20",
    "ar": "ar-2026-11-20"
   },
   "christmas-overview": {
-   "en": "themes-2026-12-05",
-   "ar": "themes-2026-12-05"
+   "en": "themes-2026-12-23",
+   "ar": "themes-2026-12-23"
   },
   "christmas-night-overview": {
-   "en": "themes-2026-12-05",
-   "ar": "themes-2026-12-05"
+   "en": "themes-2026-12-23",
+   "ar": "themes-2026-12-23"
   },
   "phone-christmas": {
-   "en": "themes-2026-12-05",
-   "ar": "themes-2026-12-05"
+   "en": "themes-2026-12-23",
+   "ar": "themes-2026-12-23"
   },
   "phone-christmas-night": {
-   "en": "themes-2026-12-05",
-   "ar": "themes-2026-12-05"
+   "en": "themes-2026-12-23",
+   "ar": "themes-2026-12-23"
   },
   "phone-dendera": {
-   "en": "themes-2026-12-05",
-   "ar": "themes-2026-12-05"
+   "en": "themes-2026-12-23",
+   "ar": "themes-2026-12-23"
   },
   "phone-dendera-night": {
-   "en": "themes-2026-12-05",
-   "ar": "themes-2026-12-05"
+   "en": "themes-2026-12-23",
+   "ar": "themes-2026-12-23"
   },
   "phone-papyrus": {
-   "en": "themes-2026-12-05",
-   "ar": "themes-2026-12-05"
+   "en": "themes-2026-12-23",
+   "ar": "themes-2026-12-23"
   }
  },
  "pages": {}
