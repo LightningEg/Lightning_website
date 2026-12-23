@@ -230,28 +230,19 @@ S.tail={el:$('#tail'),build(b){const o=this.s=[],nx=Math.round(b.w/(b.w>700?11:7
     if(s.k){oy=b.y+b.h-costNow*this.ny*g;or=1.5*sm(.06,.1,costNow)*sm(-.01,.03,s.x/this.nx-this.front);return}
     const l=s.c===3?1:sm(0,.09,this.front-(s.x+.5)/this.nx-s.q*.035-s.y/this.ny*.05);
     oy=b.y+b.h-(s.y+.5)*g;or=g*(mix(.09,.42,l)+.09*Math.sin(l*Math.PI)+.02*l*Math.sin(t*1.6+s.x*.35+s.y*.5))}};
-/* a year of saved hours: half is yours to keep, half goes into making the next tool. Large dots are kept, small ones spent,
-   and the white line is one tool on its own. The year fills in from its first day once, when you arrive. */
-let year=[],yearTop=100,sweep=calm.matches?1:0,sweeping=0;
-const sum=k=>k.reduce((a,b)=>a+b,0),growN=$('#growN'),kept=()=>{const n=String(Math.round(sweep?sum(year[Math.round(sweep*364)])/2:0));if(growN.textContent!==n)growN.textContent=n};
-function save(){const m=+$('#mins').value,H=+$('#hrs').value,k=[0],born=[0];let bank=0,pass=0;year=[];
-  for(let d=1;d<=365;d++){for(let i=0;i<k.length;i++)k[i]+=m/60;bank+=k.length*m/120;if(bank>=H){bank-=H;k.push(0);born.push(d)}year.push(k.slice());if(!pass&&sum(k)/2>d*m/60)pass=d}
-  const all=sum(k),one=m*365/60,n=Math.round,c=k.length,put=(q,v)=>{const e=$(q);if(e.textContent!==v)e.textContent=v};yearTop=Math.max(90,all*1.08);S.grow.late=true;
-  put('#growH',ar?`${m===10?'عشر':m} ${m>10?'دقيقة':'دقايق'} في اليوم يعني ${n(one)} ساعة في السنة.`:`${m===10?'Ten':m} minutes a day is ${n(one)} hours a year.`);
-  put('#growT',ar?`ساعة تفضل لك في سنة، من ${c===1?'أداة واحدة':c===2?'أداتين':c+(c>10?' أداة':' أدوات')}`:`hours to keep in a year, from ${c===1?'one tool':c+' tools'}`);
-  const mo=Math.ceil(pass/365*12);put('#pays',ar?(pass?`من الشهر ${mo} بيفضل لك أكتر من أداة واحدة لوحدها.`:'في سنة واحدة، أداة لوحدها بتسيب لك وقت أكتر.'):(pass?`From month ${mo} you keep more than one tool alone would give you.`:'Within one year, one tool alone leaves you with more.'));
-  growN.style.minWidth=`calc(${String(n(all/2)).length} * (1ch - .07em))`;kept();
-  put('#minsO',m+(ar?(m>10?' دقيقة':' دقايق'):' min'));put('#hrsO',H+(ar?(H>10?' ساعة':' ساعات'):' h'));
-  $('#grow').innerHTML=born.slice(0,4).map((d,i)=>i&&born[i]-born[i-1]<60||d>320?'':`<span class="t" style="inset-inline-start:${d/365*100}%">${ar?'أداة':'Tool'} ${i+1}</span>`).join('')}
-S.grow={el:$('#grow'),build(b){const o=this.s=[],nx=this.nx=b.w>560?60:42,g=this.g=b.w/nx,ny=this.ny=Math.floor((b.h-34)/g);this.late=true;
-    for(let x=0;x<nx;x++)for(let y=0;y<ny;y++)o.push({x,y,c:(x+y)%3,z:.05,to:.05});for(let x=0;x<nx;x++)o.push({k:1,x:x+.5,c:3})},
-  step(ease){if(this.late){this.late=false;for(const s of this.s)if(!s.k){const d=year[Math.min(364,Math.floor((s.x+.9)/this.nx*365))],half=sum(d)/2;let h=(s.y+.5)/this.ny*yearTop,i=0,q=0;
-        s.to=.05;if((s.x+.5)/this.nx>sweep||h>=half*2)continue;s.to=h<half?.43:.17;if(h>=half)h-=half;while(i<d.length-1&&q+d[i]/2<h)q+=d[i++]/2;s.c=i%3}}
-    for(const s of this.s)if(!s.k)s.z+=(s.to-s.z)*ease},
-  put(j,t){const s=this.s[j],b=this.b,g=this.g,X=(s.k?s.x:s.x+.5)*g;ox=ar?b.x+b.w-X:b.x+X;
-    if(s.k){oy=b.y+b.h-Math.min(1,s.x/this.nx*$mins*365/60/yearTop)*this.ny*g;or=g*.27;return}
-    oy=b.y+b.h-(s.y+.5)*g;or=g*(s.z+(s.z>.3?.02*Math.sin(t*1.6-s.x*.3+s.y*.2):0))}};
-let $mins=10;
+/* One tool, one year: a dot is a day. The first ones pay back the MAKE hours it took, the rest are yours to keep.
+   The year fills in day by day once, when you arrive, and the figure counts the hours kept. */
+const MAKE=10,growN=$('#growN');let daily=10,sweep=calm.matches?1:0,sweeping=0;
+const kept=()=>{const n=String(Math.max(0,Math.round(sweep*365*daily/60-MAKE)));if(growN.textContent!==n)growN.textContent=n};
+function save(){const m=daily=+$('#mins').value,one=Math.round(m*365/60),owed=Math.ceil(MAKE*60/m),put=(q,v)=>{const e=$(q);if(e.textContent!==v)e.textContent=v};S.grow.late=true;
+  put('#growH',ar?`${m===10?'عشر':m===5?'خمس':m} ${m>10?'دقيقة':'دقايق'} في اليوم يعني ${one} ساعة في السنة.`:`${m===10?'Ten':m===5?'Five':m} minutes a day is ${one} hours a year.`);
+  put('#owed',ar?`${owed} يوم بيرجّعوا وقت عملها`:`${owed} days pay back the making`);put('#yours',ar?`${365-owed} يوم ليك إنت`:`${365-owed} days are yours`);
+  put('#minsO',m+(ar?(m>10?' دقيقة':' دقايق'):' min'));growN.style.minWidth=`calc(${String(one-MAKE).length} * (1ch - .07em))`;kept()}
+S.grow={el:$('#grow'),build(b){const o=this.s=[];let nx=Math.ceil(Math.sqrt(365*b.w/b.h));while(Math.ceil(365/nx)*b.w/nx>b.h||365%nx<nx*.3)nx++;this.nx=nx;this.g=b.w/nx;this.late=true; // the largest dots that fit the box, without a last row of one or two
+    for(let d=0;d<365;d++)o.push({d,x:d%nx,y:Math.floor(d/nx),c:2,z:.07,to:.07})},
+  step(ease){if(this.late){this.late=false;const owed=Math.ceil(MAKE*60/daily);for(const s of this.s){s.to=s.d<sweep*365?.42:.07;s.c=s.d<owed?1:2}}
+    for(const s of this.s)s.z+=(s.to-s.z)*ease},
+  put(j,t){const s=this.s[j],b=this.b,g=this.g,X=(s.x+.5)*g;ox=ar?b.x+b.w-X:b.x+X;oy=b.y+(s.y+.5)*g;or=g*(s.z+(s.z>.3?.018*Math.sin(t*1.6-s.x*.3+s.y*.4):0))}};
 /* the visitor's own tool: a word they type, in dots, in their colour and their movement */
 const mine={name:'Walk more',c:0,m:0};
 S.own={el:$('#own'),build(b){const o=this.s=[],nx=this.nx=b.w>560?Math.floor(Math.sqrt((N-40)*b.w/b.h)):58,g=this.g=b.w/nx,ny=this.ny=Math.max(8,Math.floor(b.h/g));
@@ -274,7 +265,7 @@ const behind=(list,x,y,fly)=>{let f=1;for(const b of list){const d=Math.max(b.l-
 let docH=0,words=[];
 function layLib(){const top=scrollY;docH=document.documentElement.scrollHeight;
   for(const k of LIB){const q=S[k],b=box(q.el);if(b.w<10)return;b.y+=top;const size=b.w+'x'+b.h;q.at=b;if(k==='cover'||size===q.size)continue;q.size=size;q.build(b);q.map=hand(q.s)}
-  words=inked($$('#tools .t :is(h1,h2,h3,p,label,output,dt,dd,strong),#tools .ends span,#tools .fig span,#tools .pays,#tools .fine,#grow span,#cover .c-text>*'),top);
+  words=inked($$('#tools .t :is(h1,h2,h3,p,label,output,dt,dd,strong),#tools .ends span,#tools .fig span,#tools .key span,#tools .fine,#cover .c-text>*'),top);
   const e=$('#mine');if(e){const g=S.tail.g,d=Math.max(12,g*1.5);e.style.cssText=`--d:${d}px;--out:${(g-d)/2}px;bottom:${(S.tail.end-.5)*g-d/2}px`}}
 
 /* The library, one frame. The canvas scrolls with the page, so the drawings cannot slip from the words when a frame is late;
@@ -408,7 +399,9 @@ function frame(ms){requestAnimationFrame(frame);
   ptr.sx+=(ptr.tx-ptr.sx)*.06;
   if(view==='tools')return library(dt,t);
   open+=(1-open)*(calm.matches?1:1-Math.exp(-dt*3.4));if(open>.999)open=1;
-  if(playing){auto+=dt*(document.documentElement.scrollHeight-H)/72;scrollTo(0,auto);if(auto>=document.documentElement.scrollHeight-H)stop()}
+  if(playing){speed+=(pace(auto)-speed)*(1-Math.exp(-dt*3));auto+=dt*speed;scrollTo(0,auto);if(auto>=document.documentElement.scrollHeight-H)stop()}
+  /* one play button at a time: the large one on the first screen, the one in the bar after it */
+  const first=!playing&&scrollY<H*.6;if(first!==atStart){atStart=first;document.documentElement.classList.toggle('start',first)}
   /* where are we */
   sy+=(scrollY-sy)*(calm.matches?1:1-Math.exp(-dt*7));
   let k=0,g=0;{while(k<8&&sy>=tops[k+1][0])k++;const[a,h]=tops[k];const loc=sy-a,pin=h-H;
@@ -458,11 +451,14 @@ function frame(ms){requestAnimationFrame(frame);
 let rateOn=null,rateW=0;
 
 /* ---- play ---- */
-let playing=false,auto=0;const play=$('#play')||stub();
+let playing=false,auto=0,speed=0,atStart=null;const play=$('#play')||stub(),watch=$('#watch');
+/* seconds each chapter holds still, long enough to read its words; between chapters a screen passes in PASS seconds. About a minute and a half in all, as the button says */
+const HOLD=[1,8,9.5,9.5,9.5,17,9,16,1],PASS=1.9,pace=y=>{let k=0;while(k<8&&y>=tops[k+1][0])k++;const pin=tops[k][1]-H;return y<tops[k][0]+pin?pin/HOLD[k]:H/PASS};
 function stop(){if(!playing)return;playing=false;play.setAttribute('aria-pressed',false);play.lastElementChild.textContent=L('Play the story')}
-play.onclick=()=>{if(playing)return stop();playing=true;const end=document.documentElement.scrollHeight-H;auto=scrollY>=end-4?0:scrollY;play.setAttribute('aria-pressed',true);play.lastElementChild.textContent=L('Pause')};
+play.onclick=()=>{if(playing)return stop();playing=true;speed=0;const end=document.documentElement.scrollHeight-H;auto=scrollY>=end-4?0:scrollY;play.setAttribute('aria-pressed',true);play.lastElementChild.textContent=L('Pause')};
 for(const e of['wheel','touchmove'])addEventListener(e,stop,{passive:true});
-addEventListener('keydown',e=>{if(/^(Arrow|Page|Home|End| )/.test(e.key)&&e.target!==play)stop()});
+if(watch)watch.onclick=e=>{play.click();if(!e.detail)setTimeout(()=>play.focus({preventScroll:true}),400)};
+addEventListener('keydown',e=>{if(/^(Arrow|Page|Home|End| )/.test(e.key)&&e.target!==play&&e.target!==watch)stop()});
 
 
 /* ---- the library page ---- */
@@ -473,7 +469,7 @@ if(view==='tools'){
   let shown=calm.matches,t0=0;const drop=n=>{if(shown)return;t0||=n;const k=cl((n-t0-500)/3400);cost.value=100*mix(k,ss(k),.7);setCost();if(k<1)requestAnimationFrame(drop);else{shown=true;cost.step=1}};
   if(shown){cost.value=100;setCost();costNow=costTo}else{cost.step='any';setCost();requestAnimationFrame(drop)}
   cost.oninput=()=>{shown=true;cost.step=1;setCost()};
-  const redo=()=>{$mins=+$('#mins').value;save()};redo();$('#mins').oninput=$('#hrs').oninput=()=>{sweep=1;redo()};
+  save();$('#mins').oninput=()=>{sweep=1;save()};
   const nm=$('#nm');mine.name=nm.value;nm.oninput=()=>{mine.name=nm.value;S.own.word()};
   const pick=(id,list,key,draw)=>{const p=$(id);p.innerHTML=list.map((n,i)=>`<button type="button" aria-pressed="${i===mine[key]}">${draw(n)}</button>`).join('');[...p.children].forEach((b,i)=>b.onclick=()=>{mine[key]=i;[...p.children].forEach((x,n)=>x.setAttribute('aria-pressed',n===i))})};
   pick('#sw',[['red','#ec2f14'],['blue','#2a35e0'],['amber','#e68a00'],['ink','#17131f']],'c',n=>`<i style="background:${n[1]}"></i><span class="sr">${n[0]}</span>`);
