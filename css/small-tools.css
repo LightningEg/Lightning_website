@@ -1,4 +1,4 @@
-/* Other Tools and Align: their own section, apart from css/landing.css. Used by other-tools.html, align.html and their Arabic pages. */
+/* Small Tools and Align: their own section, apart from css/landing.css. Used by small-tools.html, align.html and their Arabic pages. */
 @font-face{font-family:"Readex Pro";src:url('../assets/fonts/ReadexPro-Arabic.woff2') format('woff2');font-style:normal;font-weight:160 700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
 /* "only": phone browsers in night mode would repaint the words and the logo and leave the drawings as they are */
 :root{color-scheme:only light;--bg:#ffc21a;--ink:#17131f;--f:"Space Grotesk",system-ui,"Segoe UI",sans-serif}
@@ -12,7 +12,7 @@ a{color:inherit}
 :focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:6px}
 #ground{position:fixed;inset:0;z-index:0;pointer-events:none;clip-path:circle(0)}
 #dots{position:fixed;top:0;left:0;z-index:1;pointer-events:none}
-.library #dots{position:absolute;will-change:transform}/* it scrolls with the page: js/other-tools.js, library() */
+.library #dots{position:absolute;will-change:transform}/* it scrolls with the page: js/small-tools.js, library() */
 
 .bar{position:fixed;z-index:5;inset:0 0 auto;display:flex;align-items:center;gap:20px;height:64px;padding:0 max(20px,4vw)}
 .bar a{text-decoration:none;font-weight:500;font-size:16px}

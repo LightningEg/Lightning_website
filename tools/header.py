@@ -5,10 +5,10 @@
 
 The top bar is shared site chrome (like the footer), so it is generated, not edited by hand. It replaces
 each page's <nav class="d-links"> and the Download button in .d-bar-end. Six links, then one button:
-Home · Features · Community · Marketplace · For Geeks · Other Tools, and Download free (README › Header).
+Home · Features · Community · Marketplace · For Geeks · Small Tools, and Download free (README › Header).
 For Geeks is English only (guideline D02), so the Arabic bar links the English page with lang="en".
 The Community and Marketplace pages are English only for now, so Arabic pages link the English ones.
-Archive snapshots, the guideline, For Geeks (tools/geeks_shell.py), Other Tools (tools/other_tools.py) and redirects are left alone.
+Archive snapshots, the guideline, For Geeks (tools/geeks_shell.py), Small Tools (tools/small_tools.py) and redirects are left alone.
 """
 import re
 import sys
@@ -23,7 +23,7 @@ LINKS = [
     ("community", "community.html", "Community", "المجتمع", True),
     ("market", "marketplace.html", "Marketplace", "المتجر", True),
     ("geeks", "forgeeks.html", "For Geeks", None, False),
-    ("tools", "other-tools.html", "Other Tools", "أدوات تانية", True),
+    ("tools", "small-tools.html", "Small Tools", "أدوات صغيرة", True),
 ]
 COMMUNITY = {"community.html", "stories.html", "leaderboard.html", "collection.html", "topup.html", "profile.html", "account.html"}
 MARKET = {"marketplace.html"}
