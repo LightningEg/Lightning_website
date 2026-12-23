@@ -5,7 +5,7 @@
 // only; good and bad keep their colours.
 // Load in <head> without defer so the right theme is set before the first paint.
 /* an old link or bookmark that ends in .html still opens; the address bar shows it without (tools/links.py) */
-if (/(^|\.)lightningeg\.com$/.test(location.hostname) && /\.html$/.test(location.pathname)) history.replaceState(history.state, '', location.pathname.replace(/(index)?\.html$/, '') + location.search + location.hash);
+if (/(^|\.)lightningeg\.com$/.test(location.hostname) && /\.html$/.test(location.pathname)) history.replaceState(history.state, '', location.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '') + location.search + location.hash);
 (() => {
   const KEY = 'lightning-theme';
   const root = document.documentElement;

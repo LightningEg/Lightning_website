@@ -1,0 +1,29 @@
+/* Comparison pages (tools/comparisons.py, plan item 8Z): a scorecard of Low, Medium and High with a line of evidence.
+   Guideline tokens only. A rating is a word plus a three-step meter; it is never coloured good or bad (A16). */
+.cmp-table-wrap{overflow-x:auto}
+.cmp-table{width:100%;border-collapse:collapse;font-size:15px}
+.cmp-table th,.cmp-table td{padding:14px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+.cmp-table thead th{color:var(--ink2);font-weight:700;white-space:nowrap}
+.cmp-table tbody th{font-weight:700;color:var(--ink);min-width:150px}
+.cmp-rate{display:inline-flex;align-items:center;gap:8px;font-weight:800;color:var(--ink);white-space:nowrap}
+.cmp-meter{display:inline-flex;gap:3px}
+.cmp-meter i{display:block;width:16px;height:6px;border-radius:99px;background:var(--track)}
+.cmp-meter i.on{background:var(--nile)}
+.cmp-note{display:block;margin-top:6px;color:var(--ink2);font-size:14px;font-weight:500;white-space:normal}
+.cmp-src{margin:14px 0 0;color:var(--muted);font-size:13px}
+.cmp-two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cmp-two ul{margin:0;padding-inline-start:20px;color:var(--ink2)}
+.cmp-two li{margin:6px 0}
+@media (max-width:760px){.cmp-two{grid-template-columns:1fr}}
+/* Pill ratings, always a table (owner, 2026-11-15) */
+.cmp-all .cmp-rate{display:inline-block;padding:4px 12px;border-radius:99px;border:1px solid var(--line);font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.cmp-all .cmp-rate[data-rating="High"]{background:var(--nile);border-color:var(--nile);color:#fff}
+.cmp-all .cmp-rate[data-rating="Low"]{color:var(--muted);font-weight:700}
+.cmp-all td,.cmp-all th{vertical-align:middle}
+/* One table on the home page (tools/comparisons.py): Lightning plus four kinds of tool. */
+.cmp-all{min-width:640px;font-size:14px}
+.cmp-all th,.cmp-all td{min-width:100px}
+.cmp-all tbody th{min-width:130px}
+.cmp-all .cmp-us{background:var(--wash,rgba(0,0,0,.03))}
+.cmp-all .cmp-pick th,.cmp-all .cmp-pick td{border-bottom:0}
+

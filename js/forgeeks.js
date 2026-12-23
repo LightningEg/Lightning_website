@@ -2,7 +2,7 @@
 (function(){
   'use strict';
   /* an old link or bookmark that ends in .html still opens; the address bar shows it without (tools/links.py) */
-  if (/(^|\.)lightningeg\.com$/.test(location.hostname) && /\.html$/.test(location.pathname)) history.replaceState(history.state, '', location.pathname.replace(/(index)?\.html$/, '') + location.search + location.hash);
+  if (/(^|\.)lightningeg\.com$/.test(location.hostname) && /\.html$/.test(location.pathname)) history.replaceState(history.state, '', location.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '') + location.search + location.hash);
   // Keep links to the former home-page contribution section working: the steps now live on the contribute page.
   if(/\/forgeeks(\.html)?$/.test(location.pathname) && location.hash==='#build'){
     location.replace('forgeeks-guide#path');

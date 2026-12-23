@@ -79,6 +79,8 @@ terms.html          Terms of Service (2026-11-10): the same article layout and r
 css/footer.css       the site footer (Contact Us, then brand and links): self-contained tokens, light and dark, English and Arabic
 tools/footer.py     writes the footer into every page from one source: contact details, links and words in one place (the community chat row links Discord; the WhatsApp group was removed 2026-12-05). Run `python tools/footer.py` after changing them (`--check` lists pages that are out of date). Its Explore column ends with Contribute, and the Arabic one links the Arabic Contribute page. The footer is shared site chrome, so a footer change needs no new release IDs
 tools/release.py    archives pages and gives them new release IDs before you change them (see Version identity and archive)
+tools/links.py      takes .html out of every link; --check lists what is left (see Addresses)
+tools/serve.py      shows the site locally the way GitHub Pages does
 tools/site_check.py checks links, JSON-LD, snapshots, the Version Archive against the registry, and title and description lengths; run it before every push
 analytics/          goatcounter_daily.py (sends GoatCounter's totals to the private receiver) insights.js and rules.js (the owner console's Analytics tabs run them in the browser) and dashboard.html (a redirect to the console). No data files: nothing analytical is committed
 reports/            dated audits with evidence; reports/README.md is the catalogue
@@ -118,11 +120,15 @@ Account and marketplace are available as main-site surfaces at `account.html`, `
 
 ## Run it locally
 
-Open `index.html` in a browser, or serve the folder:
+```
+python tools/serve.py
+```
 
-```
-python -m http.server 8000
-```
+It shows the site the way GitHub Pages does: `/features` opens `features.html`. Opening a file directly, or `python -m http.server`, shows a page but its links to other pages don't work.
+
+## Addresses
+
+**No address ends in `.html` (owner, 2026-12-23).** GitHub Pages serves `features.html` at `/features`, so links, canonicals, hreflang, `sitemap.xml` and `llms.txt` all say `/features`; the files keep their names. `python tools/links.py` takes `.html` out of any link, the page generators pass their output through it, and `tools/site_check.py` fails when one comes back. Old `.html` addresses still open, and the address bar drops the ending on arrival (`js/theme.js`). Two places keep `.html` on purpose, because something outside this repository compares them letter by letter: the sign-in return address (Supabase's allow list, `js/forgeeks-account.js`) and the story bonus link (the database rule, `js/story-moderation.js`). `archive/` is frozen and keeps its old links.
 
 ## Publish with GitHub Pages
 
