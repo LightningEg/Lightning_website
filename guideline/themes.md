@@ -4,7 +4,7 @@ A theme is something a member buys **once** that dresses **every surface Lightni
 
 A theme is built from **parts**. Each part is a compartment, such as buttons, cards or the header. A part may change only the colours listed for it below, and every theme fills the parts the same way. That is what lets a new theme ship without breaking a page, and lets someone change one part (say, buttons) across every theme at once.
 
-This file sits beside the four guideline documents and is copied to both repositories, like `brand-voice.md`. Change both copies in the same session.
+This is the website's own copy: it decides how a theme looks on the main site and on For Geeks. The app keeps its own in its repository, which decides the app's side; the two need not match. The table of what is on sale states the store, so check it against the live catalogue.
 
 ## 1. What is on sale now
 
