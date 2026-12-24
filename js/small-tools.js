@@ -495,5 +495,8 @@ count('#nm','input','tool-renamed');count('#cost','input','cost-moved');count('#
     const h=b&&!b.hidden?b.offsetHeight:0;if(h!==up){up=h;root.setProperty('--lift',h+'px');if(h)root.setProperty('--rest',h+'px');lay()}};
   new MutationObserver(see).observe(document.body,{childList:true});addEventListener('resize',see)}
 document.fonts?.ready.then(()=>{if(view==='tools')S.own.word();lay()});
+/* everything is placed around the captions, so lay out again whenever a caption's size changes. Some phone browsers let the
+   screen heights move with their bars, by too little for the resize above: the last answer then sat on its caption */
+if(view==='align'){const o=new ResizeObserver(lay);for(const e of $$('#affirmations .cap,#affirmations .cap>*'))o.observe(e)}
 requestAnimationFrame(frame);
 }
