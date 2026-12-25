@@ -1,24 +1,36 @@
 {
- "version": "2.5.0",
+ "version": "3.1.0",
  "source": "The release notes of the app repository (RELEASES.md), shortened to what a person would notice. English is the source; the Arabic beside it is written in Egyptian Arabic.",
  "items": [
   {
-   "en_title": "Add an Expense Faster.",
-   "en": "On the phone, type the amount on a number pad, write it in one line with Smart entry, or say it.",
-   "ar_title": "سجّل مصروفك أسرع.",
-   "ar": "على الموبايل، اكتب المبلغ على لوحة أرقام، أو اكتب المصروف في سطر واحد بالإدخال الذكي، أو قوله بصوتك."
+   "en_title": "A New Look.",
+   "en": "Each page on the phone and PC gives one answer at the top, with the details under it.",
+   "ar_title": "شكل جديد.",
+   "ar": "كل صفحة على الموبايل والكمبيوتر بتديك إجابة واحدة فوق، والتفاصيل تحتها."
   },
   {
-   "en_title": "Voice Entry That Answers.",
-   "en": "Lightning shows when the microphone is ready, Stop ends the recording so you can review the expense, and you can try again if it stalls.",
-   "ar_title": "إدخال بالصوت بيرد عليك.",
-   "ar": "لايتنينج بيوريك إمتى المايك جاهز، وزرار الإيقاف بينهي التسجيل عشان تراجع المصروف، ولو وقف في النص تقدر تجرّب تاني."
+   "en_title": "One To Do List.",
+   "en": "Everything that needs you is in one list, with the same count on every screen.",
+   "ar_title": "قايمة واحدة للي مستنيك.",
+   "ar": "كل حاجة محتاجاك في قايمة واحدة، بنفس العدد على كل الشاشات."
   },
   {
-   "en_title": "Cleaner Bank SMS.",
-   "en": "Verification codes, offers and more approval prompts are skipped, repeated alerts stay separate, and an unclear amount is yours to correct before it is saved.",
-   "ar_title": "رسايل بنك أنضف.",
-   "ar": "أكواد التحقق والعروض وطلبات الموافقة بتتساب، والرسايل المتكررة بتفضل منفصلة، ولو المبلغ مش واضح بتصلّحه إنت قبل ما يتحفظ."
+   "en_title": "A Better Microphone.",
+   "en": "It waits through your pauses, understands days like “2 days ago” and corrections like “150, no, 200”, and shows your words as you speak.",
+   "ar_title": "ميكروفون أحسن.",
+   "ar": "بيستناك لو سكت شوية، وبيفهم «من يومين» وتصحيح زي «١٥٠، لأ ٢٠٠»، وبيعرض كلامك وانت بتتكلم."
+  },
+  {
+   "en_title": "Money Paid Back.",
+   "en": "Link what work, a friend or a shop pays you back, and it comes off the month you spent it.",
+   "ar_title": "الفلوس اللي بترجعلك.",
+   "ar": "اربط اللي الشغل أو صاحبك أو المحل بيرجّعهولك، ويتخصم من الشهر اللي صرفته فيه."
+  },
+  {
+   "en_title": "Delete Your Data.",
+   "en": "Delete from Settings, with 30 days to change your mind, or for good with your password.",
+   "ar_title": "امسح بياناتك.",
+   "ar": "امسح من الإعدادات، ومعاك ٣٠ يوم ترجع في كلامك، أو امسح نهائي بكلمة السر."
   }
  ]
 }

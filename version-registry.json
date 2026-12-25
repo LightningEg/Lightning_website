@@ -4360,8 +4360,8 @@
       "id": "UX-2026.12.05.25",
       "name": "Sample Profiles · The app is published",
       "page": "sample-profiles.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.05.25.html"
     },
     {
       "id": "UX-2026.12.05.26",
@@ -5207,8 +5207,8 @@
       "id": "UX-2026.12.22.25",
       "name": "Downloads · Lightning 2.5.0",
       "page": "current-status.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.22.25.html"
     },
     {
       "id": "UX-2026.12.22.26",
@@ -5228,15 +5228,15 @@
       "id": "UX-2026.12.22.28",
       "name": "Release log · Lightning 2.5.0",
       "page": "release-log.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.22.28.html"
     },
     {
       "id": "UX-2026.12.22.29",
       "name": "App feedback · Lightning 2.5.0",
       "page": "app-feedback.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.22.29.html"
     },
     {
       "id": "UX-2026.12.22.30",
@@ -5368,8 +5368,8 @@
       "id": "UX-2026.12.23.18",
       "name": "Personal Finance App Features for Egypt · App screens of 23 December",
       "page": "features.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.23.18.html"
     },
     {
       "id": "UX-2026.12.23.19",
@@ -5473,8 +5473,8 @@
       "id": "UX-2026.12.25.07",
       "name": "Home · Button by device",
       "page": "index.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.25.07.html"
     },
     {
       "id": "UX-2026.12.25.08",
@@ -5493,6 +5493,55 @@
     {
       "id": "UX-2026.12.25.10",
       "name": "Version Archive · Salary calculator decimals",
+      "page": "versions.html",
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.25.10.html"
+    },
+    {
+      "id": "UX-2026.12.25.11",
+      "name": "Downloads · Lightning 3.1.0",
+      "page": "current-status.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.25.12",
+      "name": "Home · Lightning 3.1.0",
+      "page": "index.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.25.13",
+      "name": "Release Log · Lightning 3.1.0",
+      "page": "release-log.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.25.14",
+      "name": "Features · Lightning 3.1.0",
+      "page": "features.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.25.15",
+      "name": "Sample profiles · Lightning 3.1.0",
+      "page": "sample-profiles.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.25.16",
+      "name": "App feedback · Lightning 3.1.0",
+      "page": "app-feedback.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.25.17",
+      "name": "Version Archive · Lightning 3.1.0",
       "page": "versions.html",
       "status": "current",
       "archive_url": null
