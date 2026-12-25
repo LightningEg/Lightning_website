@@ -5459,12 +5459,26 @@
       "id": "UX-2026.12.25.05",
       "name": "Home · One store button",
       "page": "index.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.25.05.html"
     },
     {
       "id": "UX-2026.12.25.06",
       "name": "Version Archive · Home store button",
+      "page": "versions.html",
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.25.06.html"
+    },
+    {
+      "id": "UX-2026.12.25.07",
+      "name": "Home · Button by device",
+      "page": "index.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.25.08",
+      "name": "Version Archive · Home button by device",
       "page": "versions.html",
       "status": "current",
       "archive_url": null
