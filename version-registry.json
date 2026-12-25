@@ -4773,8 +4773,8 @@
       "id": "UX-2026.12.06.51",
       "name": "Readability pass",
       "page": "privacy.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.06.51.html"
     },
     {
       "id": "UX-2026.12.06.52",
@@ -5437,6 +5437,20 @@
     {
       "id": "UX-2026.12.25.02",
       "name": "Version Archive · Google Play install step",
+      "page": "versions.html",
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.25.02.html"
+    },
+    {
+      "id": "UX-2026.12.25.03",
+      "name": "Privacy Notice · Version 7, the microphone",
+      "page": "privacy.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.25.04",
+      "name": "Version Archive · Privacy Notice version 7",
       "page": "versions.html",
       "status": "current",
       "archive_url": null
