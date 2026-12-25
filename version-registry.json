@@ -5382,8 +5382,8 @@
       "id": "UX-2026.12.23.20",
       "name": "Lightning · App screens of 23 December",
       "page": "index.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.23.20.html"
     },
     {
       "id": "UX-2026.12.23.21",
@@ -5423,6 +5423,20 @@
     {
       "id": "UX-2026.12.23.26",
       "name": "Version Archive · App screens of 23 December",
+      "page": "versions.html",
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.23.26.html"
+    },
+    {
+      "id": "UX-2026.12.25.01",
+      "name": "Home · Android installs from Google Play",
+      "page": "index.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.25.02",
+      "name": "Version Archive · Google Play install step",
       "page": "versions.html",
       "status": "current",
       "archive_url": null
