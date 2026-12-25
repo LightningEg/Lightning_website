@@ -44,9 +44,18 @@ def calc(gross, year):
 SALARIES = [500, 2500, 2700, 3000, 5000, 7500, 8000, 10000, 12500, 15000, 16700, 19300, 20000, 25000, 30000,
             45000, 50000, 55000, 60000, 65000, 70000, 75000, 80000, 100000, 150000, 250000]
 
+# What a person may type, and the salary it means.
+TYPED = {"15000.5": 15001, "15,000": 15000, "١٥٠٠٠٫٥": 15001, "١٥٬٠٠٠": 15000, "١٥٬٠٠٠٫٢٥": 15000, "": 0, "abc": 0}
+
 
 def check():
     errors = []
+    js = ("const c=require('./js/salary-calc.js');console.log(JSON.stringify("
+          + json.dumps(list(TYPED)) + ".map(c.parse)));")
+    read = json.loads(subprocess.run(["node", "-e", js], capture_output=True, text=True, check=True).stdout)
+    for (typed, want), have in zip(TYPED.items(), read):
+        if have != want:
+            errors.append(f"js/salary-calc.js: {typed!r} is read as {have}, not {want}")
     js = ("const c=require('./js/salary-calc.js');const out={};for(const y of [2025,2026,2027])for(const g of "
           + json.dumps(SALARIES) + ")out[y+':'+g]=c.calc(g,y);console.log(JSON.stringify(out));")
     got = json.loads(subprocess.run(["node", "-e", js], capture_output=True, text=True, check=True).stdout)

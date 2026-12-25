@@ -5403,8 +5403,8 @@
       "id": "UX-2026.12.23.23",
       "name": "Net Salary After Tax in Egypt · App screens of 23 December",
       "page": "net-salary-calculator.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.23.23.html"
     },
     {
       "id": "UX-2026.12.23.24",
@@ -5479,6 +5479,20 @@
     {
       "id": "UX-2026.12.25.08",
       "name": "Version Archive · Home button by device",
+      "page": "versions.html",
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.25.08.html"
+    },
+    {
+      "id": "UX-2026.12.25.09",
+      "name": "Net salary calculator · Arabic decimal mark",
+      "page": "net-salary-calculator.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.25.10",
+      "name": "Version Archive · Salary calculator decimals",
       "page": "versions.html",
       "status": "current",
       "archive_url": null
