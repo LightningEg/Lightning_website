@@ -39,7 +39,14 @@
     return { gross: gross, year: year, insurance: insR, tax: taxR, net: gross - insR - taxR, rules: r };
   }
 
-  var api = { RULES: RULES, calc: calc };
+  // What was typed, in either kind of digits: "٬" and "," group thousands, "٫" and "." mark the decimals.
+  function parse(s) {
+    s = String(s).replace(/[٠-٩]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); }).replace(/٫/g, ".").replace(/[^0-9.]/g, "");
+    var v = Math.round(parseFloat(s));
+    return isFinite(v) && v > 0 ? Math.min(v, 10000000) : 0;
+  }
+
+  var api = { RULES: RULES, calc: calc, parse: parse };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
   if (typeof document === "undefined") return;
 
@@ -77,11 +84,6 @@
   var seg = root.querySelectorAll("[data-year]");
   var year = new Date() >= new Date(2027, 0, 1) ? 2027 : 2026;
 
-  function parse(s) {
-    s = String(s).replace(/[٠-٩]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); }).replace(/[^0-9.]/g, "");
-    var v = Math.round(parseFloat(s));
-    return isFinite(v) && v > 0 ? Math.min(v, 10000000) : 0;
-  }
   function set(name, text) {
     document.querySelectorAll('[data-out="' + name + '"]').forEach(function (el) { el.textContent = text; });
   }
