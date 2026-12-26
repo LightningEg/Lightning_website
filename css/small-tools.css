@@ -197,6 +197,7 @@ input[type=range]::-moz-range-thumb{width:32px;height:32px;border-radius:50%;bac
 [dir=rtl] .ask h1{line-height:1.25;font-size:clamp(34px,5vw,80px)}
 [dir=rtl] .says q b{line-height:1.45}
 [dir=rtl] #labels>*{left:auto;right:0}
+#labels>.mid{translate:-50% 0;text-align:center}[dir=rtl] #labels>.mid{translate:50% 0}
 [dir=rtl] input[type=range]{direction:rtl}
 @media(min-width:900px){[dir=rtl] .s-tail .ctl{grid-template-columns:auto minmax(120px,1fr) minmax(0,20em)}}
 @media(prefers-reduced-motion:no-preference){.library{scroll-behavior:smooth}}
