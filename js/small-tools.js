@@ -313,7 +313,8 @@ function measure(){W=innerWidth;H=innerHeight;D=Math.min(devicePixelRatio||1,2);
   const under=$('#get h2')?.offsetTop||H,eh=Math.max(90,Math.min(fh,(under-80)/1.75));R.end=wide?R.face:{x:R.face.x,y:72+eh*.92,h:eh}; // on phones the last figure ends above its words
 
   const bs=Math.min(w/3.2,h*.6);R.big={x:x+bs/2+(wide?0:4),step:(w-bs)/2,y:y+h*.46,s:bs,dy:wide?-bs*.3:0};
-  const s=Math.min(h/3.9,w*.2),r=Math.min(h/6*.3,24),bw=Math.min(w*.2,150),top=y+(wide?0:18),hh=h-(wide?0:18);
+  const r=Math.min(h/6*.3,24),bw=Math.min(w*.2,150),top=y+(wide?0:18),hh=h-(wide?0:18);
+  const s=Math.min(h/3.9,w*.2,wide?Infinity:hh/3-22); // on a short phone the tiles give way, so each name fits under its own
   R.web={t:x+s/2,s,ty:c=>top+hh*(c+.5)/3,v1:x+w*.76,v2:x+w*.53,vy:v=>top+hh*(v+.5)/6,r,gap:hh/6,h:x+w-bw/2,bw,hy:i=>top+hh*[1,3,7.4][i]/9,line:wide?1.55:1.15};
   const z4=S.stack.base(4),u=Math.min(w*(wide?.62:.58)/(G*1.74),h/(G+z4+3));R.iso={x:x+u*G*.9,y:y+h/2+u*z4/2+(wide?0:8),u};
   const lab=wide?130:92,dx=Math.min((w-lab)/5,h/6*1.05);R.rate={x:x+lab+dx/2,y:y+h/12,dx,dy:h/6,r:Math.min(dx,h/6)*.4,lab:x};
@@ -339,14 +340,14 @@ const stub=()=>{const e=document.createElement('div');e.innerHTML='<i></i><span>
 const tag=(html,when,at,cls='')=>{const e=document.createElement('div');e.className=cls;labels.append(e);tags.push({e,when,at,html});if(html)e.innerHTML=html()};
 const show=k=>()=>near[k]||0;
 TENETS.forEach(([n,d],c)=>{
-  tag(()=>L(n)+`<small>${L(d)}</small>`,()=>show('tenets')()*(wide?1:0),()=>[R.big.x+c*R.big.step-R.big.s/2,R.big.y+R.big.dy*(c-1)+R.big.s/2+14]);
-  tag(()=>L(n),()=>show('tenets')()*(wide?0:1),()=>[R.big.x+c*R.big.step-R.big.s/2,R.big.y+R.big.s/2+12]);
-  tag(()=>L(n),()=>Math.max(show('vitals')(),show('habits')()),()=>[R.web.t-R.web.s/2,R.web.ty(c)+R.web.s/2+(wide?8:4)])});
+  tag(()=>L(n)+`<small>${L(d)}</small>`,()=>show('tenets')()*(wide?1:0),()=>[R.big.x+c*R.big.step,R.big.y+R.big.dy*(c-1)+R.big.s/2+14],'mid');
+  tag(()=>L(n),()=>show('tenets')()*(wide?0:1),()=>[R.big.x+c*R.big.step,R.big.y+R.big.s/2+12],'mid');
+  tag(()=>L(n),()=>Math.max(show('vitals')(),show('habits')()),()=>[R.web.t,R.web.ty(c)+R.web.s/2+(wide?8:4)],'mid')});
 VITALS.forEach(([n],v)=>{
   tag(()=>L(n),()=>show('vitals')()*(.35+.65*S.vitals.hit(v,prog.vitals)),()=>[R.web.v1+R.web.r+10,R.web.vy(v)-9]);
-  tag(()=>L(n),show('habits'),()=>[R.web.v2-(wide?35:28),R.web.vy(v)-R.web.r-(wide?22:18)]);
+  tag(()=>L(n),show('habits'),()=>[R.web.v2,R.web.vy(v)-R.web.r-(wide?22:18)],'mid');
   tag(()=>L(n),show('rate'),()=>[R.rate.lab,R.rate.y+v*R.rate.dy-10])});
-HABITS.forEach(([n],h)=>tag(()=>L(n),()=>show('habits')()*sm(.12+h*.05,.25+h*.05,prog.habits),()=>[R.web.h-R.web.bw/2,R.web.hy(h)+R.web.bw*2/15+(wide?8:5)]));
+HABITS.forEach(([n],h)=>tag(()=>L(n),()=>show('habits')()*sm(.12+h*.05,.25+h*.05,prog.habits),()=>[R.web.h,R.web.hy(h)+R.web.bw*2/15+(wide?8:5)],'mid'));
 [['After you wake up','you already do this'],...HABITS.map(h=>[h[0],h[1]])].forEach(([n,m],k)=>
   tag(()=>L(n)+`<small>${typeof m==='number'?m+' '+L('min'):L(m)}</small>`,()=>show('stack')()*(k?sm(.7,1,S.stack.land(k,prog.stack)):1),()=>[R.iso.x+G*.95*R.iso.u,R.iso.y-(S.stack.base(k)+SLAB[k].n/2)*R.iso.u-(k?wide?20:18:wide?4:0)]));
 tag(()=>L('45 minutes, one start'),()=>show('stack')()*sm(.8,.9,prog.stack),()=>[R.iso.x-G*.6*R.iso.u,R.iso.y-(S.stack.base(4)+G*.5+3)*R.iso.u]);
