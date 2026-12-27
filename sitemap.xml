@@ -413,28 +413,4 @@
     <xhtml:link rel="alternate" hreflang="ar-EG" href="https://lightningeg.com/ar/marketplace" />
     <lastmod>2026-11-09</lastmod>
   </url>
-  <url>
-    <loc>https://lightningeg.com/small-tools</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://lightningeg.com/small-tools" />
-    <xhtml:link rel="alternate" hreflang="ar-EG" href="https://lightningeg.com/ar/small-tools" />
-    <lastmod>2026-12-23</lastmod>
-  </url>
-  <url>
-    <loc>https://lightningeg.com/ar/small-tools</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://lightningeg.com/small-tools" />
-    <xhtml:link rel="alternate" hreflang="ar-EG" href="https://lightningeg.com/ar/small-tools" />
-    <lastmod>2026-12-23</lastmod>
-  </url>
-  <url>
-    <loc>https://lightningeg.com/align</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://lightningeg.com/align" />
-    <xhtml:link rel="alternate" hreflang="ar-EG" href="https://lightningeg.com/ar/align" />
-    <lastmod>2026-12-23</lastmod>
-  </url>
-  <url>
-    <loc>https://lightningeg.com/ar/align</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://lightningeg.com/align" />
-    <xhtml:link rel="alternate" hreflang="ar-EG" href="https://lightningeg.com/ar/align" />
-    <lastmod>2026-12-23</lastmod>
-  </url>
 </urlset>
