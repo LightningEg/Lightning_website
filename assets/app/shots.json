@@ -1,52 +1,49 @@
 {
  "about": "Which folder under assets/app/ holds each screen the live pages show. Edit here, then: python tools/shots.py apply. See tools/shots.py.",
  "folders": {
-  "en": "mohab-year-2026-12-23",
-  "ar": "ar-2026-12-23"
+  "en": "mohab-year-2026-12-27",
+  "ar": "ar-2026-12-27"
  },
  "shots": {
-  "dendera-spending": {
-   "en": "themes-2026-12-23",
-   "ar": "themes-2026-12-23"
-  },
-  "dendera-night-budget": {
-   "en": "themes-2026-12-23",
-   "ar": "themes-2026-12-23"
-  },
-  "papyrus-overview": {
-   "en": "themes-2026-12-23",
-   "ar": "themes-2026-12-23"
-  },
-  "phone-import": {
-   "ar": "ar-2026-11-20"
+  "christmas-night-overview": {
+   "en": "themes-2026-12-27",
+   "ar": "themes-2026-12-27"
   },
   "christmas-overview": {
-   "en": "themes-2026-12-23",
-   "ar": "themes-2026-12-23"
+   "en": "themes-2026-12-27",
+   "ar": "themes-2026-12-27"
   },
-  "christmas-night-overview": {
-   "en": "themes-2026-12-23",
-   "ar": "themes-2026-12-23"
+  "dendera-night-budget": {
+   "en": "themes-2026-12-27",
+   "ar": "themes-2026-12-27"
+  },
+  "dendera-spending": {
+   "en": "themes-2026-12-27",
+   "ar": "themes-2026-12-27"
+  },
+  "papyrus-overview": {
+   "en": "themes-2026-12-27",
+   "ar": "themes-2026-12-27"
   },
   "phone-christmas": {
-   "en": "themes-2026-12-23",
-   "ar": "themes-2026-12-23"
+   "en": "themes-2026-12-27",
+   "ar": "themes-2026-12-27"
   },
   "phone-christmas-night": {
-   "en": "themes-2026-12-23",
-   "ar": "themes-2026-12-23"
+   "en": "themes-2026-12-27",
+   "ar": "themes-2026-12-27"
   },
   "phone-dendera": {
-   "en": "themes-2026-12-23",
-   "ar": "themes-2026-12-23"
+   "en": "themes-2026-12-27",
+   "ar": "themes-2026-12-27"
   },
   "phone-dendera-night": {
-   "en": "themes-2026-12-23",
-   "ar": "themes-2026-12-23"
+   "en": "themes-2026-12-27",
+   "ar": "themes-2026-12-27"
   },
   "phone-papyrus": {
-   "en": "themes-2026-12-23",
-   "ar": "themes-2026-12-23"
+   "en": "themes-2026-12-27",
+   "ar": "themes-2026-12-27"
   }
  },
  "pages": {}
