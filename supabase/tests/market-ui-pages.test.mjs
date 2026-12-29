@@ -189,7 +189,7 @@ await test('main: no second block of app themes; shipped themes carry an On PC a
   const guide = p.$('app-guide').closest('section');
   assert.equal(guide.querySelectorAll('ol li').length, 3);
   assert.match(guide.textContent, /Get app code/);
-  assert.match(guide.textContent, /Settings › Appearance/);
+  assert.match(guide.textContent, /Settings › Theme/);
   assert.match(guide.textContent, /other devices unlock by themselves/);
   assert.doesNotMatch(guide.textContent, /not available in 1\.5\.0/);
   assert.ok(guide.querySelector('a[href="current-status#app-themes"]'), 'a Downloads link');

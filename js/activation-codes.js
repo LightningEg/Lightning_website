@@ -26,7 +26,7 @@
    const copy=make('button','Copy code');copy.type='button';copy.className='btn';copy.onclick=async()=>{try{await navigator.clipboard.writeText(input.value);status.textContent='Copied.';}catch{input.focus();input.select();status.textContent='Press Ctrl+C or long-press to copy.';}};
    const close=make('button','Close');close.type='button';close.className='btn';close.onclick=shut;
    const d=open('Unlock in Lightning',
-    make('p','In Lightning, open Settings, then Appearance, then Unlock a theme you bought, and paste this code while connected to the internet. It works once and expires in ten minutes.'),
+    make('p','In Lightning, open Settings, then Theme, then Unlock a theme you bought, and paste this code while connected to the internet. It works once and expires in ten minutes.'),
     make('p','One code unlocks the theme for one profile. Do this once: that profile’s other devices unlock by themselves, with no code. Another profile of yours gets its own code here, free, up to 5 profiles.'),
     input,copy,close,status);
    d.addEventListener('close',()=>{input.value='';});
