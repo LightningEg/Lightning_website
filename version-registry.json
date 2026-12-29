@@ -5758,13 +5758,27 @@
     },
     {
       "id": "UX-2026.12.29.07",
+      "name": "Privacy · Google’s phone backup",
+      "page": "privacy.html",
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.29.07.html"
+    },
+    {
+      "id": "UX-2026.12.29.08",
+      "name": "Version Archive · Privacy Notice version 8",
+      "page": "versions.html",
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.29.08.html"
+    },
+    {
+      "id": "UX-2026.12.29.09",
       "name": "Lightning · Files you take out",
       "page": "privacy.html",
       "status": "current",
       "archive_url": null
     },
     {
-      "id": "UX-2026.12.29.08",
+      "id": "UX-2026.12.29.10",
       "name": "Version Archive · Files you take out",
       "page": "versions.html",
       "status": "current",
