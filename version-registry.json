@@ -5718,36 +5718,36 @@
       "id": "UX-2026.12.29.01",
       "name": "Downloads · Lightning 3.2.0",
       "page": "current-status.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.29.01.html"
     },
     {
       "id": "UX-2026.12.29.02",
       "name": "Home · Lightning 3.2.0",
       "page": "index.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.29.02.html"
     },
     {
       "id": "UX-2026.12.29.03",
       "name": "Release Log · Lightning 3.2.0",
       "page": "release-log.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.29.03.html"
     },
     {
       "id": "UX-2026.12.29.04",
       "name": "Features · Lightning 3.2.0",
       "page": "features.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.29.04.html"
     },
     {
       "id": "UX-2026.12.29.05",
       "name": "App feedback · Lightning 3.2.0",
       "page": "app-feedback.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.29.05.html"
     },
     {
       "id": "UX-2026.12.29.06",
@@ -5780,6 +5780,48 @@
     {
       "id": "UX-2026.12.29.10",
       "name": "Version Archive · Files you take out",
+      "page": "versions.html",
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.29.10.html"
+    },
+    {
+      "id": "UX-2026.12.29.11",
+      "name": "Downloads · Lightning 3.3.0",
+      "page": "current-status.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.29.12",
+      "name": "Home · Lightning 3.3.0",
+      "page": "index.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.29.13",
+      "name": "Release Log · Lightning 3.3.0",
+      "page": "release-log.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.29.14",
+      "name": "Features · Lightning 3.3.0",
+      "page": "features.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.29.15",
+      "name": "App feedback · Lightning 3.3.0",
+      "page": "app-feedback.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.29.16",
+      "name": "Version Archive · Lightning 3.3.0",
       "page": "versions.html",
       "status": "current",
       "archive_url": null

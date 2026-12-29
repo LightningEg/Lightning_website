@@ -1,42 +1,42 @@
 {
- "version": "3.2.0",
+ "version": "3.3.0",
  "source": "The release notes of the app repository (RELEASES.md), shortened to what a person would notice. English is the source; the Arabic beside it is written in Egyptian Arabic.",
  "items": [
   {
-   "en_title": "A Budget That Sets Itself.",
-   "en": "Set it once from your usual spending, a share of your income or a fixed amount. You can still change one month, or one category.",
-   "ar_title": "ميزانية بتتظبط لوحدها.",
-   "ar": "حددها مرة واحدة على قد صرفك المعتاد، أو نسبة من دخلك، أو مبلغ ثابت. وتقدر تغيّر شهر واحد أو فئة واحدة."
+   "en_title": "The Same Number, One Tap.",
+   "en": "Connect your PC to your phone without typing: both show the same number, and you tap Yes on the phone.",
+   "ar_title": "نفس الرقم ودوسة واحدة.",
+   "ar": "اربط الكمبيوتر بالموبايل من غير ما تكتب حاجة: الاتنين بيعرضوا نفس الرقم، وإنت تدوس أيوه على الموبايل."
   },
   {
-   "en_title": "Everyday Money And Bills Apart.",
-   "en": "Spending shows them side by side, so rent no longer hides everything else.",
-   "ar_title": "مصروف كل يوم لوحده، والفواتير لوحدها.",
-   "ar": "الإنفاق بيعرض الاتنين منفصلين، فالإيجار مبقاش يغطي على الباقي."
+   "en_title": "Four Numbers You Pick.",
+   "en": "Forgot your password? Your four numbers let you choose a new one, on your own device. There is no long key to write down.",
+   "ar_title": "أربع أرقام من اختيارك.",
+   "ar": "نسيت كلمة السر؟ الأربع أرقام بتوعك بيخلّوك تختار واحدة جديدة، على جهازك إنت. من غير مفتاح طويل تكتبه."
   },
   {
-   "en_title": "Why Your Investments Changed.",
-   "en": "A page of charts shows why you gained or lost this month, and which investments did it.",
-   "ar_title": "استثماراتك اتغيرت ليه.",
-   "ar": "صفحة رسوم بتوريك كسبت أو خسرت ليه الشهر ده، وأنهي استثمار السبب."
+   "en_title": "A Copy In Your Google Backup.",
+   "en": "On Android, your phone’s own Google backup keeps a locked copy that neither Google nor Lightning can read. A switch in Backups turns it off.",
+   "ar_title": "نسخة في نسخة جوجل بتاعتك.",
+   "ar": "على أندرويد، نسخة جوجل بتاعة موبايلك بتشيل نسخة مقفولة لا جوجل ولا لايتنينج يقدروا يقروها. وتقدر تقفلها من النسخ الاحتياطي."
   },
   {
-   "en_title": "How Much To Move, Level By Level.",
-   "en": "Target allocation shows one amount for each risk level, and you choose whether to sell or only add new money.",
-   "ar_title": "تنقل كام لكل مستوى.",
-   "ar": "توزيعك المستهدف بيوريك مبلغ واحد لكل مستوى مخاطرة، وإنت تختار تبيع ولا تضيف فلوس جديدة بس."
+   "en_title": "One Button Back.",
+   "en": "If an update or a damaged file ever stops your records from opening, one button returns you to your last good copy.",
+   "ar_title": "زرار واحد يرجّعك.",
+   "ar": "لو تحديث أو ملف تالف منع حساباتك تفتح، زرار واحد يرجّعك لآخر نسخة سليمة."
   },
   {
-   "en_title": "A Shorter Home.",
-   "en": "What waits for you is grouped, and Safe to spend opens on its answer.",
-   "ar_title": "رئيسية أقصر.",
-   "ar": "اللي مستنيك متجمّع في مجموعات، والمتاح للصرف بيبدأ بالإجابة."
+   "en_title": "One File For Your AI.",
+   "en": "Pick what to ask about and when, and get one Excel file with your question inside. Payees and notes stay out unless you add them.",
+   "ar_title": "ملف واحد للـ AI بتاعك.",
+   "ar": "اختار عايز تسأل عن إيه وعن أنهي فترة، وخد ملف Excel واحد وسؤالك جواه. الأسماء والملاحظات مش بتدخل إلا لو ضفتها."
   },
   {
-   "en_title": "Open With Your Fingerprint, Sooner.",
-   "en": "If you use fingerprint unlock, the phone asks for it as soon as Lightning opens.",
-   "ar_title": "البصمة أسرع.",
-   "ar": "لو بتفتح بالبصمة، الموبايل بيطلبها أول ما لايتنينج يفتح."
+   "en_title": "A Library Of Themes.",
+   "en": "Open a theme’s own world and try it on before you pick it.",
+   "ar_title": "مكتبة أشكال.",
+   "ar": "ادخل عالم كل شكل وجرّبه قبل ما تختاره."
   }
  ]
 }
