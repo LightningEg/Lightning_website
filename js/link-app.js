@@ -1,5 +1,5 @@
 /* Account page: "Link the app" (app NF-10H6, supabase/migrations/20261121120000_link_app_profile.sql). Issues a one-time
-   code the Lightning app on a PC pastes in Settings › Appearance; the store then adds every theme a Google Play purchase
+   code the Lightning app on a PC pastes in Settings › Theme; the store then adds every theme a Google Play purchase
    unlocked on that profile to this account, owned through Play. Only this response holds the code. */
 (function (root) {
   'use strict';
