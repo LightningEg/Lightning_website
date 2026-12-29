@@ -5445,8 +5445,8 @@
       "id": "UX-2026.12.25.03",
       "name": "Privacy Notice · Version 7, the microphone",
       "page": "privacy.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.25.03.html"
     },
     {
       "id": "UX-2026.12.25.04",
@@ -5752,6 +5752,20 @@
     {
       "id": "UX-2026.12.29.06",
       "name": "Version Archive · Lightning 3.2.0",
+      "page": "versions.html",
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.29.06.html"
+    },
+    {
+      "id": "UX-2026.12.29.07",
+      "name": "Privacy · Google’s phone backup",
+      "page": "privacy.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.29.08",
+      "name": "Version Archive · Privacy Notice version 8",
       "page": "versions.html",
       "status": "current",
       "archive_url": null
