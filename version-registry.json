@@ -5501,8 +5501,8 @@
       "id": "UX-2026.12.25.11",
       "name": "Downloads · Lightning 3.1.0",
       "page": "current-status.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.25.11.html"
     },
     {
       "id": "UX-2026.12.25.12",
@@ -5515,8 +5515,8 @@
       "id": "UX-2026.12.25.13",
       "name": "Release Log · Lightning 3.1.0",
       "page": "release-log.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.25.13.html"
     },
     {
       "id": "UX-2026.12.25.14",
@@ -5536,8 +5536,8 @@
       "id": "UX-2026.12.25.16",
       "name": "App feedback · Lightning 3.1.0",
       "page": "app-feedback.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.25.16.html"
     },
     {
       "id": "UX-2026.12.25.17",
@@ -5655,8 +5655,8 @@
       "id": "UX-2026.12.27.16",
       "name": "Lightning · New app pictures (features)",
       "page": "features.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.27.16.html"
     },
     {
       "id": "UX-2026.12.27.17",
@@ -5669,8 +5669,8 @@
       "id": "UX-2026.12.27.18",
       "name": "Lightning · New app pictures (index)",
       "page": "index.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.27.18.html"
     },
     {
       "id": "UX-2026.12.27.19",
@@ -5710,6 +5710,48 @@
     {
       "id": "UX-2026.12.27.24",
       "name": "Version Archive · New app pictures",
+      "page": "versions.html",
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.27.24.html"
+    },
+    {
+      "id": "UX-2026.12.29.01",
+      "name": "Downloads · Lightning 3.2.0",
+      "page": "current-status.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.29.02",
+      "name": "Home · Lightning 3.2.0",
+      "page": "index.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.29.03",
+      "name": "Release Log · Lightning 3.2.0",
+      "page": "release-log.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.29.04",
+      "name": "Features · Lightning 3.2.0",
+      "page": "features.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.29.05",
+      "name": "App feedback · Lightning 3.2.0",
+      "page": "app-feedback.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.29.06",
+      "name": "Version Archive · Lightning 3.2.0",
       "page": "versions.html",
       "status": "current",
       "archive_url": null
