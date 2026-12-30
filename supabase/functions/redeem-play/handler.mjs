@@ -15,10 +15,10 @@ const TOKEN_URL = 'https://oauth2.googleapis.com/token';
 const PROFILE = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 const PRODUCT = /^[a-z0-9][a-z0-9._-]{0,59}$/;
 const LIMIT = 4096;
-// The products Play Console names differently from their theme; it never renames one (owner, 2026-12-30). Any other
-// product is its theme's own id. The app holds the same list (lightning/ui/entitlements.py PLAY_PRODUCTS); add a
+// The theme each Play Console product sells; the Console never renames one (owner, 2026-12-30). Any other product is
+// read as its theme's own id, as apps up to 3.5.0 send. The app holds the same list (lightning/ui/entitlements.py PLAY_PRODUCTS); add a
 // product here, live, before an app that sells it is released.
-const PRODUCTS = new Map([['christmas01', 'christmas']]);
+const PRODUCTS = new Map([['christmas01', 'christmas'], ['dendera01', 'dendera'], ['papyrus01', 'papyrus'], ['cotton01', 'cotton'], ['nile01', 'nile']]);
 
 const b64url = bytes => btoa(String.fromCharCode(...new Uint8Array(bytes))).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '');
 const text64 = s => b64url(new TextEncoder().encode(s));
