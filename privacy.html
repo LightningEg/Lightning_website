@@ -31,7 +31,7 @@
 <link rel="stylesheet" href="css/footer.css?v=20261015-1">
 <link rel="stylesheet" href="css/site-account.css?v=20261027-header-1">
 </head>
-<body data-account-page="account.html" data-ux-version="UX-2026.12.29.09" data-ux-endpoint="https://script.google.com/macros/s/AKfycbzzlE-9gmeXb-D0DZMp6gg3dxNo-9ZBhgJED-y_ca26xevvtNnDb8Vqk6vs6Y_Aei0d/exec">
+<body data-account-page="account.html" data-ux-version="UX-2026.12.30.11" data-ux-endpoint="https://script.google.com/macros/s/AKfycbzzlE-9gmeXb-D0DZMp6gg3dxNo-9ZBhgJED-y_ca26xevvtNnDb8Vqk6vs6Y_Aei0d/exec">
 <div class="d-bar">
   <div class="wrap">
     <a class="d-lockup" href="./" data-home-link><img src="assets/brand/lightning-mark.svg?v=20261003-1" alt="">Lightning</a>
@@ -56,7 +56,7 @@
   <header>
     <p class="label">Privacy</p>
     <h1>Privacy Notice</h1>
-    <p class="blog-meta">Last updated: 2026-12-29 · Version 9</p>
+    <p class="blog-meta">Last updated: 2026-12-30 · Version 10</p>
   </header>
   <div class="blog-body lc-doc">
     <h2 id="scope">1. Scope</h2>
@@ -69,14 +69,14 @@
       <li>The app has no account, no analytics, no ads and no trackers. Your money data stays on your own devices, in an encrypted profile, and on Android in your phone’s own Google backup if you keep it on (below). Lightning never receives it.</li>
       <li>What the app sends, and to whom:
         <ul>
-          <li>Prices: when you update prices, the tickers and fund names you hold go to the price sites (Yahoo Finance, TradingView, Mubasher) and Lightning’s price file on GitHub is downloaded. No amounts, no names.</li>
+          <li>Prices: when you update prices, or by itself at most once a day when a month-end price is missing, the app asks the price sites (Yahoo Finance, TradingView, Mubasher, Banque Misr, and the sites of Egypt’s fund regulator and fund managers’ association) for whole lists: every share on each market, every fund, every currency and gold. The lists are the same for everyone, so no site can tell what you own. Like any website, a price site sees your internet address, and how far back the prices go. If you tap Download shared prices, the app downloads the price files of the markets you follow from GitHub. No holdings, amounts or names are sent. Versions before 3.1.0 asked for your holdings by ticker and fund name; updating the app stops that.</li>
           <li>Themes: when you unlock a theme, the app sends the Lightning store the unlock code or the Google Play purchase token, the theme names it carries and the profile’s random id. The store keeps which profile each purchase unlocks, never your money data.</li>
           <li>Your devices: pairing and syncing your phone and PC go over your local network. When the devices are not on the same network, they exchange end-to-end encrypted mail through a relay Lightning runs on Cloudflare; the relay cannot read it.</li>
           <li>Updates: the Windows app asks GitHub for the newest version. Google Play updates the Android app.</li>
         </ul></li>
       <li>Bank SMS (Android): if you allow it, the app reads the transaction messages your banks send, on the phone, to suggest transactions you check. It reads only senders with a name or a short code, never people’s numbers, and the messages stay on your own devices: this phone, and a PC you pair with it. Texts you share into Lightning wait in the phone’s memory until the app reads them.</li>
       <li>Microphone (Android): if you tap Speak expense, your phone turns what you say into text on the phone itself. Lightning gets the words, never a recording, and no audio leaves your phone. The app has no access to your photos, videos or camera.</li>
-      <li>Google backup (Android): if your app shows <em>In your Google backup</em> under Settings, Backups, your phone’s own Google backup keeps the newest copy of your records in your Google account, about once a night. It is on unless you switch it off there. The copy is locked by your Lightning password and is sent only when Google encrypts it with your phone’s screen lock, so neither Google nor Lightning can read it. Moving to a new phone can also bring it straight from the old one.</li>
+      <li>Google backup (Android): if your app shows <em>In your Google backup</em> under Settings, Backups, your phone’s own Google backup keeps the newest copy of your records in your Google account, about once a night. It is on unless you switch it off there. The copy is locked by your Lightning password and is sent only when Google encrypts it with your phone’s screen lock, so neither Google nor Lightning can read it. If you picked four numbers for a forgotten password, what they need travels inside that same encrypted copy. Moving to a new phone can also bring it straight from the old one.</li>
       <li>Files you take out: Lightning makes an export, or a file for an AI tool, only when you ask for one, and you choose where it goes. Such a file is not encrypted: once it leaves the app, Lightning no longer protects it, and the app or person you give it to handles it under their own rules. Backups are different: they stay encrypted.</li>
       <li>Recent apps (Android): the app hides your amounts from the recent-apps view unless you turn this off in Settings.</li>
       <li>Delete: on Android, uninstalling the app (or clearing its storage in Android’s settings) deletes its profiles and everything it read from that phone. A copy in your Google backup goes with the next backup after you switch it off or delete the profile in the app, or at once when you delete the phone’s backup in your Google account. On Windows, delete the profile’s folder in Documents\Lightning. Lightning holds no copy to delete. A theme unlock record goes when you delete your website account (section 7); for a Google Play purchase, write to <a href="mailto:hello@lightningeg.com">hello@lightningeg.com</a>.</li>

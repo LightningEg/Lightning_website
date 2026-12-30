@@ -4661,8 +4661,8 @@
       "id": "UX-2026.12.06.35",
       "name": "Topic page · Matches its Guides band",
       "page": "your-data-and-devices.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.06.35.html"
     },
     {
       "id": "UX-2026.12.06.36",
@@ -4843,15 +4843,15 @@
       "id": "UX-2026.12.06.61",
       "name": "Readability pass",
       "page": "offline-personal-finance-app.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.06.61.html"
     },
     {
       "id": "UX-2026.12.06.62",
       "name": "Readability pass",
       "page": "sync-phone-and-pc-without-cloud.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.06.62.html"
     },
     {
       "id": "UX-2026.12.06.63",
@@ -5018,8 +5018,8 @@
       "id": "UX-2026.12.20.12",
       "name": "Guides · Net salary calculator",
       "page": "guides.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.20.12.html"
     },
     {
       "id": "UX-2026.12.20.13",
@@ -5550,15 +5550,15 @@
       "id": "UX-2026.12.27.01",
       "name": "Lightning · New app pictures (bank-statement-budgeting)",
       "page": "bank-statement-budgeting.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.27.01.html"
     },
     {
       "id": "UX-2026.12.27.02",
       "name": "Lightning · New app pictures (blog-big-purchase-rule)",
       "page": "blog-big-purchase-rule.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.27.02.html"
     },
     {
       "id": "UX-2026.12.27.03",
@@ -5578,22 +5578,22 @@
       "id": "UX-2026.12.27.05",
       "name": "Lightning · New app pictures (blog-emergency-fund)",
       "page": "blog-emergency-fund.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.27.05.html"
     },
     {
       "id": "UX-2026.12.27.06",
       "name": "Lightning · New app pictures (blog-essential-spending)",
       "page": "blog-essential-spending.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.27.06.html"
     },
     {
       "id": "UX-2026.12.27.07",
       "name": "Lightning · New app pictures (blog-irregular-income-budget)",
       "page": "blog-irregular-income-budget.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.27.07.html"
     },
     {
       "id": "UX-2026.12.27.08",
@@ -5606,8 +5606,8 @@
       "id": "UX-2026.12.27.09",
       "name": "Lightning · New app pictures (blog-salary-runs-out)",
       "page": "blog-salary-runs-out.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.27.09.html"
     },
     {
       "id": "UX-2026.12.27.10",
@@ -5641,8 +5641,8 @@
       "id": "UX-2026.12.27.14",
       "name": "Lightning · New app pictures (dollar-savings-tracker-egypt)",
       "page": "dollar-savings-tracker-egypt.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.27.14.html"
     },
     {
       "id": "UX-2026.12.27.15",
@@ -5676,8 +5676,8 @@
       "id": "UX-2026.12.27.19",
       "name": "Lightning · New app pictures (investment-tracker-egypt)",
       "page": "investment-tracker-egypt.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.27.19.html"
     },
     {
       "id": "UX-2026.12.27.20",
@@ -5704,8 +5704,8 @@
       "id": "UX-2026.12.27.23",
       "name": "Lightning · New app pictures (net-worth-tracker)",
       "page": "net-worth-tracker.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.27.23.html"
     },
     {
       "id": "UX-2026.12.27.24",
@@ -5774,8 +5774,8 @@
       "id": "UX-2026.12.29.09",
       "name": "Lightning · Files you take out",
       "page": "privacy.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.29.09.html"
     },
     {
       "id": "UX-2026.12.29.10",
@@ -5851,8 +5851,8 @@
       "id": "UX-2026.12.30.04",
       "name": "Features · Lightning 3.5.0",
       "page": "features.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.30.04.html"
     },
     {
       "id": "UX-2026.12.30.05",
@@ -5872,12 +5872,131 @@
       "id": "UX-2026.12.30.07",
       "name": "Home · Christmas phone pictures",
       "page": "index.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.30.07.html"
     },
     {
       "id": "UX-2026.12.30.08",
       "name": "Version Archive · Christmas phone pictures",
+      "page": "versions.html",
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.30.08.html"
+    },
+    {
+      "id": "UX-2026.12.30.09",
+      "name": "Home · 3.5.0 pictures and price privacy",
+      "page": "index.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.30.10",
+      "name": "Features · What 3.5.0 does",
+      "page": "features.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.30.11",
+      "name": "Privacy Notice version 10 · Prices",
+      "page": "privacy.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.30.12",
+      "name": "Guides · Where your data lives",
+      "page": "guides.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.30.13",
+      "name": "Bank statement budgeting · Matches 3.5.0",
+      "page": "bank-statement-budgeting.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.30.14",
+      "name": "Dollar savings · Matches 3.5.0",
+      "page": "dollar-savings-tracker-egypt.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.30.15",
+      "name": "Investment tracker · Matches 3.5.0",
+      "page": "investment-tracker-egypt.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.30.16",
+      "name": "Net worth tracker · Matches 3.5.0",
+      "page": "net-worth-tracker.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.30.17",
+      "name": "Offline app · Matches 3.5.0",
+      "page": "offline-personal-finance-app.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.30.18",
+      "name": "Phone and PC sync · Matches 3.5.0",
+      "page": "sync-phone-and-pc-without-cloud.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.30.19",
+      "name": "Your data and devices · Matches 3.5.0",
+      "page": "your-data-and-devices.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.30.20",
+      "name": "Essential or not · 3.5.0 phone picture",
+      "page": "blog-essential-spending.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.30.21",
+      "name": "Why your salary runs out · 3.5.0 phone picture",
+      "page": "blog-salary-runs-out.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.30.22",
+      "name": "Big purchase rule · 3.5.0 phone picture",
+      "page": "blog-big-purchase-rule.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.30.23",
+      "name": "Irregular income · 3.5.0 phone picture",
+      "page": "blog-irregular-income-budget.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.30.24",
+      "name": "Emergency fund · 3.5.0 phone picture",
+      "page": "blog-emergency-fund.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.30.25",
+      "name": "Version Archive · The site matches 3.5.0",
       "page": "versions.html",
       "status": "current",
       "archive_url": null

@@ -34,16 +34,48 @@
    "ar": "themes-2026-12-30"
   },
   "phone-dendera": {
-   "en": "themes-2026-12-27",
-   "ar": "themes-2026-12-27"
+   "en": "themes-2026-12-30",
+   "ar": "themes-2026-12-30"
   },
   "phone-dendera-night": {
-   "en": "themes-2026-12-27",
-   "ar": "themes-2026-12-27"
+   "en": "themes-2026-12-30",
+   "ar": "themes-2026-12-30"
   },
   "phone-papyrus": {
-   "en": "themes-2026-12-27",
-   "ar": "themes-2026-12-27"
+   "en": "themes-2026-12-30",
+   "ar": "themes-2026-12-30"
+  },
+  "phone-overview": {
+   "en": "mohab-year-2026-12-30",
+   "ar": "ar-2026-12-30"
+  },
+  "phone-plan": {
+   "en": "mohab-year-2026-12-30",
+   "ar": "ar-2026-12-30"
+  },
+  "phone-expenses": {
+   "en": "mohab-year-2026-12-30",
+   "ar": "ar-2026-12-30"
+  },
+  "phone-investments": {
+   "en": "mohab-year-2026-12-30",
+   "ar": "ar-2026-12-30"
+  },
+  "phone-import": {
+   "en": "mohab-year-2026-12-30",
+   "ar": "ar-2026-12-30"
+  },
+  "sync-pc": {
+   "en": "mohab-year-2026-12-30",
+   "ar": "ar-2026-12-30"
+  },
+  "sync-phone": {
+   "en": "mohab-year-2026-12-30",
+   "ar": "ar-2026-12-30"
+  },
+  "phone-account": {
+   "en": "mohab-year-2026-12-30",
+   "ar": "mohab-year-2026-12-30"
   }
  },
  "pages": {}
