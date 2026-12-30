@@ -5837,8 +5837,8 @@
       "id": "UX-2026.12.30.02",
       "name": "Home · Lightning 3.5.0",
       "page": "index.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.30.02.html"
     },
     {
       "id": "UX-2026.12.30.03",
@@ -5864,6 +5864,20 @@
     {
       "id": "UX-2026.12.30.06",
       "name": "Version Archive · Lightning 3.5.0",
+      "page": "versions.html",
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.30.06.html"
+    },
+    {
+      "id": "UX-2026.12.30.07",
+      "name": "Home · Christmas phone pictures",
+      "page": "index.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.30.08",
+      "name": "Version Archive · Christmas phone pictures",
       "page": "versions.html",
       "status": "current",
       "archive_url": null
