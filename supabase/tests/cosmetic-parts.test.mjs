@@ -34,8 +34,8 @@ assert.equal(read('royal-obsidian-gold').status,'test-preview');
 // with the app repository beside this one, every copy is byte-identical (8J item 4)
 const app=['../../../Lightning/','../../../lightning/'].map(p=>new URL(p+'lightning/ui/static/cosmetics/',import.meta.url)).find(u=>existsSync(u));
 if(app){for(const f of readdirSync(app).filter(f=>f.endsWith('.json')))assert.equal(readFileSync(new URL(f,dir),'utf8'),readFileSync(new URL(f,app),'utf8'),'cosmetics/'+f+' differs from the app');
- // each theme's asset folder (its SVG drawings) too, both ways: nothing missing, nothing extra
- const svgs=base=>readdirSync(new URL('assets/',base)).flatMap(t=>readdirSync(new URL('assets/'+t+'/',base)).map(f=>t+'/'+f)).sort();
+ // each theme's SVG drawings too, both ways: nothing missing, nothing extra (the phone's own WebP scenes, in subfolders, stay in the app)
+ const svgs=base=>readdirSync(new URL('assets/',base)).flatMap(t=>readdirSync(new URL('assets/'+t+'/',base)).filter(f=>f.endsWith('.svg')).map(f=>t+'/'+f)).sort();
  assert.deepEqual(svgs(dir),svgs(app),'cosmetics/assets lists the same drawings as the app');
  for(const f of svgs(app))assert.equal(readFileSync(new URL('assets/'+f,dir),'utf8'),readFileSync(new URL('assets/'+f,app),'utf8'),'cosmetics/assets/'+f+' differs from the app');
  console.log('Theme parts: copies match the app repository');}

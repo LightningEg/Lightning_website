@@ -1,42 +1,42 @@
 {
- "version": "3.3.0",
+ "version": "3.5.0",
  "source": "The release notes of the app repository (RELEASES.md), shortened to what a person would notice. English is the source; the Arabic beside it is written in Egyptian Arabic.",
  "items": [
   {
-   "en_title": "The Same Number, One Tap.",
-   "en": "Connect your PC to your phone without typing: both show the same number, and you tap Yes on the phone.",
-   "ar_title": "نفس الرقم ودوسة واحدة.",
-   "ar": "اربط الكمبيوتر بالموبايل من غير ما تكتب حاجة: الاتنين بيعرضوا نفس الرقم، وإنت تدوس أيوه على الموبايل."
+   "en_title": "Tabs That Open At Once.",
+   "en": "Home, Spending, Plan and Money open much faster on the phone, and tapping a filter no longer throws you back to the top.",
+   "ar_title": "الصفحات بتفتح أسرع.",
+   "ar": "الرئيسية والإنفاق والخطة والفلوس بيفتحوا أسرع بكتير على الموبايل، ولما تدوس على فلتر مبترجعش لأول الصفحة."
   },
   {
-   "en_title": "Four Numbers You Pick.",
-   "en": "Forgot your password? Your four numbers let you choose a new one, on your own device. There is no long key to write down.",
-   "ar_title": "أربع أرقام من اختيارك.",
-   "ar": "نسيت كلمة السر؟ الأربع أرقام بتوعك بيخلّوك تختار واحدة جديدة، على جهازك إنت. من غير مفتاح طويل تكتبه."
+   "en_title": "Your Usual Days, Apart From One-Offs.",
+   "en": "Days shows what you usually spend, by day or by week. If Lightning guesses a one-off wrong, one tap puts it right.",
+   "ar_title": "صرفك المعتاد لوحده.",
+   "ar": "شوف بتصرف كام في العادي، باليوم أو بالأسبوع، بعيد عن اللي بيحصل مرة. ولو لايتنينج خمّن غلط، دوسة واحدة تصلّحها."
   },
   {
-   "en_title": "A Copy In Your Google Backup.",
-   "en": "On Android, your phone’s own Google backup keeps a locked copy that neither Google nor Lightning can read. A switch in Backups turns it off.",
-   "ar_title": "نسخة في نسخة جوجل بتاعتك.",
-   "ar": "على أندرويد، نسخة جوجل بتاعة موبايلك بتشيل نسخة مقفولة لا جوجل ولا لايتنينج يقدروا يقروها. وتقدر تقفلها من النسخ الاحتياطي."
+   "en_title": "Refunds That Find Their Purchases.",
+   "en": "A refund that exactly matches your latest purchases links to them by itself, with Undo. When you pick them yourself, you see how much is left.",
+   "ar_title": "الفلوس اللي رجعت بتلاقي مشترياتها.",
+   "ar": "لو المبلغ اللي رجعلك بيساوي آخر مشترياتك بالظبط، بيتربط بيها لوحده، وتقدر تتراجع. ولو بتختار بنفسك، بتشوف فاضل كام."
   },
   {
-   "en_title": "One Button Back.",
-   "en": "If an update or a damaged file ever stops your records from opening, one button returns you to your last good copy.",
-   "ar_title": "زرار واحد يرجّعك.",
-   "ar": "لو تحديث أو ملف تالف منع حساباتك تفتح، زرار واحد يرجّعك لآخر نسخة سليمة."
+   "en_title": "Clear Your To-Do List.",
+   "en": "Forget one item or a whole group in one tap. You can undo it, or bring it back later.",
+   "ar_title": "فضّي المطلوب منك.",
+   "ar": "شيل حاجة واحدة أو مجموعة كاملة بدوسة. وتقدر تتراجع، أو ترجّعها بعدين."
   },
   {
-   "en_title": "One File For Your AI.",
-   "en": "Pick what to ask about and when, and get one Excel file with your question inside. Payees and notes stay out unless you add them.",
-   "ar_title": "ملف واحد للـ AI بتاعك.",
-   "ar": "اختار عايز تسأل عن إيه وعن أنهي فترة، وخد ملف Excel واحد وسؤالك جواه. الأسماء والملاحظات مش بتدخل إلا لو ضفتها."
+   "en_title": "Settings On Every Page.",
+   "en": "On the phone, Settings is always at the top, in the same place, and Back returns you to where you were.",
+   "ar_title": "الإعدادات في كل صفحة.",
+   "ar": "على الموبايل، الإعدادات دايمًا فوق في نفس المكان، والرجوع بيرجّعك للصفحة اللي كنت فيها."
   },
   {
-   "en_title": "A Library Of Themes.",
-   "en": "Open a theme’s own world and try it on before you pick it.",
-   "ar_title": "مكتبة أشكال.",
-   "ar": "ادخل عالم كل شكل وجرّبه قبل ما تختاره."
+   "en_title": "A Christmas Look.",
+   "en": "The Christmas theme now gives every section its own scene, with snow, lights and a snowflake for Add.",
+   "ar_title": "شكل للكريسماس.",
+   "ar": "شكل الكريسماس بقى فيه منظر لكل قسم، وتلج وأنوار، وزرار الإضافة بقى ندفة تلج."
   }
  ]
 }
