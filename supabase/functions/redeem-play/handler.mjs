@@ -15,6 +15,10 @@ const TOKEN_URL = 'https://oauth2.googleapis.com/token';
 const PROFILE = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 const PRODUCT = /^[a-z0-9][a-z0-9._-]{0,59}$/;
 const LIMIT = 4096;
+// The products Play Console names differently from their theme; it never renames one (owner, 2026-12-30). Any other
+// product is its theme's own id. The app holds the same list (lightning/ui/entitlements.py PLAY_PRODUCTS); add a
+// product here, live, before an app that sells it is released.
+const PRODUCTS = new Map([['christmas01', 'christmas']]);
 
 const b64url = bytes => btoa(String.fromCharCode(...new Uint8Array(bytes))).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '');
 const text64 = s => b64url(new TextEncoder().encode(s));
@@ -116,7 +120,7 @@ export function redeemPlayHandler({env, fetcher = fetch, rpc}) {
       // token owned); Play's obfuscated profile id names only the first. The cap below stops a shared token.
       if (await voided(pkg, body.purchase_token, auth, fetcher)) return refused();
       const {data, error} = await rpc('redeem_play_purchase', {p_token_sha256: tokenHash,
-        p_order_id: String(purchase.orderId || '').slice(0, 80) || 'no-order', p_item_id: body.product_id, p_profile_id: body.profile_id, p_items: items});
+        p_order_id: String(purchase.orderId || '').slice(0, 80) || 'no-order', p_item_id: PRODUCTS.get(body.product_id) ?? body.product_id, p_profile_id: body.profile_id, p_items: items});
       if (error && /unsupported bundled item/.test(String(error.message))) return reply(422, {code: 'update_app', error: 'Update Lightning to wear this theme.'});
       if (error && /unlocks \d+ profiles/.test(String(error.message))) return reply(409, {code: 'profile_cap', error: 'This purchase already unlocks 5 profiles.'});
       if (error && /was refunded/.test(String(error.message))) return reply(410, {code: 'refunded', error: 'This purchase was refunded or cancelled.'});

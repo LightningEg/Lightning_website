@@ -58,6 +58,12 @@ assert.ok(await crypto.subtle.verify('Ed25519', ed.publicKey, Buffer.from(licenc
 assert.equal(JSON.parse(licence.payload).profile_id, PROFILE);
 assert.ok(p.calls.some(c => c[0] === 'POST' && c[1].endsWith('/purchases/products/papyrus/tokens/token-abcdefghijkl:acknowledge')), 'acknowledged');
 
+// Play Console's name for a product: Google is asked for it, and the licence names the theme (owner, 2026-12-30).
+p = setup(); r = await p.handler(request({product_id: 'christmas01', items: [{item_id: 'christmas', asset_version: 1}]}));
+assert.equal(r.status, 200);
+assert.deepEqual(JSON.parse((await r.json()).payload).items.map(i => i.item_id), ['christmas']);
+assert.ok(p.calls.some(c => c[0] === 'POST' && c[1].endsWith('/purchases/products/christmas01/tokens/token-abcdefghijkl:acknowledge')));
+
 p = setup({purchase: {purchaseState: 0, acknowledgementState: 1, orderId: 'GPA.1', obfuscatedExternalProfileId: PROFILE}});
 assert.equal((await p.handler(request())).status, 200);
 assert.equal(p.calls.some(c => c[1].endsWith(':acknowledge')), false, 'an acknowledged purchase is not acknowledged again');
