@@ -1,12 +1,13 @@
 /* Net salary calculator (net-salary-calculator.html, EN and AR; guideline B08).
    The rules and the sum live here once; tools/salary_calc.py is the reference and CI fails if the two disagree.
-   Income tax: Law 91/2005 as amended by Law 7/2024. Social insurance: Law 148/2019 (limits rise 15% each January). */
+   Income tax: Law 91/2005 as amended by Law 7/2024. Social insurance: Law 148/2019 (limits rise 15% each January;
+   the employee's share rose from 11% to 11.5% in 2027 and rises again every seven years, article 19). */
 (function () {
   "use strict";
   var RULES = {
     2025: { min: 2300, max: 14500, rate: 0.11 },
     2026: { min: 2700, max: 16700, rate: 0.11 },
-    2027: { min: 3200, max: 19300, rate: 0.11 }
+    2027: { min: 3200, max: 19300, rate: 0.115 }
   };
   var EXEMPTION = 20000;          // personal exemption, a year
   var FUND = 0.0005;              // Martyrs' Fund, of gross
@@ -56,25 +57,28 @@
   var ar = document.documentElement.lang.indexOf("ar") === 0;
   var nf = new Intl.NumberFormat(ar ? "ar-EG" : "en-US", { maximumFractionDigits: 0 });
   var yf = new Intl.NumberFormat(ar ? "ar-EG" : "en-US", { useGrouping: false });
+  var rf = new Intl.NumberFormat(ar ? "ar-EG" : "en-US", { style: "percent", maximumFractionDigits: 1 });
   function n(x) { return nf.format(x); }
   function y(x) { return yf.format(x); }
   var T = ar ? {
     kept: function (v) { return v + " ليك"; },
-    insMax: function (r, yr) { return "١١٪ من " + n(r.max) + "، الحد الأقصى في " + y(yr) + "."; },
-    insMin: function (r, yr) { return "١١٪ من " + n(r.min) + "، الحد الأدنى في " + y(yr) + "."; },
-    insAll: "١١٪ من مرتبك كله.",
+    insMax: function (r, yr) { return rf.format(r.rate) + " من " + n(r.max) + "، الحد الأقصى في " + y(yr) + "."; },
+    insMin: function (r, yr) { return rf.format(r.rate) + " من " + n(r.min) + "، الحد الأدنى في " + y(yr) + "."; },
+    insAll: function (r) { return rf.format(r.rate) + " من مرتبك كله."; },
     same: function (p) { return "زي " + y(p) + " بالظبط."; },
     less: "حدود التأمينات زادت.",
+    rate: function (r) { return "نسبة التأمينات بقت " + rf.format(r.rate) + "."; },
     pct: function (p) { return n(p) + "٪ من الإجمالي"; },
     line: function (i, t) { return "بيتخصم منه " + n(i) + " تأمينات و" + n(t) + " ضرايب كل شهر."; },
     minus: "−"
   } : {
     kept: function (v) { return "Kept " + v; },
-    insMax: function (r, yr) { return "11% of " + n(r.max) + ", the " + yr + " maximum."; },
-    insMin: function (r, yr) { return "11% of " + n(r.min) + ", the " + yr + " minimum."; },
-    insAll: "11% of your whole salary.",
+    insMax: function (r, yr) { return rf.format(r.rate) + " of " + n(r.max) + ", the " + yr + " maximum."; },
+    insMin: function (r, yr) { return rf.format(r.rate) + " of " + n(r.min) + ", the " + yr + " minimum."; },
+    insAll: function (r) { return rf.format(r.rate) + " of your whole salary."; },
     same: function (p) { return "The same as in " + p + "."; },
     less: "The insurance limits went up.",
+    rate: function (r) { return "The insurance rate is now " + rf.format(r.rate) + "."; },
     pct: function (p) { return p + "% of your gross"; },
     line: function (i, t) { return n(i) + " insurance and " + n(t) + " tax come off each month."; },
     minus: "−"
@@ -91,15 +95,15 @@
     var g = parse(input.value);
     seg.forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset.year === year)); });
     set("year", y(year)); set("prev", y(year - 1));
-    set("min", n(RULES[year].min)); set("max", n(RULES[year].max));
+    set("rate", rf.format(RULES[year].rate)); set("min", n(RULES[year].min)); set("max", n(RULES[year].max));
     if (!g) return;
     var c = calc(g, year), p = calc(g, year - 1), diff = c.net - p.net;
     set("gross", n(g)); set("net", n(c.net)); set("ins", n(c.insurance)); set("tax", n(c.tax));
     set("pct", T.pct(Math.round(c.net / g * 100)));
     set("line", T.line(c.insurance, c.tax));
-    set("insnote", g >= c.rules.max ? T.insMax(c.rules, year) : g <= c.rules.min ? T.insMin(c.rules, year) : T.insAll);
+    set("insnote", g >= c.rules.max ? T.insMax(c.rules, year) : g <= c.rules.min ? T.insMin(c.rules, year) : T.insAll(c.rules));
     set("diff", diff === 0 ? n(0) : (diff < 0 ? T.minus : "+") + n(Math.abs(diff)));
-    set("diffnote", diff === 0 ? T.same(year - 1) : T.less);
+    set("diffnote", diff === 0 ? T.same(year - 1) : c.rules.rate > p.rules.rate ? T.rate(c.rules) : T.less);
     var bar = root.querySelector("[data-stack]");
     if (bar) {
       var parts = { net: c.net, ins: c.insurance, tax: c.tax };

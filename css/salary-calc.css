@@ -14,3 +14,11 @@
 .calc-out p{margin:6px 0 0;font:600 15px/1.5 var(--body);max-width:30ch;color:#fff}
 [dir="rtl"] .calc-diff{direction:ltr;unicode-bidi:isolate;text-align:right}
 @media(max-width:700px){.calc{grid-template-columns:minmax(0,1fr)}.calc-in,.calc-out{padding:22px}.calc-out b{font-size:46px}}
+/* The salary table (tools/salary_calc.py table writes it): five short columns, so it fits a phone without scrolling. */
+.calc-table table{width:100%;border-collapse:collapse;font:600 15px/1.4 var(--body);font-variant-numeric:tabular-nums}
+.calc-table th,.calc-table td{padding:11px 8px;border-bottom:1px solid var(--line);text-align:end;color:var(--ink2)}
+.calc-table th:first-child{text-align:start;color:var(--ink);font-weight:800}
+.calc-table thead th{color:var(--muted);font-weight:700;font-size:13px;vertical-align:bottom}
+.calc-table td b{color:var(--ink);font-weight:800}
+.calc-table tbody tr:last-child>*{border-bottom:0}
+@media(max-width:700px){.calc-table th,.calc-table td{padding:10px 4px;font-size:13px}.calc-table thead th{font-size:11px}}
