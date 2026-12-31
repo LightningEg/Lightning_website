@@ -5564,8 +5564,8 @@
       "id": "UX-2026.12.27.03",
       "name": "Lightning · New app pictures (blog-budget-20000-egp)",
       "page": "blog-budget-20000-egp.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.27.03.html"
     },
     {
       "id": "UX-2026.12.27.04",
@@ -5627,8 +5627,8 @@
       "id": "UX-2026.12.27.12",
       "name": "Lightning · New app pictures (budget-your-salary)",
       "page": "budget-your-salary.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.27.12.html"
     },
     {
       "id": "UX-2026.12.27.13",
@@ -5690,8 +5690,8 @@
       "id": "UX-2026.12.27.21",
       "name": "Lightning · New app pictures (net-salary-calculator)",
       "page": "net-salary-calculator.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.27.21.html"
     },
     {
       "id": "UX-2026.12.27.22",
@@ -5970,8 +5970,8 @@
       "id": "UX-2026.12.30.21",
       "name": "Why your salary runs out · 3.5.0 phone picture",
       "page": "blog-salary-runs-out.html",
-      "status": "current",
-      "archive_url": null
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.30.21.html"
     },
     {
       "id": "UX-2026.12.30.22",
@@ -5997,6 +5997,41 @@
     {
       "id": "UX-2026.12.30.25",
       "name": "Version Archive · The site matches 3.5.0",
+      "page": "versions.html",
+      "status": "archived",
+      "archive_url": "archive/UX-2026.12.30.25.html"
+    },
+    {
+      "id": "UX-2026.12.31.01",
+      "name": "Lightning · Net salary on the 2027 rules",
+      "page": "net-salary-calculator.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.31.02",
+      "name": "Lightning · 20,000 EGP salary: the calculator beside it",
+      "page": "blog-budget-20000-egp.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.31.03",
+      "name": "Lightning · Salary runs out: the calculator beside it",
+      "page": "blog-salary-runs-out.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.31.04",
+      "name": "Lightning · Plan Your Money: the calculator beside it",
+      "page": "budget-your-salary.html",
+      "status": "current",
+      "archive_url": null
+    },
+    {
+      "id": "UX-2026.12.31.05",
+      "name": "Version Archive · Net salary on the 2027 rules",
       "page": "versions.html",
       "status": "current",
       "archive_url": null
